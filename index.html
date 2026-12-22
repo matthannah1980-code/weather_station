@@ -215,8 +215,79 @@
 
     /* Clock View Atmospheric Backdrops */
     #clock-scene-svg {
-      opacity: 0.72;
+      opacity: 0.92;
       transition: opacity 0.6s ease;
+    }
+
+    @keyframes skyStarTwinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes skyShootingStar {
+      0%, 86% { transform: translate(0, 0); opacity: 0; }
+      89% { opacity: 0.95; }
+      95% { transform: translate(190px, 85px); opacity: 0; }
+      100% { transform: translate(190px, 85px); opacity: 0; }
+    }
+
+    @keyframes skyCloudDrift {
+      from { transform: translateX(-260px); }
+      to { transform: translateX(860px); }
+    }
+
+    @keyframes skyRainFall {
+      from { transform: translate(0, -140px); }
+      to { transform: translate(-70px, 780px); }
+    }
+
+    @keyframes skySnowFall {
+      0% { transform: translate(0, -80px); }
+      50% { transform: translate(18px, 360px); }
+      100% { transform: translate(-12px, 780px); }
+    }
+
+    @keyframes skyFogDrift {
+      0%, 100% { transform: translateX(-36px); }
+      50% { transform: translateX(36px); }
+    }
+
+    @keyframes skyLightningFlash {
+      0%, 88%, 92%, 95%, 100% { opacity: 0; }
+      89% { opacity: 0.52; }
+      93% { opacity: 0.34; }
+    }
+
+    .sky-star {
+      animation: skyStarTwinkle var(--dur, 4s) ease-in-out var(--del, 0s) infinite;
+    }
+
+    .sky-meteor {
+      animation: skyShootingStar 14s linear 3s infinite;
+    }
+
+    .sky-cloud {
+      will-change: transform;
+      animation: skyCloudDrift var(--dur, 65s) linear var(--del, 0s) infinite;
+    }
+
+    .sky-rain {
+      will-change: transform;
+      animation: skyRainFall var(--dur, 1.3s) linear var(--del, 0s) infinite;
+    }
+
+    .sky-snow {
+      will-change: transform;
+      animation: skySnowFall var(--dur, 8s) linear var(--del, 0s) infinite;
+    }
+
+    .sky-fog {
+      will-change: transform;
+      animation: skyFogDrift var(--dur, 18s) ease-in-out var(--del, 0s) infinite;
+    }
+
+    .sky-lightning {
+      animation: skyLightningFlash 9s ease-in-out infinite;
     }
 
     #clock-ai-bg {
@@ -1390,8 +1461,8 @@
         </div>
 
         <div class="w-full max-w-[440px] mb-3 grid grid-cols-2 gap-2.5">
-          <button id="btn-toggle-ai-bg" type="button" class="setting-pill selected flex items-center justify-center gap-1.5">
-            <span id="ai-bg-toggle-label">AI Art: ON</span>
+          <button id="btn-toggle-ai-bg" type="button" class="setting-pill flex items-center justify-center gap-1.5">
+            <span id="ai-bg-toggle-label">AI Art: OFF</span>
           </button>
           <button id="btn-fresh-ai-bg" type="button" class="setting-pill flex items-center justify-center gap-1.5">
             <span>New AI Scene</span>
@@ -1530,7 +1601,7 @@
       defaultDimLevel: 0.55,
       nightStartHour: 22,
       nightEndHour: 6.5,
-      defaultAiBackdrop: true,
+      defaultAiBackdrop: false,
       aiRefreshMs: 30 * 60 * 1000,
       defaultStormAutoJump: true,
       defaultNightstandMode: false,
@@ -1922,52 +1993,195 @@
     function renderClockBackdrop(forceFreshAi = false) {
       const ctx = getActiveSceneContext();
       const svg = document.getElementById("clock-scene-svg");
-      if (svg) {
-        const palettes = {
-          dawn: ["#1e1b4b", "#7c2d12", "#f59e0b"],
-          day: ["#0c4a6e", "#0369a1", "#38bdf8"],
-          dusk: ["#1e1b4b", "#701a75", "#fb923c"],
-          night: ["#020617", "#0f172a", "#1e293b"]
-        };
-        const pal = palettes[ctx.phase] || palettes.night;
-        const isRain = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(ctx.code);
+      const svgKey = `${ctx.phase}_${ctx.code}`;
+      if (svg && (forceFreshAi || svg.dataset.sceneKey !== svgKey)) {
+        svg.dataset.sceneKey = svgKey;
+        const isStorm = [95, 96, 99].includes(ctx.code);
+        const isRain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(ctx.code) || isStorm;
+        const isDrizzle = [51, 53, 55, 56, 57].includes(ctx.code);
         const isSnow = [71, 73, 75, 77, 85, 86].includes(ctx.code);
+        const isFog = [45, 48].includes(ctx.code);
+        const isOvercast = ctx.code === 3 || isRain || isSnow || isFog;
+        const isPartlyCloudy = ctx.code === 1 || ctx.code === 2;
 
-        let extras = "";
-        if (ctx.phase === "night") {
-          for (let i = 0; i < 36; i++) {
-            const x = ((i * 173) % 680) + 20;
-            const y = ((i * 97) % 360) + 30;
-            const r = (i % 3 === 0) ? 1.8 : 1.1;
-            extras += `<circle cx="${x}" cy="${y}" r="${r}" fill="#e2e8f0" opacity="${0.35 + (i % 5) * 0.12}" />`;
+        let palettes = {
+          dawn: ["#13183d", "#5b2a4a", "#d97706"],
+          day: ["#082f49", "#0369a1", "#38bdf8"],
+          dusk: ["#17153b", "#6b2156", "#ea580c"],
+          night: ["#020617", "#0b1530", "#172546"]
+        };
+        if (isStorm) {
+          palettes = {
+            dawn: ["#0f172a", "#1e293b", "#475569"],
+            day: ["#0f172a", "#1e293b", "#334155"],
+            dusk: ["#090d1a", "#1e1b3a", "#3b2c4a"],
+            night: ["#02040a", "#0b1120", "#1e293b"]
+          };
+        } else if (isOvercast) {
+          palettes = {
+            dawn: ["#1e2438", "#3d465c", "#7c6b64"],
+            day: ["#1e293b", "#334155", "#64748b"],
+            dusk: ["#181c30", "#3a364d", "#6e565e"],
+            night: ["#030712", "#111827", "#1f2937"]
+          };
+        }
+        const pal = palettes[ctx.phase] || palettes.night;
+
+        let celestial = "";
+        let stars = "";
+        let clouds = "";
+        let precip = "";
+        let fogLayer = "";
+        let lightningLayer = "";
+
+        // 1. Twinkling Stars & Shooting Star (Night, Dawn, Dusk when not heavily overcast)
+        if ((ctx.phase === "night" || ctx.phase === "dawn" || ctx.phase === "dusk") && !isOvercast) {
+          const starCount = ctx.phase === "night" ? 58 : 22;
+          const maxY = ctx.phase === "night" ? 460 : 250;
+          for (let i = 0; i < starCount; i++) {
+            const x = ((i * 173 + 37) % 660) + 30;
+            const y = ((i * 97 + 29) % maxY) + 28;
+            const r = (i % 7 === 0) ? 2.2 : (i % 3 === 0 ? 1.5 : 1.0);
+            const dur = (2.6 + (i % 5) * 0.9).toFixed(1);
+            const del = ((i * 0.43) % 5).toFixed(2);
+            const col = i % 9 === 0 ? "#bae6fd" : (i % 11 === 0 ? "#fef08a" : "#f8fafc");
+            stars += `<circle class="sky-star" cx="${x}" cy="${y}" r="${r}" fill="${col}" style="--dur:${dur}s;--del:-${del}s" />`;
+          }
+          if (ctx.phase === "night" && !isPartlyCloudy) {
+            stars += `<line class="sky-meteor" x1="120" y1="110" x2="175" y2="135" stroke="url(#meteorGrad)" stroke-width="2" stroke-linecap="round" />`;
           }
         }
+
+        // 2. Moon or Sun Halo
+        if (ctx.phase === "night" && !isOvercast) {
+          celestial += `
+            <circle cx="535" cy="170" r="68" fill="url(#moonHalo)" />
+            <g transform="translate(535 170)">
+              <circle cx="0" cy="0" r="22" fill="#fef3c7" opacity="0.9" />
+              <circle cx="9" cy="-5" r="19" fill="${pal[0]}" />
+            </g>
+          `;
+        } else if (ctx.phase === "day" && !isOvercast) {
+          celestial += `<circle cx="540" cy="165" r="110" fill="url(#sunHalo)" />`;
+        } else if ((ctx.phase === "dawn" || ctx.phase === "dusk") && !isStorm) {
+          const hx = ctx.phase === "dawn" ? 510 : 210;
+          celestial += `<ellipse cx="${hx}" cy="500" rx="220" ry="95" fill="url(#horizonHalo)" />`;
+        }
+
+        // 3. Drifting Parallax Clouds
+        if (isPartlyCloudy || isOvercast) {
+          const cloudFill = isStorm
+            ? "rgba(15, 23, 42, 0.78)"
+            : (ctx.phase === "night" ? "rgba(30, 41, 59, 0.62)" : "rgba(226, 232, 240, 0.22)");
+          const cloudFillBack = isStorm
+            ? "rgba(30, 41, 59, 0.56)"
+            : (ctx.phase === "night" ? "rgba(51, 65, 85, 0.42)" : "rgba(241, 245, 249, 0.14)");
+          const specs = isOvercast
+            ? [
+                { y: 115, s: 1.15, dur: 74, del: -12, f: cloudFillBack },
+                { y: 165, s: 1.35, dur: 58, del: -34, f: cloudFill },
+                { y: 215, s: 1.05, dur: 82, del: -55, f: cloudFillBack },
+                { y: 260, s: 1.25, dur: 64, del: -20, f: cloudFill },
+                { y: 140, s: 0.95, dur: 90, del: -68, f: cloudFillBack }
+              ]
+            : [
+                { y: 145, s: 1.05, dur: 76, del: -18, f: cloudFillBack },
+                { y: 220, s: 0.95, dur: 62, del: -44, f: cloudFill },
+                { y: 185, s: 0.8, dur: 88, del: -70, f: cloudFillBack }
+              ];
+          specs.forEach((c) => {
+            clouds += `
+              <g class="sky-cloud" style="--dur:${c.dur}s;--del:${c.del}s">
+                <g transform="translate(0 ${c.y}) scale(${c.s})">
+                  <path d="M -90 22 Q -90 2 -66 2 Q -56 -22 -28 -22 Q -2 -22 10 -4 Q 26 -14 44 -4 Q 68 -4 72 18 Q 86 20 86 32 L -90 32 Z" fill="${c.f}" />
+                </g>
+              </g>
+            `;
+          });
+        }
+
+        // 4. Animated Rain, Snow, Fog & Lightning
         if (isRain) {
-          for (let i = 0; i < 28; i++) {
-            const x = ((i * 71) % 660) + 30;
-            const y = ((i * 113) % 580) + 60;
-            extras += `<line x1="${x}" y1="${y}" x2="${x - 8}" y2="${y + 26}" stroke="#7dd3fc" stroke-width="1.4" opacity="0.35" />`;
+          const dropCount = isStorm ? 46 : (isDrizzle ? 24 : 36);
+          for (let i = 0; i < dropCount; i++) {
+            const x = ((i * 61 + 19) % 740);
+            const len = isDrizzle ? 16 : (22 + (i % 3) * 8);
+            const dur = (isStorm ? 0.85 : (isDrizzle ? 1.65 : 1.15)) + (i % 4) * 0.18;
+            const del = ((i * 0.27) % 1.8).toFixed(2);
+            const op = (0.28 + (i % 4) * 0.1).toFixed(2);
+            precip += `<line class="sky-rain" x1="${x}" y1="0" x2="${x - 7}" y2="${len}" stroke="#7dd3fc" stroke-width="${isDrizzle ? 1.2 : 1.7}" stroke-linecap="round" opacity="${op}" style="--dur:${dur.toFixed(2)}s;--del:-${del}s" />`;
+          }
+          if (isStorm) {
+            lightningLayer = `<rect class="sky-lightning" width="720" height="720" fill="#e0f2fe" opacity="0" />`;
           }
         } else if (isSnow) {
-          for (let i = 0; i < 32; i++) {
-            const x = ((i * 67) % 660) + 30;
-            const y = ((i * 89) % 580) + 60;
-            extras += `<circle cx="${x}" cy="${y}" r="${2 + (i % 3)}" fill="#ffffff" opacity="0.55" />`;
+          for (let i = 0; i < 40; i++) {
+            const x = ((i * 73 + 11) % 700) + 10;
+            const r = (1.6 + (i % 3) * 1.1).toFixed(1);
+            const dur = (6.5 + (i % 5) * 1.4).toFixed(1);
+            const del = ((i * 0.55) % 8).toFixed(2);
+            const op = (0.45 + (i % 4) * 0.12).toFixed(2);
+            precip += `<circle class="sky-snow" cx="${x}" cy="0" r="${r}" fill="#f8fafc" opacity="${op}" style="--dur:${dur}s;--del:-${del}s" />`;
           }
         }
+
+        if (isFog) {
+          fogLayer = `
+            <ellipse class="sky-fog" cx="360" cy="430" rx="420" ry="75" fill="#cbd5e1" opacity="0.16" style="--dur:16s;--del:0s" />
+            <ellipse class="sky-fog" cx="360" cy="515" rx="440" ry="85" fill="#e2e8f0" opacity="0.2" style="--dur:22s;--del:-7s" />
+          `;
+        }
+
+        // 5. Layered Georgia Foothills & Subtle Pine Ridge
+        const hills = `
+          <path d="M 0 520 Q 150 462 320 498 T 720 482 L 720 720 L 0 720 Z" fill="#09111f" opacity="0.58" />
+          <path d="M 0 560 Q 200 515 390 552 T 720 536 L 720 720 L 0 720 Z" fill="#050a14" opacity="0.78" />
+          <path d="M 0 600 Q 170 572 360 594 T 720 582 L 720 720 L 0 720 Z" fill="#02050b" opacity="0.94" />
+          <g fill="#02050b" opacity="0.92">
+            <polygon points="88,588 97,550 106,588" />
+            <polygon points="104,592 112,562 120,592" />
+            <polygon points="132,594 140,564 148,594" />
+            <polygon points="576,588 585,552 594,588" />
+            <polygon points="594,592 603,558 612,592" />
+            <polygon points="622,586 631,546 640,586" />
+          </g>
+        `;
 
         svg.innerHTML = `
           <defs>
             <linearGradient id="skySceneGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${pal[0]}" />
-              <stop offset="55%" stop-color="${pal[1]}" />
+              <stop offset="56%" stop-color="${pal[1]}" />
               <stop offset="100%" stop-color="${pal[2]}" />
+            </linearGradient>
+            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.32" />
+              <stop offset="60%" stop-color="#93c5fd" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.42" />
+              <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="horizonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fb923c" stop-opacity="0.48" />
+              <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95" />
             </linearGradient>
           </defs>
           <rect width="720" height="720" fill="url(#skySceneGrad)" />
-          ${extras}
-          <path d="M 0 545 Q 180 485 360 520 T 720 510 L 720 720 L 0 720 Z" fill="#040811" opacity="0.65" />
-          <path d="M 0 585 Q 240 545 460 578 T 720 560 L 720 720 L 0 720 Z" fill="#02050b" opacity="0.88" />
+          ${stars}
+          ${celestial}
+          ${clouds}
+          ${lightningLayer}
+          ${precip}
+          ${fogLayer}
+          ${hills}
         `;
       }
 
@@ -1985,8 +2199,6 @@
         return;
       }
 
-      state.lastAiKey = key;
-      state.lastAiTime = now;
       state.aiRequestId += 1;
       const reqId = state.aiRequestId;
 
@@ -1998,12 +2210,27 @@
       const url = `https://image.pollinations.ai/prompt/${prompt}?width=720&height=720&nologo=true&seed=${seed}`;
 
       const pre = new Image();
+      let settled = false;
+      const timeoutId = setTimeout(() => {
+        if (settled || reqId !== state.aiRequestId) return;
+        settled = true;
+        pre.src = "";
+        img.classList.remove("loaded");
+      }, 12000);
+
       pre.onload = () => {
-        if (reqId !== state.aiRequestId || !state.aiBackdropEnabled) return;
+        if (settled || reqId !== state.aiRequestId || !state.aiBackdropEnabled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        state.lastAiKey = key;
+        state.lastAiTime = Date.now();
         img.src = url;
         img.classList.add("loaded");
       };
       pre.onerror = () => {
+        if (settled || reqId !== state.aiRequestId) return;
+        settled = true;
+        clearTimeout(timeoutId);
         img.classList.remove("loaded");
       };
       pre.src = url;
@@ -2450,7 +2677,7 @@
 
         frames.forEach((f) => {
           const tileUrl = `${data.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`;
-          const layer = L.tileLayer(tileUrl, { opacity: 0, zIndex: 10 }).addTo(state.map);
+          const layer = L.tileLayer(tileUrl, { opacity: 0, zIndex: 10, maxNativeZoom: 7, maxZoom: 14 }).addTo(state.map);
           state.radarLayers.push(layer);
         });
 
