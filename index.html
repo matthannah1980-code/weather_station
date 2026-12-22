@@ -64,6 +64,7 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     button {
@@ -3603,48 +3604,61 @@
       // Fun App 4: Magic 8-Ball Tap
       document.getElementById("magic8-shell")?.addEventListener("click", shakeMagic8Ball);
 
-      // Touch Swipe Gestures + Double-Tap Anywhere to Open Mode Menu
+      // Unified Pointer Gestures (Works for both native touch AND mouse-emulated touchscreens)
       const dial = document.getElementById("dial-frame");
-      let touchStartX = 0;
-      let touchStartY = 0;
+      let activePointerId = null;
+      let startX = 0;
+      let startY = 0;
       let lastDialTapTime = 0;
       let lastDialTapX = 0;
       let lastDialTapY = 0;
 
-      dial?.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
+      dial?.addEventListener("pointerdown", (e) => {
+        if (!e.isPrimary) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
 
-      dial?.addEventListener("touchend", (e) => {
-        if (!e.changedTouches.length) return;
-        const endX = e.changedTouches[0].clientX;
-        const endY = e.changedTouches[0].clientY;
-        const dx = endX - touchStartX;
-        const dy = endY - touchStartY;
+      dial?.addEventListener("pointercancel", () => {
+        activePointerId = null;
+      });
+
+      dial?.addEventListener("pointerup", (e) => {
+        if (activePointerId === null || e.pointerId !== activePointerId) return;
+        activePointerId = null;
+
+        const endX = e.clientX;
+        const endY = e.clientY;
+        const dx = endX - startX;
+        const dy = endY - startY;
         const rect = dial.getBoundingClientRect();
 
-        // Easier top pull-down gesture (110px from top edge)
-        if (touchStartY - rect.top < 110 && dy > 45) {
-          openModeDrawer();
-          lastDialTapTime = 0;
-          return;
-        }
-
-        // Double-tap anywhere on open area to open Mode Switcher
-        const isTap = Math.abs(dx) < 18 && Math.abs(dy) < 18;
         const drawerOpen = document.getElementById("mode-drawer")?.classList.contains("open");
         const modalOpen =
           !document.getElementById("display-settings-modal")?.classList.contains("hidden") ||
           !document.getElementById("nws-alert-modal")?.classList.contains("hidden") ||
           document.getElementById("nightstand-overlay")?.classList.contains("active");
-        const onInteractive = e.target.closest("button, a, input, #top-weather-pill, #week-center-hub, #magic8-shell");
+
+        // 1. Pull-down from top edge (110px zone) to open Mode Switcher
+        if (!drawerOpen && !modalOpen && startY - rect.top < 110 && dy > 45) {
+          openModeDrawer();
+          lastDialTapTime = 0;
+          return;
+        }
+
+        // 2. Double-tap anywhere on open area to open Mode Switcher
+        const isTap = Math.abs(dx) < 25 && Math.abs(dy) < 25;
+        const onInteractive =
+          e.target instanceof Element
+            ? e.target.closest("button, a, input, #top-weather-pill, #week-center-hub, #magic8-shell")
+            : null;
 
         if (isTap && !drawerOpen && !modalOpen && !onInteractive) {
           const now = Date.now();
           const distFromLast = Math.hypot(endX - lastDialTapX, endY - lastDialTapY);
-          if (now - lastDialTapTime < 350 && distFromLast < 45) {
+          if (now - lastDialTapTime < 450 && distFromLast < 70) {
             openModeDrawer();
             lastDialTapTime = 0;
             return;
@@ -3652,18 +3666,22 @@
           lastDialTapTime = now;
           lastDialTapX = endX;
           lastDialTapY = endY;
+          return;
         }
 
-        // Don't swipe while panning Leaflet or live Flight Radar iframe
-        const onMap = (state.appMode === "weather" && state.currentView === 1) || (state.appMode === "fun" && state.currentFunApp === 0 && state.flightViewMode !== "scope");
-        if (!onMap && Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        // 3. Horizontal swipe left/right (disabled while panning Radar map or live Flight Radar)
+        const onMap =
+          (state.appMode === "weather" && state.currentView === 1) ||
+          (state.appMode === "fun" && state.currentFunApp === 0 && state.flightViewMode !== "scope");
+        if (!onMap && !drawerOpen && !modalOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          lastDialTapTime = 0;
           if (state.appMode === "weather") {
             switchView(state.currentView + (dx < 0 ? 1 : -1), true);
           } else {
             switchFunApp(state.currentFunApp + (dx < 0 ? 1 : -1));
           }
         }
-      }, { passive: true });
+      });
 
       // Keyboard Shortcuts
       window.addEventListener("keydown", (e) => {
