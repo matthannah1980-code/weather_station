@@ -193,8 +193,8 @@
 
     /* Radar Side Touch Controls */
     .ctrl-btn {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border-subtle);
@@ -249,10 +249,10 @@
     /* 7-Day Radial Forecast Nodes */
     .week-node {
       position: absolute;
-      width: 104px;
-      height: 104px;
-      margin-left: -52px;
-      margin-top: -52px;
+      width: 116px;
+      height: 116px;
+      margin-left: -58px;
+      margin-top: -58px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border-subtle);
@@ -310,33 +310,33 @@
     }
 
     .nav-dot-pill {
-      width: 10px;
-      height: 10px;
+      width: 13px;
+      height: 13px;
       border-radius: 9999px;
-      background: rgba(148, 163, 184, 0.42);
+      background: rgba(148, 163, 184, 0.48);
       transition: width 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .nav-dot-btn.active .nav-dot-pill {
-      width: 24px;
+      width: 30px;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent-glow);
     }
 
     .curved-auto-btn {
-      width: 78px;
-      height: 36px;
-      margin-left: -39px;
-      margin-top: -18px;
+      width: 88px;
+      height: 42px;
+      margin-left: -44px;
+      margin-top: -21px;
       border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 11px;
+      gap: 5px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.06em;
       transition: all 0.2s ease;
@@ -350,10 +350,10 @@
     }
 
     .curved-settings-btn {
-      width: 44px;
-      height: 36px;
-      margin-left: -22px;
-      margin-top: -18px;
+      width: 52px;
+      height: 42px;
+      margin-left: -26px;
+      margin-top: -21px;
       border-radius: 9999px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border-subtle);
@@ -414,12 +414,12 @@
 
     /* Setting Pill Buttons in Modal */
     .setting-pill {
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 16px;
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: #cbd5e1;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -587,7 +587,7 @@
       top: -6px;
       white-space: nowrap;
       font-family: "JetBrains Mono", monospace;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.15;
       padding: 2px 5px;
@@ -619,10 +619,10 @@
     }
 
     .atc-pill-btn {
-      padding: 4px 10px;
+      padding: 6px 14px;
       border-radius: 9999px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--text-main);
@@ -775,9 +775,9 @@
           <path id="daylight-arc-path" d="" fill="none" stroke="var(--accent-secondary)" stroke-width="6" stroke-linecap="round" opacity="0.72" />
           <circle id="daylight-sun-dot" cx="360" cy="28" r="6" fill="var(--accent-secondary)" opacity="0.95" />
 
-          <text x="360" y="54" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">N</text>
-          <text x="670" y="364" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">E</text>
-          <text x="50" y="364" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">W</text>
+          <text x="360" y="58" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">N</text>
+          <text x="668" y="366" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">E</text>
+          <text x="52" y="366" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">W</text>
 
           <g id="wind-compass-pointer" transform="rotate(0 360 360)">
             <polygon points="360,16 351,36 369,36" fill="var(--accent)" />
@@ -786,39 +786,39 @@
         </svg>
 
         <!-- Center Clock & Instrument Readouts -->
-        <div class="relative z-20 w-full h-full flex flex-col items-center justify-center px-16 pb-10">
-          <button id="btn-clock-loc-switch" type="button" class="flex items-center gap-2 mb-1 px-3 py-1 rounded-full hover:bg-slate-800/40 active:scale-95 transition cursor-pointer" title="Tap to switch saved location">
-            <span id="clock-wx-icon" class="text-2xl">--</span>
-            <span id="clock-loc-cond" class="font-mono-num text-xs font-bold tracking-widest uppercase" style="color: var(--accent);">AUBURN, GA • --</span>
+        <div class="relative z-20 w-full h-full flex flex-col items-center justify-center px-12 pb-10">
+          <button id="btn-clock-loc-switch" type="button" class="flex items-center gap-2.5 mb-1 px-4 py-1.5 rounded-full hover:bg-slate-800/40 active:scale-95 transition cursor-pointer" title="Tap to switch saved location">
+            <span id="clock-wx-icon" class="text-4xl">--</span>
+            <span id="clock-loc-cond" class="font-mono-num text-base font-bold tracking-wider uppercase" style="color: var(--accent);">AUBURN, GA • --</span>
           </button>
 
-          <div class="flex items-baseline gap-2 leading-none">
-            <span id="clock-hm" class="font-mono-num text-[92px] font-bold tracking-tight text-white drop-shadow-lg">--:--</span>
+          <div class="flex items-baseline gap-2.5 leading-none">
+            <span id="clock-hm" class="font-mono-num text-[116px] font-bold tracking-tight text-white drop-shadow-lg">--:--</span>
             <div class="flex flex-col items-start">
-              <span id="clock-ampm" class="font-mono-num text-xl font-bold" style="color: var(--accent);">--</span>
-              <span id="clock-sec" class="font-mono-num text-2xl font-semibold text-slate-300">--</span>
+              <span id="clock-ampm" class="font-mono-num text-3xl font-bold" style="color: var(--accent);">--</span>
+              <span id="clock-sec" class="font-mono-num text-3xl font-semibold text-slate-300">--</span>
             </div>
           </div>
 
-          <div id="clock-date" class="text-sm font-semibold tracking-widest uppercase text-slate-300 mt-1 mb-6">---</div>
+          <div id="clock-date" class="text-lg font-bold tracking-widest uppercase text-slate-200 mt-1 mb-5">---</div>
 
-          <div class="grid grid-cols-2 gap-3 w-full max-w-[450px]">
+          <div class="grid grid-cols-2 gap-3.5 w-full max-w-[515px]">
             <div class="stat-card px-4 py-3 flex flex-col items-center">
-              <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">Temp • Hi / Lo</span>
-              <span id="stat-temp-hl" class="font-mono-num text-xl font-bold text-white mt-0.5">--&deg;</span>
+              <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-400">Temp • Hi / Lo</span>
+              <span id="stat-temp-hl" class="font-mono-num text-[26px] font-bold text-white mt-0.5 leading-tight">--&deg;</span>
             </div>
             <div class="stat-card px-4 py-3 flex flex-col items-center">
-              <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">Humidity</span>
-              <span id="stat-humidity" class="font-mono-num text-xl font-bold text-white mt-0.5">--%</span>
+              <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-400">Humidity</span>
+              <span id="stat-humidity" class="font-mono-num text-[28px] font-bold text-white mt-0.5 leading-tight">--%</span>
             </div>
             <div class="stat-card px-4 py-3 flex flex-col items-center">
-              <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">Wind</span>
-              <span id="stat-wind" class="font-mono-num text-xl font-bold text-white mt-0.5">-- mph</span>
+              <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-400">Wind</span>
+              <span id="stat-wind" class="font-mono-num text-[24px] font-bold text-white mt-0.5 leading-tight">-- mph</span>
             </div>
             <div class="stat-card px-4 py-3 flex flex-col items-center">
-              <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">Pressure</span>
-              <span id="stat-pressure" class="font-mono-num text-lg font-bold text-white mt-0.5">-- inHg</span>
-              <span id="stat-pressure-trend" class="font-mono-num text-[10px] font-bold tracking-wider text-slate-400 mt-0.5">STEADY</span>
+              <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-400">Pressure</span>
+              <span id="stat-pressure" class="font-mono-num text-[22px] font-bold text-white mt-0.5 leading-tight">-- inHg</span>
+              <span id="stat-pressure-trend" class="font-mono-num text-xs font-bold tracking-wider text-slate-300 mt-0.5">STEADY</span>
             </div>
           </div>
         </div>
@@ -868,13 +868,13 @@
           <text x="21" y="364" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">W</text>
         </svg>
 
-        <div id="top-weather-pill" class="hud-pill absolute top-[44px] left-1/2 -translate-x-1/2 z-20 px-5 py-2 flex items-center gap-3.5 shadow-xl cursor-pointer" title="Tap location to switch • Double-tap for fullscreen">
-          <span id="radar-wx-icon" class="text-2xl leading-none">--</span>
-          <span id="radar-temp" class="font-mono-num text-3xl font-bold tracking-tight">--&deg;</span>
-          <div class="h-7 w-px bg-slate-700/80"></div>
+        <div id="top-weather-pill" class="hud-pill absolute top-[46px] left-1/2 -translate-x-1/2 z-20 px-6 py-2.5 flex items-center gap-4 shadow-xl cursor-pointer" title="Tap location to switch • Double-tap for fullscreen">
+          <span id="radar-wx-icon" class="text-4xl leading-none">--</span>
+          <span id="radar-temp" class="font-mono-num text-4xl font-bold tracking-tight">--&deg;</span>
+          <div class="h-9 w-px bg-slate-700/80"></div>
           <div id="btn-radar-loc-switch" class="flex flex-col leading-tight">
-            <span id="radar-loc-label" class="font-mono-num text-[11px] font-bold tracking-widest uppercase" style="color: var(--accent);">AUBURN, GA</span>
-            <span id="radar-cond" class="text-xs font-medium text-slate-300 max-w-[125px] truncate">Loading...</span>
+            <span id="radar-loc-label" class="font-mono-num text-sm font-bold tracking-wider uppercase" style="color: var(--accent);">AUBURN, GA</span>
+            <span id="radar-cond" class="text-sm font-semibold text-slate-200 max-w-[155px] truncate">Loading...</span>
           </div>
         </div>
 
@@ -897,10 +897,10 @@
           <svg id="icon-play" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,5 20,12 7,19"/></svg>
         </button>
 
-        <div class="hud-pill absolute bottom-[88px] left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 flex flex-col items-center gap-1 shadow-lg min-w-[190px]">
-          <div class="flex items-center gap-2">
-            <span id="radar-status-dot" class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
-            <span id="radar-timestamp" class="font-mono-num text-[11px] font-bold tracking-wider text-slate-200">RADAR • LOADING</span>
+        <div class="hud-pill absolute bottom-[90px] left-1/2 -translate-x-1/2 z-20 px-5 py-2 flex flex-col items-center gap-1.5 shadow-lg min-w-[230px]">
+          <div class="flex items-center gap-2.5">
+            <span id="radar-status-dot" class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+            <span id="radar-timestamp" class="font-mono-num text-sm font-bold tracking-wider text-slate-100">RADAR • LOADING</span>
           </div>
           <div class="w-full h-1 rounded-full bg-slate-800 overflow-hidden">
             <div id="radar-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 10%; background: var(--accent);"></div>
@@ -912,33 +912,33 @@
       <!-- VIEW 3: 10-HOUR FORECAST & ASTRONOMY                      -->
       <!-- ========================================================= -->
       <section id="view-2" class="view-panel" aria-label="10-Hour Forecast and Astronomy">
-        <div class="w-full h-full flex flex-col items-center justify-between pt-14 pb-[148px] px-14">
+        <div class="w-full h-full flex flex-col items-center justify-between pt-12 pb-[126px] px-10">
           <div class="text-center">
-            <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase" style="color: var(--accent);">10-Hour Forecast</div>
-            <div class="text-xs text-slate-400 mt-0.5">Temperature Trend &amp; Rain Probability</div>
+            <div class="font-mono-num text-base font-bold tracking-[0.18em] uppercase" style="color: var(--accent);">10-Hour Forecast</div>
+            <div class="text-sm text-slate-300 mt-0.5">Temperature Trend &amp; Rain Probability</div>
           </div>
 
-          <div class="stat-card w-full max-w-[540px] px-4 py-3">
-            <svg id="hourly-chart-svg" class="w-full h-[196px]" viewBox="0 0 500 215" aria-label="10-hour temperature chart"></svg>
+          <div class="stat-card w-full max-w-[575px] px-3 py-3">
+            <svg id="hourly-chart-svg" class="w-full h-[220px]" viewBox="0 0 500 220" aria-label="10-hour temperature chart"></svg>
           </div>
 
-          <div class="grid grid-cols-3 gap-3 w-full max-w-[446px]">
-            <div class="stat-card px-3 py-2.5 flex flex-col items-center justify-center text-center">
-              <span class="text-amber-400 text-lg mb-0.5">&#9728;</span>
-              <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">Sunrise</span>
-              <span id="astro-sunrise" class="font-mono-num text-base font-bold text-white mt-0.5">--:--</span>
+          <div class="grid grid-cols-3 gap-3.5 w-full max-w-[505px]">
+            <div class="stat-card px-3 py-3 flex flex-col items-center justify-center text-center">
+              <span class="text-amber-400 text-2xl mb-0.5">&#9728;</span>
+              <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-400">Sunrise</span>
+              <span id="astro-sunrise" class="font-mono-num text-xl font-bold text-white mt-0.5">--:--</span>
             </div>
 
-            <div class="stat-card px-3 py-2.5 flex flex-col items-center justify-center text-center">
-              <svg id="moon-phase-svg" width="34" height="34" viewBox="0 0 40 40" class="mb-0.5"></svg>
-              <span id="astro-moon-name" class="font-mono-num text-[10px] font-bold tracking-wider uppercase text-slate-200 truncate max-w-[120px]">--</span>
-              <span id="astro-moon-illum" class="font-mono-num text-[11px] font-semibold text-slate-400 mt-0.5">--% Lit</span>
+            <div class="stat-card px-3 py-3 flex flex-col items-center justify-center text-center">
+              <svg id="moon-phase-svg" width="42" height="42" viewBox="0 0 40 40" class="mb-0.5"></svg>
+              <span id="astro-moon-name" class="font-mono-num text-xs font-bold tracking-wider uppercase text-slate-100 truncate max-w-[140px]">--</span>
+              <span id="astro-moon-illum" class="font-mono-num text-sm font-semibold text-slate-300 mt-0.5">--% Lit</span>
             </div>
 
-            <div class="stat-card px-3 py-2.5 flex flex-col items-center justify-center text-center">
-              <span class="text-orange-400 text-lg mb-0.5">&#127749;</span>
-              <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">Sunset</span>
-              <span id="astro-sunset" class="font-mono-num text-base font-bold text-white mt-0.5">--:--</span>
+            <div class="stat-card px-3 py-3 flex flex-col items-center justify-center text-center">
+              <span class="text-orange-400 text-2xl mb-0.5">&#127749;</span>
+              <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-400">Sunset</span>
+              <span id="astro-sunset" class="font-mono-num text-xl font-bold text-white mt-0.5">--:--</span>
             </div>
           </div>
         </div>
@@ -951,43 +951,43 @@
         <svg id="week-ring-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 720 720" aria-hidden="true"></svg>
         <div id="week-nodes-layer" class="absolute inset-0"></div>
 
-        <div id="week-center-hub" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[264px] h-[264px] rounded-full flex flex-col items-center justify-center text-center cursor-pointer z-20" style="background: var(--surface-solid); border: 1px solid var(--border-subtle); box-shadow: 0 10px 30px rgba(0,0,0,0.65);">
-          <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 264 264">
-            <circle cx="132" cy="132" r="128" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="4" />
-            <circle id="week-progress-circle" cx="132" cy="132" r="128" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="804.25" stroke-dashoffset="804.25" />
+        <div id="week-center-hub" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[294px] h-[294px] rounded-full flex flex-col items-center justify-center text-center cursor-pointer z-20" style="background: var(--surface-solid); border: 1px solid var(--border-subtle); box-shadow: 0 10px 30px rgba(0,0,0,0.65);">
+          <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 294 294">
+            <circle cx="147" cy="147" r="143" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="5" />
+            <circle id="week-progress-circle" cx="147" cy="147" r="143" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="898.5" stroke-dashoffset="898.5" />
           </svg>
 
-          <span class="font-mono-num text-[10px] font-bold tracking-[0.18em] uppercase" style="color: var(--accent);">7-Day Outlook</span>
-          <span id="week-hub-date" class="text-sm font-bold text-white mt-0.5">Today</span>
+          <span class="font-mono-num text-xs font-bold tracking-[0.16em] uppercase" style="color: var(--accent);">7-Day Outlook</span>
+          <span id="week-hub-date" class="text-lg font-bold text-white mt-0.5">Today</span>
 
           <div class="flex items-center gap-3 my-1.5">
-            <span id="week-hub-icon" class="text-4xl leading-none">--</span>
+            <span id="week-hub-icon" class="text-5xl leading-none">--</span>
             <div class="text-left leading-tight">
-              <div id="week-hub-hi" class="font-mono-num text-3xl font-bold text-amber-300">--&deg;</div>
-              <div id="week-hub-lo" class="font-mono-num text-sm font-semibold text-sky-300">Low --&deg;</div>
+              <div id="week-hub-hi" class="font-mono-num text-4xl font-bold text-amber-300">--&deg;</div>
+              <div id="week-hub-lo" class="font-mono-num text-base font-semibold text-sky-300">Low --&deg;</div>
             </div>
           </div>
 
-          <span id="week-hub-cond" class="text-xs font-medium text-slate-300 max-w-[190px] truncate mb-2">--</span>
+          <span id="week-hub-cond" class="text-sm font-semibold text-slate-200 max-w-[220px] truncate mb-2">--</span>
 
-          <div class="grid grid-cols-3 gap-1.5 w-[210px] text-center">
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1 px-1">
-              <div class="font-mono-num text-[9px] text-slate-400">RAIN</div>
-              <div id="week-hub-rain" class="font-mono-num text-xs font-bold text-sky-300">--%</div>
+          <div class="grid grid-cols-3 gap-1.5 w-[232px] text-center">
+            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1.5 px-1">
+              <div class="font-mono-num text-[11px] text-slate-400">RAIN</div>
+              <div id="week-hub-rain" class="font-mono-num text-sm font-bold text-sky-300">--%</div>
             </div>
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1 px-1">
-              <div class="font-mono-num text-[9px] text-slate-400">WIND</div>
-              <div id="week-hub-wind" class="font-mono-num text-xs font-bold text-slate-100">--</div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1.5 px-1">
+              <div class="font-mono-num text-[11px] text-slate-400">WIND</div>
+              <div id="week-hub-wind" class="font-mono-num text-sm font-bold text-slate-100">--</div>
             </div>
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1 px-1">
-              <div class="font-mono-num text-[9px] text-slate-400">UV</div>
-              <div id="week-hub-uv" class="font-mono-num text-xs font-bold text-amber-300">--</div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1.5 px-1">
+              <div class="font-mono-num text-[11px] text-slate-400">UV</div>
+              <div id="week-hub-uv" class="font-mono-num text-sm font-bold text-amber-300">--</div>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 mt-2">
-            <span id="week-cycle-dot" class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>
-            <span id="week-cycle-status" class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">AUTO 10S</span>
+            <span id="week-cycle-dot" class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+            <span id="week-cycle-status" class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-300">AUTO 10S</span>
           </div>
         </div>
       </section>
@@ -1008,53 +1008,53 @@
         </svg>
 
         <div class="relative z-10 w-full h-full flex items-center justify-center">
-          <div class="absolute top-[64px] left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
-            <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase" style="color: var(--accent);">Air Quality &amp; UV</div>
-            <div class="text-xs text-slate-400 mt-0.5">Atmospheric &amp; Comfort Gauges</div>
+          <div class="absolute top-[52px] left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+            <div class="font-mono-num text-base font-bold tracking-[0.18em] uppercase" style="color: var(--accent);">Air Quality &amp; UV</div>
+            <div class="text-sm text-slate-300 mt-0.5">Atmospheric &amp; Comfort Gauges</div>
           </div>
 
-          <div class="grid grid-cols-2 grid-rows-2 gap-4 w-[376px] h-[376px]">
+          <div class="grid grid-cols-2 grid-rows-2 gap-4 w-[420px] h-[406px] mt-2">
             <div class="stat-card w-full h-full p-4 flex flex-col items-center justify-center text-center">
-              <span class="font-mono-num text-[11px] font-bold tracking-widest uppercase text-slate-400">US AQI</span>
-              <span id="aq-aqi-val" class="font-mono-num text-5xl font-bold text-emerald-400 my-1.5 leading-none">--</span>
-              <span id="aq-aqi-cat" class="font-mono-num text-xs font-bold tracking-wider uppercase text-emerald-300">GOOD</span>
-              <span id="aq-pm25" class="font-mono-num text-[11px] text-slate-400 mt-1.5">PM2.5 -- &mu;g/m&sup3;</span>
+              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300">US AQI</span>
+              <span id="aq-aqi-val" class="font-mono-num text-6xl font-bold text-emerald-400 my-1 leading-none">--</span>
+              <span id="aq-aqi-cat" class="font-mono-num text-sm font-bold tracking-wider uppercase text-emerald-300">GOOD</span>
+              <span id="aq-pm25" class="font-mono-num text-xs text-slate-300 mt-1.5">PM2.5 -- &mu;g/m&sup3;</span>
             </div>
 
             <div class="stat-card w-full h-full p-4 flex flex-col items-center justify-center text-center">
-              <span class="font-mono-num text-[11px] font-bold tracking-widest uppercase text-slate-400">UV Index</span>
-              <span id="aq-uv-val" class="font-mono-num text-5xl font-bold text-amber-400 my-1.5 leading-none">--</span>
-              <span id="aq-uv-cat" class="font-mono-num text-xs font-bold tracking-wider uppercase text-amber-300">LOW</span>
-              <span id="aq-uv-peak" class="font-mono-num text-[11px] text-slate-400 mt-1.5">Peak Today --</span>
+              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300">UV Index</span>
+              <span id="aq-uv-val" class="font-mono-num text-6xl font-bold text-amber-400 my-1 leading-none">--</span>
+              <span id="aq-uv-cat" class="font-mono-num text-sm font-bold tracking-wider uppercase text-amber-300">LOW</span>
+              <span id="aq-uv-peak" class="font-mono-num text-xs text-slate-300 mt-1.5">Peak Today --</span>
             </div>
 
             <div class="stat-card w-full h-full p-3 flex flex-col items-center justify-center text-center">
-              <svg width="148" height="82" viewBox="0 0 160 86" class="overflow-visible">
-                <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" stroke-linecap="round" />
-                <path id="dew-mini-arc" d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
-                <text id="aq-dew-val" x="80" y="62" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700" font-family="JetBrains Mono, monospace">--&deg;</text>
-                <text id="aq-dew-cat" x="80" y="79" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">--</text>
+              <svg width="166" height="94" viewBox="0 0 160 88" class="overflow-visible">
+                <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="11" stroke-linecap="round" />
+                <path id="dew-mini-arc" d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
+                <text id="aq-dew-val" x="80" y="62" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800" font-family="JetBrains Mono, monospace">--&deg;</text>
+                <text id="aq-dew-cat" x="80" y="82" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">--</text>
               </svg>
-              <span class="font-mono-num text-[11px] font-bold tracking-widest uppercase text-slate-400 mt-2">Dew Point</span>
+              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300 mt-2">Dew Point</span>
             </div>
 
             <div class="stat-card w-full h-full p-3 flex flex-col items-center justify-center text-center">
-              <svg width="148" height="82" viewBox="0 0 160 86" class="overflow-visible">
-                <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" stroke-linecap="round" />
-                <path id="feels-mini-arc" d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#60a5fa" stroke-width="10" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
-                <text id="aq-feels-val" x="80" y="62" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700" font-family="JetBrains Mono, monospace">--&deg;</text>
-                <text id="aq-feels-diff" x="80" y="79" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">--</text>
+              <svg width="166" height="94" viewBox="0 0 160 88" class="overflow-visible">
+                <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="11" stroke-linecap="round" />
+                <path id="feels-mini-arc" d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#60a5fa" stroke-width="11" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
+                <text id="aq-feels-val" x="80" y="62" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800" font-family="JetBrains Mono, monospace">--&deg;</text>
+                <text id="aq-feels-diff" x="80" y="82" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">--</text>
               </svg>
-              <span class="font-mono-num text-[11px] font-bold tracking-widest uppercase text-slate-400 mt-2">Feels Like</span>
+              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300 mt-2">Feels Like</span>
             </div>
           </div>
 
-          <div class="hud-pill absolute bottom-[92px] left-1/2 -translate-x-1/2 px-4 py-1.5 flex items-center gap-2.5 shadow-lg whitespace-nowrap">
-            <span id="pollen-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span class="font-mono-num text-[10px] font-bold tracking-widest uppercase text-slate-400">GA POLLEN</span>
-            <span id="aq-pollen-level" class="font-mono-num text-xs font-bold text-emerald-300">LOW</span>
-            <div class="h-3 w-px bg-slate-700"></div>
-            <span id="aq-pollen-detail" class="font-mono-num text-[10px] font-semibold text-slate-300">Tree • Grass • Mold</span>
+          <div class="hud-pill absolute bottom-[92px] left-1/2 -translate-x-1/2 px-5 py-2 flex items-center gap-2.5 shadow-lg whitespace-nowrap">
+            <span id="pollen-dot" class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-300">GA POLLEN</span>
+            <span id="aq-pollen-level" class="font-mono-num text-sm font-bold text-emerald-300">LOW</span>
+            <div class="h-3.5 w-px bg-slate-700"></div>
+            <span id="aq-pollen-detail" class="font-mono-num text-xs font-semibold text-slate-200">Tree • Grass • Mold</span>
           </div>
         </div>
       </section>
@@ -1293,13 +1293,13 @@
                 </defs>
                 <polygon points="110,196 22,42 198,42" fill="url(#m8TriGrad)" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" opacity="0.94" />
               </svg>
-              <div id="magic8-answer" class="absolute top-[58px] left-1/2 -translate-x-1/2 w-[112px] text-center font-mono-num text-[13px] font-extrabold leading-tight tracking-wide uppercase text-sky-50 pointer-events-none">
+              <div id="magic8-answer" class="absolute top-[54px] left-1/2 -translate-x-1/2 w-[126px] text-center font-mono-num text-base font-extrabold leading-tight tracking-wide uppercase text-sky-50 pointer-events-none">
                 ASK &amp; TAP
               </div>
             </div>
           </div>
 
-          <div id="magic8-hint" class="absolute bottom-[104px] left-1/2 -translate-x-1/2 font-mono-num text-[11px] font-bold tracking-[0.22em] uppercase text-slate-400 pointer-events-none">
+          <div id="magic8-hint" class="absolute bottom-[104px] left-1/2 -translate-x-1/2 font-mono-num text-sm font-bold tracking-[0.2em] uppercase text-slate-300 pointer-events-none">
             TAP SPHERE TO SHAKE
           </div>
         </div>
@@ -1330,7 +1330,7 @@
         </div>
 
         <button id="btn-display-settings" type="button" class="curved-hit curved-settings-btn" style="left: 505px; top: 651px; transform: rotate(-26deg);" aria-label="Display Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <circle cx="12" cy="12" r="4"/>
             <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
             <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
@@ -1425,62 +1425,62 @@
       </div>
 
       <div id="mode-drawer" aria-label="Mode Switcher">
-        <span class="font-mono-num text-xs font-bold tracking-[0.22em] uppercase mb-1" style="color: var(--accent);">Mode Switcher</span>
-        <h2 class="text-xl font-bold text-white mb-4">Choose Display Mode</h2>
+        <span class="font-mono-num text-sm font-bold tracking-[0.22em] uppercase mb-1" style="color: var(--accent);">Mode Switcher</span>
+        <h2 class="text-2xl font-bold text-white mb-4">Choose Display Mode</h2>
 
-        <div class="w-full flex flex-col items-center gap-3 mb-5">
+        <div class="w-full flex flex-col items-center gap-3.5 mb-5">
           <button id="btn-select-weather-mode" type="button" class="mode-card active-mode">
             <div>
-              <div class="font-mono-num text-xs font-bold tracking-widest uppercase" style="color: var(--accent);">Weather Suite</div>
-              <div class="text-base font-bold text-white mt-0.5">Clock, Radar &amp; Forecasts</div>
-              <div class="text-xs text-slate-400 mt-0.5">5 weather instruments + NWS severe alerts</div>
+              <div class="font-mono-num text-sm font-bold tracking-widest uppercase" style="color: var(--accent);">Weather Suite</div>
+              <div class="text-xl font-bold text-white mt-0.5">Clock, Radar &amp; Forecasts</div>
+              <div class="text-sm text-slate-300 mt-0.5">5 weather instruments + NWS alerts</div>
             </div>
-            <span class="text-3xl">&#9925;</span>
+            <span class="text-4xl">&#9925;</span>
           </button>
 
-          <div class="w-full max-w-[420px]">
-            <div class="font-mono-num text-[10px] font-bold tracking-[0.2em] uppercase text-amber-300 mb-2 pl-1">Fun Apps</div>
-            <div class="grid grid-cols-2 gap-2.5">
+          <div class="w-full max-w-[440px]">
+            <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-amber-300 mb-2 pl-1">Fun Apps</div>
+            <div class="grid grid-cols-2 gap-3">
               <button type="button" class="mode-fun-tile" data-fun-select="0">
                 <div class="flex items-center justify-between">
-                  <span class="text-xl">&#9992;&#65039;</span>
-                  <span class="font-mono-num text-[9px] text-slate-400">ADS-B</span>
+                  <span class="text-3xl">&#9992;&#65039;</span>
+                  <span class="font-mono-num text-xs text-slate-300">ADS-B</span>
                 </div>
-                <div class="text-xs font-bold text-white mt-1">Flight Radar</div>
-                <div class="text-[10px] text-slate-400">Live aircraft map</div>
+                <div class="text-base font-bold text-white mt-1.5">Flight Radar</div>
+                <div class="text-xs text-slate-300">Live aircraft map</div>
               </button>
 
               <button type="button" class="mode-fun-tile" data-fun-select="1">
                 <div class="flex items-center justify-between">
-                  <span class="text-xl">&#128752;</span>
-                  <span class="font-mono-num text-[9px] text-slate-400">ORBIT</span>
+                  <span class="text-3xl">&#128752;</span>
+                  <span class="font-mono-num text-xs text-slate-300">ORBIT</span>
                 </div>
-                <div class="text-xs font-bold text-white mt-1">ISS &amp; Star Chart</div>
-                <div class="text-[10px] text-slate-400">Live ISS + night sky</div>
+                <div class="text-base font-bold text-white mt-1.5">ISS &amp; Stars</div>
+                <div class="text-xs text-slate-300">Live ISS + night sky</div>
               </button>
 
               <button type="button" class="mode-fun-tile" data-fun-select="2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xl">&#127757;</span>
-                  <span class="font-mono-num text-[9px] text-slate-400">NOAA</span>
+                  <span class="text-3xl">&#127757;</span>
+                  <span class="font-mono-num text-xs text-slate-300">NOAA</span>
                 </div>
-                <div class="text-xs font-bold text-white mt-1">Space &amp; Quakes</div>
-                <div class="text-[10px] text-slate-400">Aurora + M4.0+ map</div>
+                <div class="text-base font-bold text-white mt-1.5">Space &amp; Quakes</div>
+                <div class="text-xs text-slate-300">Aurora + M4.0+ map</div>
               </button>
 
               <button type="button" class="mode-fun-tile" data-fun-select="3">
                 <div class="flex items-center justify-between">
-                  <span class="text-xl">&#127921;</span>
-                  <span class="font-mono-num text-[9px] text-slate-400">TAP</span>
+                  <span class="text-3xl">&#127921;</span>
+                  <span class="font-mono-num text-xs text-slate-300">TAP</span>
                 </div>
-                <div class="text-xs font-bold text-white mt-1">Magic 8-Ball</div>
-                <div class="text-[10px] text-slate-400">Ask &amp; tap sphere</div>
+                <div class="text-base font-bold text-white mt-1.5">Magic 8-Ball</div>
+                <div class="text-xs text-slate-300">Ask &amp; tap sphere</div>
               </button>
             </div>
           </div>
         </div>
 
-        <button id="btn-close-mode-drawer" type="button" class="px-8 py-2.5 rounded-full bg-slate-800 border border-slate-600 text-xs font-bold tracking-widest uppercase text-white active:scale-95">
+        <button id="btn-close-mode-drawer" type="button" class="px-10 py-3 rounded-full bg-slate-800 border border-slate-500 text-sm font-bold tracking-widest uppercase text-white active:scale-95">
           Close
         </button>
       </div>
@@ -1499,7 +1499,7 @@
       </div>
 
       <!-- Toast Message -->
-      <div id="hud-toast" class="hud-pill px-4 py-1.5 font-mono-num text-[11px] font-bold tracking-wider uppercase text-white shadow-xl"></div>
+      <div id="hud-toast" class="hud-pill px-5 py-2 font-mono-num text-sm font-bold tracking-wider uppercase text-white shadow-xl"></div>
 
       <!-- Night Dimmer & NWS Bezel Alert Glow -->
       <div id="night-dimmer" aria-hidden="true"></div>
@@ -2166,10 +2166,10 @@
           bars += `<rect x="${(c.x - 9).toFixed(1)}" y="${(164 - barH).toFixed(1)}" width="18" height="${barH.toFixed(1)}" rx="4" fill="#38bdf8" opacity="0.28" />`;
         }
         nodes += `
-          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--accent)" stroke="#0f172a" stroke-width="1.5" />
-          <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">${c.temp}°</text>
-          <text x="${c.x.toFixed(1)}" y="182" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">${c.label}</text>
-          <text x="${c.x.toFixed(1)}" y="202" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">${c.rain > 0 ? c.rain + "%" : ""}</text>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="#0f172a" stroke-width="1.5" />
+          <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="JetBrains Mono, monospace">${c.temp}°</text>
+          <text x="${c.x.toFixed(1)}" y="185" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">${c.label}</text>
+          <text x="${c.x.toFixed(1)}" y="208" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">${c.rain > 0 ? c.rain + "%" : ""}</text>
         `;
       });
 
@@ -2249,9 +2249,9 @@
         btn.style.left = `${pos.x.toFixed(1)}px`;
         btn.style.top = `${pos.y.toFixed(1)}px`;
         btn.innerHTML = `
-          <span class="font-mono-num text-[10px] font-bold tracking-wider text-slate-300">${dayLbl}</span>
-          <span class="text-2xl leading-none my-0.5">${icon}</span>
-          <span class="font-mono-num text-xs font-bold text-amber-300">${hi}° <span class="text-sky-300">${lo}°</span></span>
+          <span class="font-mono-num text-xs font-bold tracking-wider text-slate-200">${dayLbl}</span>
+          <span class="text-3xl leading-none my-0.5">${icon}</span>
+          <span class="font-mono-num text-sm font-bold text-amber-300">${hi}° <span class="text-sky-300">${lo}°</span></span>
         `;
         btn.addEventListener("click", () => {
           state.selectedWeekIdx = i;
@@ -2298,7 +2298,7 @@
       updateWeekHub();
 
       const circ = document.getElementById("week-progress-circle");
-      const circumference = 804.25;
+      const circumference = 898.5;
 
       state.weekTimer = setInterval(() => {
         if (state.weekAutoPaused || state.currentView !== 3 || state.appMode !== "weather") return;
