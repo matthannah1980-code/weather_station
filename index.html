@@ -63,6 +63,11 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      touch-action: manipulation;
     }
 
     html, body {
@@ -449,14 +454,14 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 168px;
-      height: 44px;
+      width: 180px;
+      height: 56px;
       z-index: 54;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 7px;
+      padding-top: 10px;
       cursor: pointer;
     }
 
@@ -1414,7 +1419,7 @@
       <!-- ========================================================= -->
       <!-- TOP PULL-DOWN MODE SWITCHER (WEATHER VS. FUN APPS)        -->
       <!-- ========================================================= -->
-      <div id="mode-grab-bar" title="Pull down or tap to switch modes (Key: M)">
+      <div id="mode-grab-bar" title="Pull down, tap, or double-tap dial to switch modes (Key: M)">
         <div id="mode-grab-pill"></div>
       </div>
 
@@ -3598,10 +3603,14 @@
       // Fun App 4: Magic 8-Ball Tap
       document.getElementById("magic8-shell")?.addEventListener("click", shakeMagic8Ball);
 
-      // Touch Swipe Gestures
+      // Touch Swipe Gestures + Double-Tap Anywhere to Open Mode Menu
       const dial = document.getElementById("dial-frame");
       let touchStartX = 0;
       let touchStartY = 0;
+      let lastDialTapTime = 0;
+      let lastDialTapX = 0;
+      let lastDialTapY = 0;
+
       dial?.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
@@ -3610,13 +3619,39 @@
 
       dial?.addEventListener("touchend", (e) => {
         if (!e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
+        const endX = e.changedTouches[0].clientX;
+        const endY = e.changedTouches[0].clientY;
+        const dx = endX - touchStartX;
+        const dy = endY - touchStartY;
         const rect = dial.getBoundingClientRect();
 
-        if (touchStartY - rect.top < 75 && dy > 55) {
+        // Easier top pull-down gesture (110px from top edge)
+        if (touchStartY - rect.top < 110 && dy > 45) {
           openModeDrawer();
+          lastDialTapTime = 0;
           return;
+        }
+
+        // Double-tap anywhere on open area to open Mode Switcher
+        const isTap = Math.abs(dx) < 18 && Math.abs(dy) < 18;
+        const drawerOpen = document.getElementById("mode-drawer")?.classList.contains("open");
+        const modalOpen =
+          !document.getElementById("display-settings-modal")?.classList.contains("hidden") ||
+          !document.getElementById("nws-alert-modal")?.classList.contains("hidden") ||
+          document.getElementById("nightstand-overlay")?.classList.contains("active");
+        const onInteractive = e.target.closest("button, a, input, #top-weather-pill, #week-center-hub, #magic8-shell");
+
+        if (isTap && !drawerOpen && !modalOpen && !onInteractive) {
+          const now = Date.now();
+          const distFromLast = Math.hypot(endX - lastDialTapX, endY - lastDialTapY);
+          if (now - lastDialTapTime < 350 && distFromLast < 45) {
+            openModeDrawer();
+            lastDialTapTime = 0;
+            return;
+          }
+          lastDialTapTime = now;
+          lastDialTapX = endX;
+          lastDialTapY = endY;
         }
 
         // Don't swipe while panning Leaflet or live Flight Radar iframe
