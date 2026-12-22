@@ -1597,7 +1597,7 @@
       weekStepSec: 10,
       weekLoopsInCycle: 2,
       defaultTheme: "dark",
-      defaultNightMode: "auto",
+      defaultNightMode: "off",
       defaultDimLevel: 0.55,
       nightStartHour: 22,
       nightEndHour: 6.5,
@@ -2791,7 +2791,7 @@
     function updateNightDimmer() {
       const dimmer = document.getElementById("night-dimmer");
       if (!dimmer) return;
-      const shouldDim = state.nightMode === "on" || (state.nightMode === "auto" && isNightHours());
+      const shouldDim = state.nightMode === "on";
       dimmer.style.opacity = shouldDim ? String(state.dimLevel) : "0";
       document.querySelectorAll(".night-opt").forEach((b) => b.classList.toggle("selected", b.dataset.night === state.nightMode));
       document.querySelectorAll(".dim-opt").forEach((b) => b.classList.toggle("selected", Number(b.dataset.dim) === state.dimLevel));
