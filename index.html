@@ -1479,10 +1479,13 @@
         </div>
 
         <div class="flex items-center gap-3">
-          <button id="btn-preview-scenes" type="button" class="px-5 py-2.5 rounded-full bg-slate-800 border border-slate-600 text-xs font-bold tracking-wider uppercase text-cyan-300 active:scale-95">
+          <button id="btn-preview-scenes" type="button" class="px-4 py-2.5 rounded-full bg-slate-800 border border-slate-600 text-xs font-bold tracking-wider uppercase text-cyan-300 active:scale-95">
             Preview Scenes
           </button>
-          <button id="display-modal-close" type="button" class="px-8 py-2.5 rounded-full bg-slate-800 border border-slate-500 text-xs font-bold tracking-widest uppercase text-white active:scale-95">
+          <button id="btn-shutdown-pi" type="button" class="px-4 py-2.5 rounded-full bg-red-950/85 border border-red-500/70 text-xs font-bold tracking-wider uppercase text-red-200 active:scale-95">
+            Shutdown Pi
+          </button>
+          <button id="display-modal-close" type="button" class="px-7 py-2.5 rounded-full bg-slate-800 border border-slate-500 text-xs font-bold tracking-widest uppercase text-white active:scale-95">
             Done
           </button>
         </div>
@@ -3710,8 +3713,41 @@
       document.getElementById("btn-display-settings")?.addEventListener("click", () => {
         document.getElementById("display-settings-modal")?.classList.remove("hidden");
       });
+      let shutdownArmed = false;
+      let shutdownResetTimer = null;
+      const resetShutdownBtn = () => {
+        shutdownArmed = false;
+        clearTimeout(shutdownResetTimer);
+        const btn = document.getElementById("btn-shutdown-pi");
+        if (btn) {
+          btn.textContent = "Shutdown Pi";
+          btn.classList.remove("bg-red-600", "text-white", "border-red-300");
+        }
+      };
+
       document.getElementById("display-modal-close")?.addEventListener("click", () => {
+        resetShutdownBtn();
         document.getElementById("display-settings-modal")?.classList.add("hidden");
+      });
+
+      document.getElementById("btn-shutdown-pi")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        if (!shutdownArmed) {
+          shutdownArmed = true;
+          btn.textContent = "Tap Again to Power Off";
+          btn.classList.add("bg-red-600", "text-white", "border-red-300");
+          clearTimeout(shutdownResetTimer);
+          shutdownResetTimer = setTimeout(resetShutdownBtn, 5000);
+          return;
+        }
+        resetShutdownBtn();
+        document.getElementById("display-settings-modal")?.classList.add("hidden");
+        showToast("SHUTTING DOWN PI...");
+        try {
+          await fetch("http://127.0.0.1:8765/shutdown", { method: "POST", mode: "no-cors" });
+        } catch (err) {
+          showToast("SHUTDOWN SERVICE NOT RUNNING");
+        }
       });
 
       document.querySelectorAll(".theme-opt").forEach((btn) => {
