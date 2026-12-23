@@ -351,8 +351,9 @@
       background: rgba(8, 36, 18, 0.96);
     }
 
-    /* Curved Bottom Navigation Bar */
+    /* Curved Bottom Navigation Bar (Hidden for Hands-Off Mode) */
     #curved-nav-shell {
+      display: none !important;
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -1505,7 +1506,7 @@
       nightEndHour: 6.5,
       defaultAiBackdrop: false,
       aiRefreshMs: 30 * 60 * 1000,
-      defaultStormAutoJump: true,
+      defaultStormAutoJump: false,
       defaultNightstandMode: false,
       flightRefreshMs: 12000
     };
@@ -1723,16 +1724,20 @@
         tile.classList.toggle("active-mode", target >= 5 && Number(tile.dataset.funSelect) === target - 5);
       });
 
-      if (target === 1 && state.map) {
-        setTimeout(() => state.map.invalidateSize(), 60);
-      } else if (target === 3) {
-        startWeekCycle(true);
-      } else if (target === 5) {
-        startFlightTracker();
-      } else if (target === 6) {
-        startIssSkyApp();
-      } else if (target === 7) {
-        startSpaceQuakeApp();
+      try {
+        if (target === 1 && state.map) {
+          setTimeout(() => state.map.invalidateSize(), 60);
+        } else if (target === 3) {
+          startWeekCycle(true);
+        } else if (target === 5) {
+          startFlightTracker();
+        } else if (target === 6) {
+          startIssSkyApp();
+        } else if (target === 7) {
+          startSpaceQuakeApp();
+        }
+      } catch (err) {
+        console.warn("View init error:", err);
       }
 
       if (userTriggered) {
