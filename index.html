@@ -739,74 +739,6 @@
       z-index: 30;
     }
 
-    /* Fun App 4: Tappable Magic 8-Ball */
-    #magic8-shell {
-      position: relative;
-      width: 720px;
-      height: 720px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 24%, #334155 0%, #0f172a 26%, #05070c 62%, #000000 100%);
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    #magic8-gloss {
-      position: absolute;
-      top: 42px;
-      left: 96px;
-      width: 240px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 58%, transparent 78%);
-      transform: rotate(-28deg);
-      pointer-events: none;
-    }
-
-    #magic8-window {
-      width: 316px;
-      height: 316px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, #172554 0%, #091026 62%, #02040a 100%);
-      box-shadow:
-        inset 0 14px 32px rgba(0, 0, 0, 0.92),
-        inset 0 -8px 20px rgba(56, 189, 248, 0.18),
-        0 0 0 12px #0b101b,
-        0 0 0 15px rgba(148, 163, 184, 0.22),
-        0 18px 44px rgba(0, 0, 0, 0.85);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    #magic8-triangle-wrap {
-      width: 230px;
-      height: 230px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #magic8-triangle-wrap.swirling {
-      opacity: 0.08;
-      transform: scale(0.55) rotate(220deg);
-    }
-
-    @keyframes magic8Shake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      18% { transform: translate(-12px, 6px) rotate(-3deg); }
-      36% { transform: translate(11px, -8px) rotate(3deg); }
-      54% { transform: translate(-8px, -6px) rotate(-2deg); }
-      72% { transform: translate(8px, 6px) rotate(2deg); }
-    }
-
-    #magic8-window.shaking {
-      animation: magic8Shake 0.58s ease-in-out;
-    }
-
     .mode-fun-tile {
       padding: 12px 14px;
       border-radius: 18px;
@@ -1343,61 +1275,23 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- FUN APP 4: TAPPABLE MAGIC 8-BALL                          -->
-      <!-- ========================================================= -->
-      <section id="fun-3" class="view-panel" aria-label="Tappable Magic 8-Ball">
-        <div id="magic8-shell" class="flex flex-col items-center justify-center">
-          <div id="magic8-gloss" aria-hidden="true"></div>
-
-          <div class="absolute top-[56px] left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white/90 text-slate-950 flex items-center justify-center font-extrabold text-3xl shadow-lg pointer-events-none" style="box-shadow: 0 4px 18px rgba(0,0,0,0.65);">
-            8
-          </div>
-
-          <div id="magic8-window">
-            <div id="magic8-triangle-wrap">
-              <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-2xl" aria-hidden="true">
-                <defs>
-                  <linearGradient id="m8TriGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#3b82f6" />
-                    <stop offset="100%" stop-color="#1d4ed8" />
-                  </linearGradient>
-                </defs>
-                <polygon points="110,196 22,42 198,42" fill="url(#m8TriGrad)" stroke="#60a5fa" stroke-width="2.5" stroke-linejoin="round" opacity="0.94" />
-              </svg>
-              <div id="magic8-answer" class="absolute top-[54px] left-1/2 -translate-x-1/2 w-[126px] text-center font-mono-num text-base font-extrabold leading-tight tracking-wide uppercase text-sky-50 pointer-events-none">
-                ASK &amp; TAP
-              </div>
-            </div>
-          </div>
-
-          <div id="magic8-hint" class="absolute bottom-[104px] left-1/2 -translate-x-1/2 font-mono-num text-sm font-bold tracking-[0.2em] uppercase text-slate-300 pointer-events-none">
-            TAP SPHERE TO SHAKE
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
       <!-- CURVED BOTTOM NAVIGATION BAR                              -->
       <!-- ========================================================= -->
       <nav id="curved-nav-shell" aria-label="Dashboard View Navigation">
         <button id="btn-auto-cycle" type="button" class="curved-hit curved-auto-btn font-mono-num" style="left: 215px; top: 651px; transform: rotate(26deg);" title="Toggle Auto-Cycle (Key: C)">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-          <span id="auto-cycle-label">60S</span>
+          <span id="auto-cycle-label">120S</span>
         </button>
 
         <div id="weather-dots-group">
-          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 294px; top: 678px; transform: rotate(12deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 327px; top: 683px; transform: rotate(6deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 360px; top: 685px; transform: rotate(0deg);" aria-label="10-Hour Forecast View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 393px; top: 683px; transform: rotate(-6deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 426px; top: 678px; transform: rotate(-12deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
-        </div>
-
-        <div id="fun-dots-group" class="hidden">
-          <button type="button" class="curved-hit nav-dot-btn fun-dot-btn active" data-fun="0" style="left: 306px; top: 680px; transform: rotate(9deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn fun-dot-btn" data-fun="1" style="left: 342px; top: 684px; transform: rotate(3deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn fun-dot-btn" data-fun="2" style="left: 378px; top: 684px; transform: rotate(-3deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn fun-dot-btn" data-fun="3" style="left: 414px; top: 680px; transform: rotate(-9deg);" aria-label="Magic 8-Ball"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 272px; top: 673px; transform: rotate(15.8deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 297px; top: 679px; transform: rotate(11.2deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 322px; top: 683px; transform: rotate(6.8deg);" aria-label="10-Hour Forecast View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 347px; top: 685px; transform: rotate(2.2deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 373px; top: 685px; transform: rotate(-2.2deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 398px; top: 683px; transform: rotate(-6.8deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 423px; top: 679px; transform: rotate(-11.2deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 448px; top: 673px; transform: rotate(-15.8deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
         </div>
 
         <button id="btn-display-settings" type="button" class="curved-hit curved-settings-btn" style="left: 505px; top: 651px; transform: rotate(-26deg);" aria-label="Display Settings">
@@ -1546,22 +1440,13 @@
                 <div class="text-xs text-slate-300">Live ISS + night sky</div>
               </button>
 
-              <button type="button" class="mode-fun-tile" data-fun-select="2">
+              <button type="button" class="mode-fun-tile col-span-2" data-fun-select="2">
                 <div class="flex items-center justify-between">
                   <span class="text-3xl">&#127757;</span>
-                  <span class="font-mono-num text-xs text-slate-300">NOAA</span>
+                  <span class="font-mono-num text-xs text-slate-300">NOAA • USGS</span>
                 </div>
-                <div class="text-base font-bold text-white mt-1.5">Space &amp; Quakes</div>
-                <div class="text-xs text-slate-300">Aurora + M4.0+ map</div>
-              </button>
-
-              <button type="button" class="mode-fun-tile" data-fun-select="3">
-                <div class="flex items-center justify-between">
-                  <span class="text-3xl">&#127921;</span>
-                  <span class="font-mono-num text-xs text-slate-300">TAP</span>
-                </div>
-                <div class="text-base font-bold text-white mt-1.5">Magic 8-Ball</div>
-                <div class="text-xs text-slate-300">Ask &amp; tap sphere</div>
+                <div class="text-base font-bold text-white mt-1.5">Space Weather &amp; Quakes</div>
+                <div class="text-xs text-slate-300">Live aurora Kp gauge + M4.0+ global quake map</div>
               </button>
             </div>
           </div>
@@ -1609,7 +1494,7 @@
       nwsRefreshMs: 5 * 60 * 1000,
       radarFrameDelayMs: 650,
       defaultAutoCycle: true,
-      autoCycleSec: 60,
+      autoCycleSec: 120,
       weekStepSec: 10,
       weekLoopsInCycle: 2,
       defaultTheme: "dark",
@@ -1651,31 +1536,8 @@
       { label: "FOGGY MORNING 48°", phase: "dawn", temp: 48, code: 45 }
     ];
 
-    const MAGIC8_ANSWERS = [
-      "IT IS CERTAIN",
-      "WITHOUT A DOUBT",
-      "YES DEFINITELY",
-      "YOU MAY RELY ON IT",
-      "AS I SEE IT, YES",
-      "MOST LIKELY",
-      "OUTLOOK GOOD",
-      "YES",
-      "SIGNS POINT TO YES",
-      "IT IS DECIDEDLY SO",
-      "REPLY HAZY TRY AGAIN",
-      "ASK AGAIN LATER",
-      "BETTER NOT TELL YOU",
-      "CANNOT PREDICT NOW",
-      "CONCENTRATE & ASK AGAIN",
-      "DON'T COUNT ON IT",
-      "MY REPLY IS NO",
-      "MY SOURCES SAY NO",
-      "OUTLOOK NOT SO GOOD",
-      "VERY DOUBTFUL"
-    ];
-
-    const TOTAL_VIEWS = 5;
-    const TOTAL_FUN_APPS = 4;
+    const TOTAL_VIEWS = 8;
+    const TOTAL_FUN_APPS = 3;
 
     // =========================================================================
     // APPLICATION STATE
@@ -1733,7 +1595,6 @@
       solarWindSpeed: null,
       quakes: [],
       selectedQuakeId: null,
-      magic8Busy: false,
       toastTimer: null,
       cursorTimer: null
     };
@@ -1838,27 +1699,40 @@
     }
 
     // =========================================================================
-    // VIEW SWITCHING & AUTO-CYCLE
+    // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 8-APP ROTATION)
     // =========================================================================
+    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-2", "view-3", "view-4", "fun-0", "fun-1", "fun-2"];
+
     function switchView(idx, userTriggered = false) {
       const target = ((idx % TOTAL_VIEWS) + TOTAL_VIEWS) % TOTAL_VIEWS;
       state.currentView = target;
+      state.appMode = target >= 5 ? "fun" : "weather";
+      if (target >= 5) state.currentFunApp = target - 5;
 
-      for (let i = 0; i < TOTAL_VIEWS; i++) {
-        document.getElementById(`view-${i}`)?.classList.toggle("active", i === target);
-      }
+      stopAllFunApps();
+      stopWeekCycle();
+
+      UNIFIED_PANEL_IDS.forEach((panelId, i) => {
+        document.getElementById(panelId)?.classList.toggle("active", i === target);
+      });
       document.querySelectorAll("#weather-dots-group .nav-dot-btn").forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.view) === target);
+      });
+      document.getElementById("btn-select-weather-mode")?.classList.toggle("active-mode", target < 5);
+      document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
+        tile.classList.toggle("active-mode", target >= 5 && Number(tile.dataset.funSelect) === target - 5);
       });
 
       if (target === 1 && state.map) {
         setTimeout(() => state.map.invalidateSize(), 60);
-      }
-
-      if (target === 3) {
+      } else if (target === 3) {
         startWeekCycle(true);
-      } else {
-        stopWeekCycle();
+      } else if (target === 5) {
+        startFlightTracker();
+      } else if (target === 6) {
+        startIssSkyApp();
+      } else if (target === 7) {
+        startSpaceQuakeApp();
       }
 
       if (userTriggered) {
@@ -1868,6 +1742,7 @@
         }
       }
       updateAutoCycleButtonUI();
+      updateNightstandOverlay();
     }
 
     function updateAutoCycleButtonUI() {
@@ -1875,31 +1750,15 @@
       const lbl = document.getElementById("auto-cycle-label");
       if (!btn || !lbl) return;
 
-      if (state.appMode === "fun") {
-        btn.classList.add("active");
-        lbl.textContent = "WX";
-        return;
-      }
-
       btn.classList.toggle("active", state.autoCycleEnabled);
-      if (!state.autoCycleEnabled) {
-        lbl.textContent = "OFF";
-      } else if (state.currentView === 3) {
-        lbl.textContent = `L${state.weekLoopCount}/${CONFIG.weekLoopsInCycle}`;
-      } else {
-        lbl.textContent = `${state.autoCycleSecLeft}S`;
-      }
+      lbl.textContent = state.autoCycleEnabled ? `${state.autoCycleSecLeft}S` : "OFF";
     }
 
     function startAutoCycleTimer() {
       stopAutoCycleTimer();
       state.autoCycleSecLeft = CONFIG.autoCycleSec;
       state.autoCycleTimer = setInterval(() => {
-        if (!state.autoCycleEnabled || state.appMode !== "weather") return;
-        if (state.currentView === 3) {
-          updateAutoCycleButtonUI();
-          return;
-        }
+        if (!state.autoCycleEnabled) return;
         state.autoCycleSecLeft -= 1;
         if (state.autoCycleSecLeft <= 0) {
           state.autoCycleSecLeft = CONFIG.autoCycleSec;
@@ -1918,14 +1777,10 @@
     }
 
     function toggleAutoCycle() {
-      if (state.appMode === "fun") {
-        setAppMode("weather");
-        return;
-      }
       state.autoCycleEnabled = !state.autoCycleEnabled;
       if (state.autoCycleEnabled) {
         startAutoCycleTimer();
-        showToast("AUTO-CYCLE ON");
+        showToast("AUTO-CYCLE ON (2 MIN)");
       } else {
         stopAutoCycleTimer();
         showToast("AUTO-CYCLE OFF");
@@ -2558,11 +2413,7 @@
           if (state.selectedWeekIdx === 0) {
             state.weekLoopCount += 1;
           }
-          if (state.autoCycleEnabled && state.weekStepsInCycle >= 7 * CONFIG.weekLoopsInCycle) {
-            state.autoCycleSecLeft = CONFIG.autoCycleSec;
-            switchView(4, false);
-            return;
-          }
+
         }
         updateWeekHub();
         updateAutoCycleButtonUI();
@@ -2850,63 +2701,18 @@
     }
 
     function setAppMode(mode, funIdx = null) {
-      state.appMode = mode;
-      if (funIdx !== null) state.currentFunApp = ((funIdx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS;
       closeModeDrawer();
-
-      const weatherDots = document.getElementById("weather-dots-group");
-      const funDots = document.getElementById("fun-dots-group");
-      const wxCard = document.getElementById("btn-select-weather-mode");
-
       if (mode === "fun") {
-        stopAutoCycleTimer();
-        stopWeekCycle();
-        for (let i = 0; i < TOTAL_VIEWS; i++) {
-          document.getElementById(`view-${i}`)?.classList.remove("active");
-        }
-        weatherDots?.classList.add("hidden");
-        funDots?.classList.remove("hidden");
-        wxCard?.classList.remove("active-mode");
-        switchFunApp(state.currentFunApp);
-        updateAutoCycleButtonUI();
+        const targetFun = funIdx !== null ? ((funIdx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS : 0;
+        switchView(5 + targetFun, true);
       } else {
-        stopAllFunApps();
-        for (let i = 0; i < TOTAL_FUN_APPS; i++) {
-          document.getElementById(`fun-${i}`)?.classList.remove("active");
-        }
-        weatherDots?.classList.remove("hidden");
-        funDots?.classList.add("hidden");
-        wxCard?.classList.add("active-mode");
-        document.querySelectorAll(".mode-fun-tile").forEach((t) => t.classList.remove("active-mode"));
-        switchView(state.currentView, false);
-        if (state.autoCycleEnabled) startAutoCycleTimer();
-        updateAutoCycleButtonUI();
-        showToast("WEATHER SUITE");
+        switchView(0, true);
       }
-      updateNightstandOverlay();
     }
 
     function switchFunApp(idx) {
-      const target = ((idx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS;
-      state.currentFunApp = target;
-      stopAllFunApps();
-
-      for (let i = 0; i < TOTAL_FUN_APPS; i++) {
-        document.getElementById(`fun-${i}`)?.classList.toggle("active", i === target);
-      }
-      document.querySelectorAll(".fun-dot-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.fun) === target);
-      });
-      document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
-        tile.classList.toggle("active-mode", Number(tile.dataset.funSelect) === target);
-      });
-
-      const names = ["LIVE FLIGHT RADAR", "ISS & STAR CHART", "SPACE WEATHER & QUAKES", "MAGIC 8-BALL"];
-      showToast(`FUN APPS • ${names[target]}`);
-
-      if (target === 0) startFlightTracker();
-      else if (target === 1) startIssSkyApp();
-      else if (target === 2) startSpaceQuakeApp();
+      const targetFun = ((idx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS;
+      switchView(5 + targetFun, true);
     }
 
     // =========================================================================
@@ -3607,32 +3413,6 @@
     }
 
     // =========================================================================
-    // FUN APP 4: TAPPABLE MAGIC 8-BALL
-    // =========================================================================
-    function shakeMagic8Ball() {
-      if (state.magic8Busy) return;
-      state.magic8Busy = true;
-
-      const win = document.getElementById("magic8-window");
-      const tri = document.getElementById("magic8-triangle-wrap");
-      const ans = document.getElementById("magic8-answer");
-      const hint = document.getElementById("magic8-hint");
-
-      win?.classList.add("shaking");
-      tri?.classList.add("swirling");
-      if (hint) hint.textContent = "CONSULTING THE ORB...";
-
-      setTimeout(() => {
-        const pick = MAGIC8_ANSWERS[Math.floor(Math.random() * MAGIC8_ANSWERS.length)];
-        if (ans) ans.textContent = pick;
-        win?.classList.remove("shaking");
-        tri?.classList.remove("swirling");
-        if (hint) hint.textContent = "TAP SPHERE TO ASK AGAIN";
-        state.magic8Busy = false;
-      }, 620);
-    }
-
-    // =========================================================================
     // INITIALIZATION & EVENT LISTENERS
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
@@ -3897,9 +3677,6 @@
         drawSkyCanvas();
       });
 
-      // Fun App 4: Magic 8-Ball Tap
-      document.getElementById("magic8-shell")?.addEventListener("click", shakeMagic8Ball);
-
       // Unified Pointer Gestures (Works for both native touch AND mouse-emulated touchscreens)
       const dial = document.getElementById("dial-frame");
       let activePointerId = null;
@@ -3948,7 +3725,7 @@
         const isTap = Math.abs(dx) < 25 && Math.abs(dy) < 25;
         const onInteractive =
           e.target instanceof Element
-            ? e.target.closest("button, a, input, #top-weather-pill, #week-center-hub, #magic8-shell")
+            ? e.target.closest("button, a, input, #top-weather-pill, #week-center-hub")
             : null;
 
         if (isTap && !drawerOpen && !modalOpen && !onInteractive) {
@@ -3971,11 +3748,7 @@
           (state.appMode === "fun" && state.currentFunApp === 0 && state.flightViewMode !== "scope");
         if (!onMap && !drawerOpen && !modalOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
           lastDialTapTime = 0;
-          if (state.appMode === "weather") {
-            switchView(state.currentView + (dx < 0 ? 1 : -1), true);
-          } else {
-            switchFunApp(state.currentFunApp + (dx < 0 ? 1 : -1));
-          }
+          switchView(state.currentView + (dx < 0 ? 1 : -1), true);
         }
       });
 
@@ -3983,11 +3756,9 @@
       window.addEventListener("keydown", (e) => {
         const k = e.key.toLowerCase();
         if (e.key === "ArrowRight") {
-          if (state.appMode === "weather") switchView(state.currentView + 1, true);
-          else switchFunApp(state.currentFunApp + 1);
+          switchView(state.currentView + 1, true);
         } else if (e.key === "ArrowLeft") {
-          if (state.appMode === "weather") switchView(state.currentView - 1, true);
-          else switchFunApp(state.currentFunApp - 1);
+          switchView(state.currentView - 1, true);
         } else if (k === "c") {
           toggleAutoCycle();
         } else if (k === "m") {
