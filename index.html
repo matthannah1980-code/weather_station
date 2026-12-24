@@ -1496,6 +1496,7 @@
       radarFrameDelayMs: 650,
       defaultAutoCycle: true,
       autoCycleSec: 120,
+      clockInterludeSec: 15,
       weekStepSec: 10,
       weekLoopsInCycle: 2,
       defaultTheme: "dark",
@@ -1563,6 +1564,7 @@
       autoCycleEnabled: false,
       autoCycleTimer: null,
       autoCycleSecLeft: CONFIG.autoCycleSec,
+      pendingNextView: null,
       nwsAlerts: [],
       nwsTestMode: 0,
       nwsAlertIdx: 0,
@@ -1700,7 +1702,7 @@
     }
 
     // =========================================================================
-    // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 8-APP ROTATION)
+    // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 8-APP ROTATION + CLOCK INTERLUDE)
     // =========================================================================
     const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-2", "view-3", "view-4", "fun-0", "fun-1", "fun-2"];
 
@@ -1742,6 +1744,7 @@
 
       if (userTriggered) {
         state.stormJumpActive = false;
+        state.pendingNextView = null;
         if (state.autoCycleEnabled) {
           state.autoCycleSecLeft = CONFIG.autoCycleSec;
         }
@@ -1761,13 +1764,32 @@
 
     function startAutoCycleTimer() {
       stopAutoCycleTimer();
+      state.pendingNextView = null;
       state.autoCycleSecLeft = CONFIG.autoCycleSec;
       state.autoCycleTimer = setInterval(() => {
         if (!state.autoCycleEnabled) return;
         state.autoCycleSecLeft -= 1;
         if (state.autoCycleSecLeft <= 0) {
-          state.autoCycleSecLeft = CONFIG.autoCycleSec;
-          switchView(state.currentView + 1, false);
+          if (state.pendingNextView !== null) {
+            // Finished brief clock interlude -> advance to queued app
+            const next = state.pendingNextView;
+            state.pendingNextView = null;
+            state.autoCycleSecLeft = CONFIG.autoCycleSec;
+            switchView(next, false);
+          } else if (state.currentView === 0) {
+            // Finished full clock view -> go to Radar
+            state.autoCycleSecLeft = CONFIG.autoCycleSec;
+            switchView(1, false);
+          } else if (state.currentView === TOTAL_VIEWS - 1) {
+            // Finished last app -> wrap around to full clock view
+            state.autoCycleSecLeft = CONFIG.autoCycleSec;
+            switchView(0, false);
+          } else {
+            // Between apps -> show brief clock interlude, then next app
+            state.pendingNextView = state.currentView + 1;
+            state.autoCycleSecLeft = CONFIG.clockInterludeSec;
+            switchView(0, false);
+          }
         }
         updateAutoCycleButtonUI();
       }, 1000);
@@ -1779,6 +1801,7 @@
         clearInterval(state.autoCycleTimer);
         state.autoCycleTimer = null;
       }
+      state.pendingNextView = null;
     }
 
     function toggleAutoCycle() {
@@ -3789,34 +3812,38 @@
     });
   </script>
 
-  <!-- 60-SECOND TEST: Gradual Brightness Fade-In -->
+  <!-- 8:00 AM to 9:00 AM Gradual Brightness Fade-In (1 Hour) -->
   <div id="morning-fade" style="
     position: fixed;
     inset: 0;
     background: #000;
     pointer-events: none;
     z-index: 99999;
-    opacity: 0.9;
-    transition: opacity 1s linear;
+    opacity: 0;
+    transition: opacity 5s linear;
   "></div>
 
   <script>
     (function () {
-      const durationSec = 60; // 60-second test ramp
-      const maxDim = 0.9;     // 0.9 = starts at 10% brightness
+      const startMin = 8 * 60; // 8:00 AM (480 minutes)
+      const duration = 60;     // 60-minute ramp (ends at 9:00 AM)
+      const maxDim = 0.9;      // 0.9 = starts at 10% brightness (1.0 = pitch black)
       const overlay = document.getElementById("morning-fade");
-      const startTime = Date.now();
 
-      const timer = setInterval(() => {
-        const elapsedSec = (Date.now() - startTime) / 1000;
-        if (elapsedSec >= durationSec) {
-          overlay.style.opacity = "0";
-          clearInterval(timer);
-        } else {
-          const progress = elapsedSec / durationSec;
+      function updateMorningFade() {
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+
+        if (mins >= startMin && mins < startMin + duration) {
+          const progress = (mins - startMin) / duration; // 0.0 -> 1.0
           overlay.style.opacity = (maxDim * (1 - progress)).toFixed(3);
+        } else {
+          overlay.style.opacity = "0";
         }
-      }, 1000);
+      }
+
+      updateMorningFade();
+      setInterval(updateMorningFade, 5000);
     })();
   </script>
 </body>
