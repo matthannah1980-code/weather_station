@@ -1629,7 +1629,7 @@
 
     .ghibli-top-hud {
       position: absolute;
-      top: 64px;
+      top: 50px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
@@ -1682,26 +1682,26 @@
     /* Spacious 3-day watercolor parchment cards on lower meadow */
     .ghibli-forecast-band {
       position: absolute;
-      bottom: 92px;
+      bottom: 78px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
-      width: 472px;
+      width: 436px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       pointer-events: none;
     }
 
     .ghibli-day-card {
-      background: rgba(252, 246, 232, 0.86);
-      border: 1.5px solid rgba(122, 102, 74, 0.36);
-      border-radius: 20px;
-      padding: 14px 10px 12px 10px;
+      background: rgba(252, 246, 232, 0.88);
+      border: 1.5px solid rgba(122, 102, 74, 0.38);
+      border-radius: 18px;
+      padding: 10px 8px 9px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       color: #2b382c;
       box-shadow: 0 8px 20px rgba(20, 30, 26, 0.24);
       backdrop-filter: blur(5px);
@@ -1878,15 +1878,15 @@
     }
 
     /* ===================================================================== */
-    /* 13TH VIEW: 16-BIT ZONE CLOCK (GENESIS GREEN HILL PLATFORMER)          */
+    /* 12TH VIEW (#view-12): 16-BIT NEON CITY (STREETS OF RAGE 2 INSPIRED)   */
     /* ===================================================================== */
     #view-12 {
       padding: 0;
       overflow: hidden;
-      background: #1d4ed8;
+      background: #0e0720;
     }
 
-    #zone-stage {
+    #neon-stage {
       position: relative;
       width: 720px;
       height: 720px;
@@ -1894,10 +1894,10 @@
       overflow: hidden;
       font-family: "VT323", monospace;
       user-select: none;
-      background: #2563eb;
+      background: #140928;
     }
 
-    #zone-svg {
+    #neon-svg {
       position: absolute;
       inset: 0;
       width: 720px;
@@ -1907,201 +1907,190 @@
       image-rendering: pixelated;
     }
 
-    /* Weather sky palettes */
-    #zone-stage.zone-day .z-sky-1 { fill: #1e40af; }
-    #zone-stage.zone-day .z-sky-2 { fill: #2563eb; }
-    #zone-stage.zone-day .z-sky-3 { fill: #38bdf8; }
-    #zone-stage.zone-day .z-sky-4 { fill: #7dd3fc; }
-    #zone-stage.zone-day .z-water-1 { fill: #0284c7; }
-    #zone-stage.zone-day .z-water-2 { fill: #0ea5e9; }
-    #zone-stage.zone-day .z-mtn-1 { fill: #1e3a8a; }
-    #zone-stage.zone-day .z-mtn-2 { fill: #0f766e; }
+    /* Stepped 16-bit Genesis sky palettes */
+    #neon-stage.neon-day .n-sky-1 { fill: #0e7490; }
+    #neon-stage.neon-day .n-sky-2 { fill: #06b6d4; }
+    #neon-stage.neon-day .n-sky-3 { fill: #67e8f9; }
+    #neon-stage.neon-day .n-sky-4 { fill: #fef3c7; }
+    #neon-stage.neon-day .n-bldg-far { fill: #334155; }
+    #neon-stage.neon-day .n-bldg-mid { fill: #1e293b; }
+    #neon-stage.neon-day .n-store { fill: #3f2b36; }
+    #neon-stage.neon-day .n-road { fill: #2a2d36; }
 
-    #zone-stage.zone-sunset .z-sky-1 { fill: #312e81; }
-    #zone-stage.zone-sunset .z-sky-2 { fill: #9d174d; }
-    #zone-stage.zone-sunset .z-sky-3 { fill: #ea580c; }
-    #zone-stage.zone-sunset .z-sky-4 { fill: #fde047; }
-    #zone-stage.zone-sunset .z-water-1 { fill: #7e22ce; }
-    #zone-stage.zone-sunset .z-water-2 { fill: #db2777; }
-    #zone-stage.zone-sunset .z-mtn-1 { fill: #4c1d95; }
-    #zone-stage.zone-sunset .z-mtn-2 { fill: #7c2d12; }
+    #neon-stage.neon-sunset .n-sky-1 { fill: #240b36; }
+    #neon-stage.neon-sunset .n-sky-2 { fill: #7a1c5c; }
+    #neon-stage.neon-sunset .n-sky-3 { fill: #d94646; }
+    #neon-stage.neon-sunset .n-sky-4 { fill: #f59e0b; }
+    #neon-stage.neon-sunset .n-bldg-far { fill: #2e1542; }
+    #neon-stage.neon-sunset .n-bldg-mid { fill: #1c102e; }
+    #neon-stage.neon-sunset .n-store { fill: #2d1828; }
+    #neon-stage.neon-sunset .n-road { fill: #1d1929; }
 
-    #zone-stage.zone-night .z-sky-1 { fill: #060919; }
-    #zone-stage.zone-night .z-sky-2 { fill: #0f172a; }
-    #zone-stage.zone-night .z-sky-3 { fill: #172554; }
-    #zone-stage.zone-night .z-sky-4 { fill: #1e3a8a; }
-    #zone-stage.zone-night .z-water-1 { fill: #091334; }
-    #zone-stage.zone-night .z-water-2 { fill: #1d4ed8; }
-    #zone-stage.zone-night .z-mtn-1 { fill: #0f172a; }
-    #zone-stage.zone-night .z-mtn-2 { fill: #1e293b; }
+    #neon-stage.neon-night .n-sky-1 { fill: #060312; }
+    #neon-stage.neon-night .n-sky-2 { fill: #12082a; }
+    #neon-stage.neon-night .n-sky-3 { fill: #220f42; }
+    #neon-stage.neon-night .n-sky-4 { fill: #36195e; }
+    #neon-stage.neon-night .n-bldg-far { fill: #140c29; }
+    #neon-stage.neon-night .n-bldg-mid { fill: #0d081c; }
+    #neon-stage.neon-night .n-store { fill: #1d1124; }
+    #neon-stage.neon-night .n-road { fill: #12101d; }
 
-    #zone-stage.zone-cloudy .z-sky-1 { fill: #334155; }
-    #zone-stage.zone-cloudy .z-sky-2 { fill: #475569; }
-    #zone-stage.zone-cloudy .z-sky-3 { fill: #64748b; }
-    #zone-stage.zone-cloudy .z-sky-4 { fill: #94a3b8; }
-    #zone-stage.zone-cloudy .z-water-1 { fill: #1e3a5f; }
-    #zone-stage.zone-cloudy .z-water-2 { fill: #2c5282; }
-    #zone-stage.zone-cloudy .z-mtn-1 { fill: #1e293b; }
-    #zone-stage.zone-cloudy .z-mtn-2 { fill: #334155; }
+    #neon-stage.neon-cloudy .n-sky-1 { fill: #272038; }
+    #neon-stage.neon-cloudy .n-sky-2 { fill: #3e3352; }
+    #neon-stage.neon-cloudy .n-sky-3 { fill: #584a6e; }
+    #neon-stage.neon-cloudy .n-sky-4 { fill: #77688a; }
+    #neon-stage.neon-cloudy .n-bldg-far { fill: #251f33; }
+    #neon-stage.neon-cloudy .n-bldg-mid { fill: #181424; }
+    #neon-stage.neon-cloudy .n-store { fill: #281e2c; }
+    #neon-stage.neon-cloudy .n-road { fill: #1a1824; }
 
-    #zone-stage.zone-rain .z-sky-1,
-    #zone-stage.zone-storm .z-sky-1 { fill: #0f172a; }
-    #zone-stage.zone-rain .z-sky-2,
-    #zone-stage.zone-storm .z-sky-2 { fill: #1e3a5f; }
-    #zone-stage.zone-rain .z-sky-3,
-    #zone-stage.zone-storm .z-sky-3 { fill: #2c5282; }
-    #zone-stage.zone-rain .z-sky-4,
-    #zone-stage.zone-storm .z-sky-4 { fill: #475569; }
-    #zone-stage.zone-rain .z-water-1,
-    #zone-stage.zone-storm .z-water-1 { fill: #0c2340; }
-    #zone-stage.zone-rain .z-water-2,
-    #zone-stage.zone-storm .z-water-2 { fill: #1e3a5f; }
-    #zone-stage.zone-rain .z-mtn-1,
-    #zone-stage.zone-storm .z-mtn-1 { fill: #0f172a; }
-    #zone-stage.zone-rain .z-mtn-2,
-    #zone-stage.zone-storm .z-mtn-2 { fill: #1e3a5f; }
+    #neon-stage.neon-rain .n-sky-1,
+    #neon-stage.neon-storm .n-sky-1 { fill: #0a0617; }
+    #neon-stage.neon-rain .n-sky-2,
+    #neon-stage.neon-storm .n-sky-2 { fill: #18102e; }
+    #neon-stage.neon-rain .n-sky-3,
+    #neon-stage.neon-storm .n-sky-3 { fill: #291b47; }
+    #neon-stage.neon-rain .n-sky-4,
+    #neon-stage.neon-storm .n-sky-4 { fill: #3d2b5e; }
+    #neon-stage.neon-rain .n-bldg-far,
+    #neon-stage.neon-storm .n-bldg-far { fill: #151029; }
+    #neon-stage.neon-rain .n-bldg-mid,
+    #neon-stage.neon-storm .n-bldg-mid { fill: #0c091a; }
+    #neon-stage.neon-rain .n-store,
+    #neon-stage.neon-storm .n-store { fill: #191224; }
+    #neon-stage.neon-rain .n-road,
+    #neon-stage.neon-storm .n-road { fill: #0e0d1a; }
 
-    #zone-stage.zone-snow .z-sky-1 { fill: #0284c7; }
-    #zone-stage.zone-snow .z-sky-2 { fill: #38bdf8; }
-    #zone-stage.zone-snow .z-sky-3 { fill: #93c5fd; }
-    #zone-stage.zone-snow .z-sky-4 { fill: #e0f2fe; }
-    #zone-stage.zone-snow .z-water-1 { fill: #0369a1; }
-    #zone-stage.zone-snow .z-water-2 { fill: #7dd3fc; }
-    #zone-stage.zone-snow .z-mtn-1 { fill: #334155; }
-    #zone-stage.zone-snow .z-mtn-2 { fill: #64748b; }
-    #zone-stage.zone-snow .z-grass-top { fill: #f8fafc; }
-    #zone-stage.zone-snow .z-grass-mid { fill: #e0f2fe; }
-    #zone-stage.zone-snow .z-grass-dark { fill: #93c5fd; }
+    #neon-stage.neon-snow .n-sky-1 { fill: #1e2942; }
+    #neon-stage.neon-snow .n-sky-2 { fill: #334566; }
+    #neon-stage.neon-snow .n-sky-3 { fill: #526a8c; }
+    #neon-stage.neon-snow .n-sky-4 { fill: #8fa6c2; }
+    #neon-stage.neon-snow .n-bldg-far { fill: #2a344a; }
+    #neon-stage.neon-snow .n-bldg-mid { fill: #1a2130; }
+    #neon-stage.neon-snow .n-store { fill: #272738; }
+    #neon-stage.neon-snow .n-road { fill: #1f2433; }
 
-    /* Conditional layer visibility */
-    #zone-stage .z-night-only,
-    #zone-stage .z-rain-only,
-    #zone-stage .z-snow-only,
-    #zone-stage .z-storm-flash,
-    #zone-stage .z-sunset-sun,
-    #zone-stage .z-wind-only {
+    /* Conditional weather/time layers */
+    #neon-stage .n-night-only,
+    #neon-stage .n-day-only,
+    #neon-stage .n-lamp-only,
+    #neon-stage .n-rain-only,
+    #neon-stage .n-storm-only,
+    #neon-stage .n-snow-only,
+    #neon-stage .n-wind-only,
+    #neon-stage .n-fog-only {
       display: none;
     }
-    #zone-stage.zone-night .z-night-only { display: inline; }
-    #zone-stage.zone-sunset .z-sunset-sun { display: inline; }
-    #zone-stage.zone-rain .z-rain-only,
-    #zone-stage.zone-storm .z-rain-only { display: inline; }
-    #zone-stage.zone-storm .z-storm-flash { display: inline; }
-    #zone-stage.zone-snow .z-snow-only { display: inline; }
-    #zone-stage.zone-windy .z-wind-only { display: inline; }
-    #zone-stage.zone-night .z-cloud-group { opacity: 0.28; }
-    #zone-stage.zone-cloudy .z-cloud-group { opacity: 0.95; }
+    #neon-stage.neon-day .n-day-only { display: inline; }
+    #neon-stage.neon-night .n-night-only { display: inline; }
+    #neon-stage.neon-sunset .n-lamp-only,
+    #neon-stage.neon-night .n-lamp-only,
+    #neon-stage.neon-rain .n-lamp-only,
+    #neon-stage.neon-storm .n-lamp-only,
+    #neon-stage.neon-cloudy .n-lamp-only,
+    #neon-stage.neon-snow .n-lamp-only { display: inline; }
+    #neon-stage.neon-rain .n-rain-only,
+    #neon-stage.neon-storm .n-rain-only { display: inline; }
+    #neon-stage.neon-storm .n-storm-only { display: inline; }
+    #neon-stage.neon-snow .n-snow-only { display: inline; }
+    #neon-stage.neon-windy .n-wind-only { display: inline; }
+    #neon-stage.neon-cloudy .n-fog-only,
+    #neon-stage.neon-rain .n-fog-only { display: inline; }
+    #neon-stage.neon-rain .n-puddle-glow,
+    #neon-stage.neon-storm .n-puddle-glow { opacity: 0.96; }
 
     /* Lightweight 16-bit CSS animations (auto-paused when #view-12 is inactive) */
-    @keyframes zone-cloud-drift {
-      0% { transform: translateX(0px); }
-      100% { transform: translateX(180px); }
+    @keyframes neon-sign-flicker {
+      0%, 88%, 92%, 100% { opacity: 1; }
+      90% { opacity: 0.35; }
+      94% { opacity: 0.72; }
     }
-    @keyframes zone-wave-shimmer {
-      0%, 100% { transform: translateX(0px); opacity: 0.95; }
-      50% { transform: translateX(3px); opacity: 0.45; }
+    @keyframes neon-car-east {
+      0% { transform: translateX(-30px); }
+      100% { transform: translateX(210px); }
     }
-    @keyframes zone-ring-spin {
-      0%, 100% { transform: scaleX(1) translateY(0px); }
-      25% { transform: scaleX(0.55) translateY(-2px); }
-      50% { transform: scaleX(0.22) translateY(0px); }
-      75% { transform: scaleX(0.55) translateY(2px); }
+    @keyframes neon-car-west {
+      0% { transform: translateX(210px); }
+      100% { transform: translateX(-30px); }
     }
-    @keyframes zone-flower-spin {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(15deg); }
+    @keyframes neon-steam-rise {
+      0% { transform: translateY(0px); opacity: 0.55; }
+      100% { transform: translateY(-20px); opacity: 0; }
     }
-    @keyframes zone-palm-sway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(2.5deg); }
+    @keyframes neon-puddle-shimmer {
+      0%, 100% { opacity: 0.9; transform: translateX(0px); }
+      50% { opacity: 0.45; transform: translateX(2px); }
     }
-    @keyframes zone-runner-dash {
-      0% { transform: translateX(-28px); }
-      100% { transform: translateX(208px); }
+    @keyframes neon-cloud-drift {
+      0% { transform: translateX(-16px); }
+      100% { transform: translateX(22px); }
     }
-    @keyframes zone-runner-bob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-1.5px); }
-    }
-    @keyframes zone-dust-puff {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(0.6); }
-    }
-    @keyframes zone-rain-fall {
+    @keyframes neon-rain-fall {
       0% { transform: translate(0px, -24px); }
       100% { transform: translate(-18px, 180px); }
     }
-    @keyframes zone-snow-fall {
+    @keyframes neon-snow-fall {
       0% { transform: translate(0px, -16px); }
       100% { transform: translate(10px, 180px); }
     }
-    @keyframes zone-star-twinkle {
+    @keyframes neon-bolt-flash {
+      0%, 89%, 93%, 96%, 100% { opacity: 0; }
+      90% { opacity: 1; }
+      91.5% { opacity: 0.2; }
+      94% { opacity: 0.75; }
+    }
+    @keyframes neon-star-blink {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+      50% { opacity: 0.3; }
     }
-    @keyframes zone-lightning {
-      0%, 91%, 94%, 100% { opacity: 0; }
-      92% { opacity: 0.45; }
-      93% { opacity: 0.12; }
-    }
-    @keyframes zone-wind-zip {
+    @keyframes neon-wind-zip {
       0% { transform: translateX(190px); opacity: 0; }
-      20% { opacity: 0.85; }
-      80% { opacity: 0.85; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.7; }
       100% { transform: translateX(-190px); opacity: 0; }
     }
 
-    #zone-clouds-slow { animation: zone-cloud-drift 38s linear infinite; }
-    #zone-waves-layer { animation: zone-wave-shimmer 2.4s steps(2, end) infinite; }
-    .z-ring-spin {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: zone-ring-spin 1.1s steps(4, end) infinite;
-    }
-    .z-ring-d2 { animation-delay: 0.35s; }
-    .z-ring-d3 { animation-delay: 0.7s; }
-    .z-flower-head {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: zone-flower-spin 1.8s steps(2, end) infinite;
-    }
-    .z-palm-top {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: zone-palm-sway 3.6s ease-in-out infinite;
-    }
-    #zone-runner-track { animation: zone-runner-dash 4.8s linear infinite; }
-    #zone-runner-body { animation: zone-runner-bob 0.22s steps(2, end) infinite; }
-    #zone-dust { animation: zone-dust-puff 0.28s steps(2, end) infinite; }
-    #zone-rain-layer { animation: zone-rain-fall 0.85s linear infinite; }
-    #zone-snow-layer { animation: zone-snow-fall 6.5s linear infinite; }
-    .z-twinkle { animation: zone-star-twinkle 2.1s steps(2, end) infinite; }
-    .z-twinkle-b { animation-delay: 0.9s; }
-    #zone-lightning-rect { animation: zone-lightning 7.2s linear infinite; }
-    .z-wind-line { animation: zone-wind-zip 1.4s linear infinite; }
-    .z-wind-b { animation-delay: 0.55s; }
+    .n-flicker { animation: neon-sign-flicker 4.2s steps(2, end) infinite; }
+    .n-flicker-b { animation: neon-sign-flicker 5.6s steps(2, end) 1.4s infinite; }
+    #neon-car-1 { animation: neon-car-east 5.5s linear infinite; }
+    #neon-car-2 { animation: neon-car-west 7.2s linear 2.1s infinite; }
+    .n-steam-1 { animation: neon-steam-rise 2.8s steps(5, end) infinite; }
+    .n-steam-2 { animation: neon-steam-rise 2.8s steps(5, end) 1.4s infinite; }
+    .n-puddle-glow { animation: neon-puddle-shimmer 2.1s steps(2, end) infinite; }
+    #neon-clouds { animation: neon-cloud-drift 28s ease-in-out infinite alternate; }
+    #neon-rain-layer { animation: neon-rain-fall 0.75s linear infinite; }
+    #neon-snow-layer { animation: neon-snow-fall 6.8s linear infinite; }
+    #neon-bolt-group { animation: neon-bolt-flash 6.8s linear infinite; }
+    #neon-flash-rect { animation: neon-bolt-flash 6.8s linear infinite; }
+    .n-star { animation: neon-star-blink 2.2s steps(2, end) infinite; }
+    .n-star-b { animation-delay: 1s; }
+    .n-wind-line { animation: neon-wind-zip 1.4s linear infinite; }
 
-    /* Pause all 16-bit animations when #view-12 is not active (Pi-4 friendly) */
-    #view-12:not(.active) #zone-clouds-slow,
-    #view-12:not(.active) #zone-waves-layer,
-    #view-12:not(.active) .z-ring-spin,
-    #view-12:not(.active) .z-flower-head,
-    #view-12:not(.active) .z-palm-top,
-    #view-12:not(.active) #zone-runner-track,
-    #view-12:not(.active) #zone-runner-body,
-    #view-12:not(.active) #zone-dust,
-    #view-12:not(.active) #zone-rain-layer,
-    #view-12:not(.active) #zone-snow-layer,
-    #view-12:not(.active) .z-twinkle,
-    #view-12:not(.active) #zone-lightning-rect,
-    #view-12:not(.active) .z-wind-line {
+    #neon-stage.neon-windy .n-steam-1,
+    #neon-stage.neon-windy .n-steam-2 { animation-duration: 1.2s; }
+
+    /* Pause animations when #view-12 is inactive (Pi-4 friendly) */
+    #view-12:not(.active) .n-flicker,
+    #view-12:not(.active) .n-flicker-b,
+    #view-12:not(.active) #neon-car-1,
+    #view-12:not(.active) #neon-car-2,
+    #view-12:not(.active) .n-steam-1,
+    #view-12:not(.active) .n-steam-2,
+    #view-12:not(.active) .n-puddle-glow,
+    #view-12:not(.active) #neon-clouds,
+    #view-12:not(.active) #neon-rain-layer,
+    #view-12:not(.active) #neon-snow-layer,
+    #view-12:not(.active) #neon-bolt-group,
+    #view-12:not(.active) #neon-flash-rect,
+    #view-12:not(.active) .n-star,
+    #view-12:not(.active) .n-wind-line {
       animation-play-state: paused !important;
     }
 
-    /* Authentic 16-bit Genesis Arcade HUD (no glass blur, no location) */
-    .zone-hud-top {
+    /* Classic 16-bit Arcade HUD (no location clutter) */
+    .neon-hud-top {
       position: absolute;
-      top: 76px;
+      top: 72px;
       left: 0;
       right: 0;
       display: flex;
@@ -2110,40 +2099,30 @@
       pointer-events: none;
       z-index: 6;
     }
-    .zone-eyebrow {
-      font-family: "VT323", monospace;
-      font-size: 24px;
-      line-height: 1;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #facc15;
-      text-shadow: 3px 3px 0 #091224, -1px -1px 0 #091224, 1px -1px 0 #091224, -1px 1px 0 #091224;
-      margin-bottom: 2px;
-    }
-    .zone-time-row {
+    .neon-time-row {
       display: flex;
       align-items: baseline;
       justify-content: center;
       gap: 8px;
     }
-    .zone-time {
+    .neon-time {
       font-family: "VT323", monospace;
-      font-size: 98px;
+      font-size: 92px;
       line-height: 0.84;
       letter-spacing: 0.04em;
       color: #ffffff;
-      text-shadow: 5px 5px 0 #091224, -2px -2px 0 #091224, 2px -2px 0 #091224, -2px 2px 0 #091224;
+      text-shadow: 4px 4px 0 #ec4899, -2px -2px 0 #06b6d4, 6px 6px 0 #090314;
       font-variant-numeric: tabular-nums;
     }
-    .zone-ampm {
+    .neon-ampm {
       font-family: "VT323", monospace;
       font-size: 32px;
       line-height: 1;
-      color: #facc15;
-      text-shadow: 3px 3px 0 #091224, -1px -1px 0 #091224;
+      color: #22d3ee;
+      text-shadow: 2px 2px 0 #090314;
     }
 
-    .zone-hud-bottom {
+    .neon-hud-bottom {
       position: absolute;
       bottom: 84px;
       left: 50%;
@@ -2153,49 +2132,46 @@
       justify-content: center;
       gap: 24px;
       padding: 6px 20px;
-      background: #0b1633;
-      border: 3px solid #facc15;
-      box-shadow: 0 5px 0 #040914;
+      background: rgba(12, 8, 28, 0.88);
+      border: 2px solid #22d3ee;
+      box-shadow: 0 4px 0 #05020d, 0 0 12px rgba(34, 211, 238, 0.25);
       pointer-events: none;
       z-index: 6;
       white-space: nowrap;
     }
-    .zone-stat {
+    .neon-stat {
       display: flex;
       align-items: baseline;
       gap: 8px;
       line-height: 1;
     }
-    .zone-stat-label {
+    .neon-stat-label {
       font-family: "VT323", monospace;
-      font-size: 28px;
+      font-size: 26px;
       letter-spacing: 0.08em;
-      color: #facc15;
-      text-shadow: 2px 2px 0 #040914;
+      color: #f472b6;
     }
-    .zone-stat-val {
+    .neon-stat-val {
       font-family: "VT323", monospace;
-      font-size: 36px;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      text-shadow: 2px 2px 0 #040914;
+      font-size: 34px;
+      letter-spacing: 0.05em;
+      color: #f8fafc;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Mode drawer tile for 16-Bit Zone Clock */
-    .zone-mode-tile {
-      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 62%, #15803d 62%, #92400e 100%);
-      border: 2px solid #facc15;
+    /* Mode drawer tile for Neon City */
+    .neon-mode-tile {
+      background: linear-gradient(180deg, #240b36 0%, #581c5c 55%, #12082a 100%);
+      border: 2px solid #22d3ee;
       border-radius: 16px;
       padding: 12px 16px;
       text-align: left;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .zone-mode-tile:active { transform: scale(0.98); }
-    .zone-mode-tile.active-mode {
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.55);
+    .neon-mode-tile:active { transform: scale(0.98); }
+    .neon-mode-tile.active-mode {
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.55);
     }
-
 
     /* ===================================================================== */
     /* 13TH VIEW: PSX CLIFF CASTLE (LOW-POLY FLAT-SHADED PS1 AESTHETIC)      */
@@ -2641,6 +2617,273 @@
       pointer-events: none;
       z-index: 9998;
       transition: opacity 0.8s ease;
+    }
+
+
+    /* ===================================================================== */
+    /* 14TH VIEW: ZOMBOID SAFEHOUSE (ISOMETRIC SURVIVAL DIORAMA)             */
+    /* ===================================================================== */
+    #view-14 {
+      padding: 0;
+      overflow: hidden;
+      background: #121714;
+    }
+
+    #zomb-stage {
+      position: relative;
+      width: 720px;
+      height: 720px;
+      border-radius: 50%;
+      overflow: hidden;
+      font-family: "VT323", monospace;
+      user-select: none;
+      background: #1b221e;
+    }
+
+    #zomb-svg {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 720px;
+      display: block;
+    }
+
+    /* Subtle dark atmospheric tint & vignette overlay */
+    #zomb-tint {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(circle at 50% 52%, transparent 48%, rgba(6, 9, 8, 0.56) 100%);
+      transition: background 0.6s ease;
+    }
+
+    /* Weather / Time-of-day palettes */
+    #zomb-stage.zomb-day { background: radial-gradient(circle at 50% 35%, #5f7165 0%, #37433c 62%, #1d2420 100%); }
+    #zomb-stage.zomb-dusk { background: radial-gradient(circle at 50% 36%, #6b523b 0%, #382e2b 58%, #18171c 100%); }
+    #zomb-stage.zomb-night { background: radial-gradient(circle at 50% 42%, #1f2738 0%, #101522 56%, #070a12 100%); }
+    #zomb-stage.zomb-cloudy { background: radial-gradient(circle at 50% 36%, #4e5954 0%, #2e3633 60%, #181d1b 100%); }
+    #zomb-stage.zomb-rain { background: radial-gradient(circle at 50% 36%, #313d3b 0%, #1d2626 60%, #0e1415 100%); }
+    #zomb-stage.zomb-storm { background: radial-gradient(circle at 50% 36%, #242530 0%, #15161f 58%, #090a10 100%); }
+    #zomb-stage.zomb-snow { background: radial-gradient(circle at 50% 36%, #829096 0%, #4b575e 60%, #232a2e 100%); }
+
+    #zomb-stage.zomb-night #zomb-tint {
+      background:
+        radial-gradient(circle at 49% 54%, rgba(251, 191, 36, 0.14) 0%, rgba(16, 22, 36, 0.34) 24%, rgba(5, 8, 16, 0.66) 68%, rgba(3, 5, 10, 0.84) 100%);
+    }
+    #zomb-stage.zomb-dusk #zomb-tint {
+      background:
+        radial-gradient(circle at 49% 54%, rgba(245, 158, 11, 0.12) 0%, rgba(36, 26, 22, 0.16) 44%, rgba(10, 10, 14, 0.56) 100%);
+    }
+    #zomb-stage.zomb-storm #zomb-tint {
+      background: radial-gradient(circle at 50% 50%, rgba(20, 22, 36, 0.12) 0%, rgba(6, 7, 14, 0.68) 100%);
+    }
+
+    /* Snow caps / conditional layers */
+    #zomb-stage .zm-snow-only,
+    #zomb-stage .zm-rain-only,
+    #zomb-stage .zm-storm-only,
+    #zomb-stage .zm-wind-only,
+    #zomb-stage .zm-night-only,
+    #zomb-stage .zm-lamp-glow,
+    #zomb-stage .zm-fog-thick {
+      display: none;
+    }
+    #zomb-stage.zomb-snow .zm-snow-only { display: inline; }
+    #zomb-stage.zomb-rain .zm-rain-only,
+    #zomb-stage.zomb-storm .zm-rain-only { display: inline; }
+    #zomb-stage.zomb-storm .zm-storm-only { display: inline; }
+    #zomb-stage.zomb-windy .zm-wind-only { display: inline; }
+    #zomb-stage.zomb-night .zm-night-only { display: inline; }
+    #zomb-stage.zomb-dusk .zm-lamp-glow,
+    #zomb-stage.zomb-night .zm-lamp-glow,
+    #zomb-stage.zomb-rain .zm-lamp-glow,
+    #zomb-stage.zomb-storm .zm-lamp-glow,
+    #zomb-stage.zomb-cloudy .zm-lamp-glow,
+    #zomb-stage.zomb-snow .zm-lamp-glow { display: inline; }
+    #zomb-stage.zomb-cloudy .zm-fog-thick,
+    #zomb-stage.zomb-rain .zm-fog-thick,
+    #zomb-stage.zomb-snow .zm-fog-thick,
+    #zomb-stage.zomb-night .zm-fog-thick { display: inline; }
+
+    /* Desaturate / darken lawn subtly in wet/night/snow */
+    #zomb-stage.zomb-night .zm-lawn { fill: #2b3828; }
+    #zomb-stage.zomb-rain .zm-lawn,
+    #zomb-stage.zomb-storm .zm-lawn { fill: #354430; }
+    #zomb-stage.zomb-snow .zm-lawn { fill: #cbd5d9; }
+    #zomb-stage.zomb-rain .zm-road,
+    #zomb-stage.zomb-storm .zm-road { fill: #272b2c; }
+
+    /* Lightweight CSS animations (auto-paused when #view-14 is inactive) */
+    @keyframes zm-smoke-rise {
+      0% { transform: translate(0px, 0px) scale(0.75); opacity: 0.72; }
+      100% { transform: translate(12px, -36px) scale(1.85); opacity: 0; }
+    }
+    @keyframes zm-fire-flicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.96; }
+      35% { transform: scaleY(1.22) scaleX(0.9); opacity: 0.82; }
+      70% { transform: scaleY(0.88) scaleX(1.1); opacity: 0.92; }
+    }
+    @keyframes zm-fog-glide {
+      0%, 100% { transform: translateX(-18px); opacity: 0.3; }
+      50% { transform: translateX(18px); opacity: 0.5; }
+    }
+    @keyframes zm-rain-fall {
+      0% { transform: translate(0px, -40px); }
+      100% { transform: translate(-44px, 320px); }
+    }
+    @keyframes zm-snow-fall {
+      0% { transform: translate(0px, -30px); }
+      100% { transform: translate(22px, 320px); }
+    }
+    @keyframes zm-ripple {
+      0% { transform: scale(0.2); opacity: 0.75; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes zm-bolt {
+      0%, 89%, 93%, 96%, 100% { opacity: 0; }
+      90% { opacity: 0.95; }
+      91.5% { opacity: 0.2; }
+      94% { opacity: 0.72; }
+    }
+    @keyframes zm-leaf-blow {
+      0% { transform: translate(-40px, -10px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translate(340px, 80px) rotate(240deg); opacity: 0; }
+    }
+    @keyframes zm-wanderer {
+      0% { transform: translate(-24px, 12px); }
+      100% { transform: translate(118px, -59px); }
+    }
+    @keyframes zm-tree-sway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    .zm-smoke-1 { animation: zm-smoke-rise 3.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .zm-smoke-2 { animation: zm-smoke-rise 3.6s ease-out 1.2s infinite; transform-box: fill-box; transform-origin: center; }
+    .zm-smoke-3 { animation: zm-smoke-rise 3.6s ease-out 2.4s infinite; transform-box: fill-box; transform-origin: center; }
+    #zomb-fire { animation: zm-fire-flicker 0.65s steps(3, end) infinite; transform-box: fill-box; transform-origin: bottom center; }
+    #zomb-fog-layer { animation: zm-fog-glide 13s ease-in-out infinite; }
+    #zomb-rain-layer { animation: zm-rain-fall 0.8s linear infinite; }
+    #zomb-snow-layer { animation: zm-snow-fall 7.5s linear infinite; }
+    .zm-ripple-1 { animation: zm-ripple 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .zm-ripple-2 { animation: zm-ripple 1.8s ease-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+    #zomb-flash-rect { animation: zm-bolt 6.6s linear infinite; }
+    #zomb-wanderer { animation: zm-wanderer 26s linear infinite; }
+    .zm-tree { transform-box: fill-box; transform-origin: bottom center; animation: zm-tree-sway 4.4s ease-in-out infinite; }
+    .zm-leaf-1 { animation: zm-leaf-blow 2.4s linear infinite; }
+    .zm-leaf-2 { animation: zm-leaf-blow 2.4s linear 1.1s infinite; }
+
+    #zomb-stage.zomb-windy .zm-tree { animation-duration: 1.5s; }
+    #zomb-stage.zomb-windy .zm-smoke-1,
+    #zomb-stage.zomb-windy .zm-smoke-2,
+    #zomb-stage.zomb-windy .zm-smoke-3 { animation-duration: 1.8s; }
+
+    /* Pause animations when #view-14 is not active (Pi-4 friendly) */
+    #view-14:not(.active) .zm-smoke-1,
+    #view-14:not(.active) .zm-smoke-2,
+    #view-14:not(.active) .zm-smoke-3,
+    #view-14:not(.active) #zomb-fire,
+    #view-14:not(.active) #zomb-fog-layer,
+    #view-14:not(.active) #zomb-rain-layer,
+    #view-14:not(.active) #zomb-snow-layer,
+    #view-14:not(.active) .zm-ripple-1,
+    #view-14:not(.active) .zm-ripple-2,
+    #view-14:not(.active) #zomb-flash-rect,
+    #view-14:not(.active) #zomb-wanderer,
+    #view-14:not(.active) .zm-tree,
+    #view-14:not(.active) .zm-leaf-1,
+    #view-14:not(.active) .zm-leaf-2 {
+      animation-play-state: paused !important;
+    }
+
+    /* Matte dark-charcoal/olive survival HUD (no location clutter) */
+    .zomb-hud-top {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .zomb-time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+    .zomb-time {
+      font-family: "VT323", monospace;
+      font-size: 74px;
+      line-height: 0.88;
+      letter-spacing: 0.05em;
+      color: #f1f5f0;
+      text-shadow: 4px 4px 0 #090c0b, -1px -1px 0 #090c0b;
+      font-variant-numeric: tabular-nums;
+    }
+    .zomb-ampm {
+      font-family: "VT323", monospace;
+      font-size: 28px;
+      line-height: 1;
+      color: #a3b19b;
+      text-shadow: 2px 2px 0 #090c0b;
+    }
+
+    .zomb-hud-bottom {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 6px 20px;
+      border: 2px solid #6b7280;
+      background: rgba(15, 19, 17, 0.86);
+      box-shadow: 0 4px 0 rgba(5, 8, 7, 0.9);
+      pointer-events: none;
+      z-index: 6;
+      white-space: nowrap;
+    }
+    .zomb-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+    }
+    .zomb-stat-label {
+      font-family: "VT323", monospace;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      color: #9ca894;
+    }
+    .zomb-stat-val {
+      font-family: "VT323", monospace;
+      font-size: 32px;
+      letter-spacing: 0.05em;
+      color: #f1f5f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mode drawer tile for Zomboid */
+    .zomb-mode-tile {
+      background: linear-gradient(180deg, #2b352c 0%, #1b221c 65%, #151916 100%);
+      border: 2px solid #6b7280;
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .zomb-mode-tile:active { transform: scale(0.98); }
+    .zomb-mode-tile.active-mode {
+      box-shadow: 0 0 0 3px rgba(134, 158, 128, 0.5);
     }
 
   </style>
@@ -3944,13 +4187,13 @@
           </g>
 
           <!-- Far Rolling Pastoral Hill -->
-          <path d="M 0 434 Q 150 376 330 412 Q 520 448 720 388 L 720 720 L 0 720 Z" fill="url(#ghibliHillFar)" />
+          <path d="M 0 366 Q 150 308 330 344 Q 520 380 720 320 L 720 720 L 0 720 Z" fill="url(#ghibliHillFar)" />
 
           <!-- Mid Meadow Hill -->
-          <path d="M 0 462 Q 190 414 390 456 Q 560 492 720 434 L 720 720 L 0 720 Z" fill="url(#ghibliHillMid)" />
+          <path d="M 0 386 Q 190 338 390 380 Q 560 416 720 358 L 720 720 L 0 720 Z" fill="url(#ghibliHillMid)" />
 
           <!-- Distant Wooden Windmill (Right Ridge) -->
-          <g id="ghibli-windmill">
+          <g id="ghibli-windmill" transform="translate(0, -80)">
             <path d="M 475 452 L 481 392 L 491 392 L 497 452 Z" fill="#7c5c42" />
             <path d="M 478 394 Q 486 382 494 394 Z" fill="#c95b43" />
             <g id="ghibli-windmill-blades" class="ghibli-windmill-blades">
@@ -3963,7 +4206,7 @@
           </g>
 
           <!-- Distant Terracotta-Roofed Cottage & Winding Stone Path -->
-          <g id="ghibli-cottage">
+          <g id="ghibli-cottage" transform="translate(0, -80)">
             <!-- Winding Cream Stone Path -->
             <path d="M 278 468 Q 252 498 292 522 Q 320 538 286 572" fill="none" stroke="#e8dcc0" stroke-width="12" stroke-linecap="round" opacity="0.65" />
             <!-- Chimney -->
@@ -3988,10 +4231,10 @@
           </g>
 
           <!-- Foreground Meadow Hill -->
-          <path d="M 0 510 Q 170 468 360 500 Q 550 532 720 486 L 720 720 L 0 720 Z" fill="url(#ghibliHillNear)" />
+          <path d="M 0 454 Q 170 412 360 444 Q 550 476 720 430 L 720 720 L 0 720 Z" fill="url(#ghibliHillNear)" />
 
           <!-- Subtle Snow Mist / Meadow Fog Overlay -->
-          <ellipse id="ghibli-meadow-mist" cx="360" cy="488" rx="340" ry="44" fill="#eaf2f8" opacity="0" style="transition: opacity 0.6s ease;" />
+          <ellipse id="ghibli-meadow-mist" cx="360" cy="422" rx="340" ry="40" fill="#eaf2f8" opacity="0" style="transition: opacity 0.6s ease;" />
 
           <!-- Swaying Foreground Grass Tufts & Tiny Wildflowers -->
           <g class="ghibli-grass-sway">
@@ -4069,241 +4312,202 @@
 
 
       <!-- ========================================================= -->
-      <!-- 13TH VIEW: 16-BIT ZONE CLOCK (GREEN HILL PLATFORMER)      -->
+      <!-- 12TH VIEW (#view-12): 16-BIT NEON CITY (SOR2 INSPIRED)    -->
       <!-- ========================================================= -->
-      <section id="view-12" class="view-panel" aria-label="16-Bit Zone Clock">
-        <div id="zone-stage" class="zone-day">
-          <svg id="zone-svg" viewBox="0 0 180 180" width="720" height="720" shape-rendering="crispEdges" aria-hidden="true">
-            <defs>
-              <pattern id="zone-checker" width="12" height="12" patternUnits="userSpaceOnUse">
-                <rect x="0" y="0" width="6" height="6" fill="#92400e"/>
-                <rect x="6" y="0" width="6" height="6" fill="#d97706"/>
-                <rect x="0" y="6" width="6" height="6" fill="#b45309"/>
-                <rect x="6" y="6" width="6" height="6" fill="#78350f"/>
-              </pattern>
-            </defs>
+      <section id="view-12" class="view-panel" aria-label="16-Bit Neon City">
+        <div id="neon-stage" class="neon-sunset">
+          <svg id="neon-svg" viewBox="0 0 180 180" width="720" height="720" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Stepped 16-bit Genesis sky bands -->
+            <rect class="n-sky-1" x="0" y="0" width="180" height="28"/>
+            <rect class="n-sky-2" x="0" y="28" width="180" height="26"/>
+            <rect class="n-sky-3" x="0" y="54" width="180" height="26"/>
+            <rect class="n-sky-4" x="0" y="80" width="180" height="24"/>
 
-            <!-- Layered 16-bit sky bands -->
-            <rect class="z-sky-1" x="0" y="0" width="180" height="28"/>
-            <rect class="z-sky-2" x="0" y="28" width="180" height="24"/>
-            <rect class="z-sky-3" x="0" y="52" width="180" height="22"/>
-            <rect class="z-sky-4" x="0" y="74" width="180" height="22"/>
-
-            <!-- Sunset horizon sun -->
-            <g class="z-sunset-sun">
-              <rect x="74" y="64" width="32" height="30" fill="#f97316"/>
-              <rect x="78" y="60" width="24" height="34" fill="#facc15"/>
-              <rect x="82" y="64" width="16" height="20" fill="#fef08a"/>
+            <!-- Night stars & pixel crescent moon -->
+            <g class="n-night-only">
+              <rect class="n-star" x="30" y="28" width="2" height="2" fill="#e0f2fe"/>
+              <rect class="n-star n-star-b" x="58" y="20" width="2" height="2" fill="#f472b6"/>
+              <rect class="n-star" x="126" y="22" width="2" height="2" fill="#fef08a"/>
+              <rect class="n-star n-star-b" x="148" y="38" width="2" height="2" fill="#22d3ee"/>
+              <rect class="n-star" x="22" y="50" width="2" height="2" fill="#f8fafc"/>
+              <rect x="134" y="28" width="12" height="12" fill="#fef08a"/>
+              <rect x="132" y="30" width="16" height="8" fill="#fef08a"/>
+              <rect x="138" y="28" width="10" height="10" fill="#12082a"/>
             </g>
 
-            <!-- Night stars & crescent moon -->
-            <g class="z-night-only">
-              <rect class="z-twinkle" x="34" y="34" width="2" height="2" fill="#fef08a"/>
-              <rect class="z-twinkle z-twinkle-b" x="52" y="22" width="2" height="2" fill="#e0f2fe"/>
-              <rect class="z-twinkle" x="128" y="24" width="2" height="2" fill="#fef08a"/>
-              <rect class="z-twinkle z-twinkle-b" x="148" y="42" width="2" height="2" fill="#e0f2fe"/>
-              <rect class="z-twinkle" x="24" y="56" width="2" height="2" fill="#ffffff"/>
-              <rect class="z-twinkle z-twinkle-b" x="156" y="62" width="2" height="2" fill="#ffffff"/>
-              <!-- Pixel crescent moon -->
-              <rect x="134" y="30" width="14" height="14" fill="#fef08a"/>
-              <rect x="132" y="32" width="18" height="10" fill="#fef08a"/>
-              <rect x="138" y="30" width="10" height="10" fill="#0f172a"/>
-              <rect x="140" y="28" width="10" height="10" fill="#0f172a"/>
+            <!-- Drifting pixel clouds (day) -->
+            <g class="n-day-only" id="neon-clouds" opacity="0.88">
+              <rect x="18" y="52" width="28" height="4" fill="#ffffff"/>
+              <rect x="24" y="48" width="16" height="4" fill="#f8fafc"/>
+              <rect x="112" y="58" width="32" height="4" fill="#e0f2fe"/>
+              <rect x="118" y="54" width="20" height="4" fill="#ffffff"/>
             </g>
 
-            <!-- Scrolling layered pixel clouds -->
-            <g class="z-cloud-group" id="zone-clouds-slow">
-              <g transform="translate(-180,0)">
-                <rect x="14" y="56" width="28" height="6" fill="#e0f2fe"/>
-                <rect x="18" y="52" width="20" height="4" fill="#ffffff"/>
-                <rect x="10" y="62" width="36" height="4" fill="#bae6fd"/>
-                <rect x="96" y="64" width="32" height="6" fill="#e0f2fe"/>
-                <rect x="102" y="60" width="20" height="4" fill="#ffffff"/>
-                <rect x="92" y="70" width="40" height="4" fill="#bae6fd"/>
-              </g>
-              <g transform="translate(0,0)">
-                <rect x="14" y="56" width="28" height="6" fill="#e0f2fe"/>
-                <rect x="18" y="52" width="20" height="4" fill="#ffffff"/>
-                <rect x="10" y="62" width="36" height="4" fill="#bae6fd"/>
-                <rect x="96" y="64" width="32" height="6" fill="#e0f2fe"/>
-                <rect x="102" y="60" width="20" height="4" fill="#ffffff"/>
-                <rect x="92" y="70" width="40" height="4" fill="#bae6fd"/>
-              </g>
+            <!-- Thunderstorm forked lightning behind rooftops -->
+            <g class="n-storm-only" id="neon-bolt-group">
+              <polygon points="104,10 94,42 102,42 88,78 96,78 112,36 103,36 114,10" fill="#e0f2fe"/>
+              <polygon points="104,10 98,42 102,42 91,74 108,36 103,36" fill="#ffffff"/>
             </g>
 
-            <!-- Distant parallax mesa mountains -->
+            <!-- Far metropolitan skyscraper silhouettes -->
+            <g class="n-bldg-far">
+              <rect x="0" y="64" width="22" height="58"/>
+              <rect x="24" y="54" width="18" height="68"/>
+              <rect x="44" y="70" width="24" height="52"/>
+              <rect x="70" y="48" width="20" height="74"/>
+              <rect x="92" y="60" width="26" height="62"/>
+              <rect x="120" y="46" width="22" height="76"/>
+              <rect x="144" y="58" width="18" height="64"/>
+              <rect x="164" y="66" width="16" height="56"/>
+            </g>
+            <!-- Distant lit pixel windows -->
+            <g fill="#facc15" opacity="0.72">
+              <rect x="28" y="60" width="2" height="2"/><rect x="34" y="60" width="2" height="2"/>
+              <rect x="28" y="68" width="2" height="2"/><rect x="34" y="76" width="2" height="2"/>
+              <rect x="74" y="54" width="2" height="2"/><rect x="82" y="54" width="2" height="2"/>
+              <rect x="74" y="62" width="2" height="2"/><rect x="82" y="70" width="2" height="2"/>
+              <rect x="124" y="54" width="2" height="2"/><rect x="132" y="54" width="2" height="2"/>
+              <rect x="124" y="64" width="2" height="2"/><rect x="132" y="72" width="2" height="2"/>
+            </g>
+            <g fill="#22d3ee" opacity="0.6">
+              <rect x="98" y="66" width="2" height="2"/><rect x="108" y="74" width="2" height="2"/>
+              <rect x="48" y="76" width="2" height="2"/><rect x="150" y="64" width="2" height="2"/>
+            </g>
+
+            <!-- Elevated steel highway bridge & streaking traffic lights -->
             <g>
-              <polygon class="z-mtn-1" points="0,96 22,68 48,96 76,66 106,96 138,70 166,96 180,82 180,96"/>
-              <polygon class="z-mtn-2" points="16,96 36,78 58,96 92,76 124,96 150,80 180,96"/>
-              <!-- Crisp 16-bit highlight ridges -->
-              <rect x="20" y="68" width="4" height="4" fill="#60a5fa" opacity="0.35"/>
-              <rect x="74" y="66" width="4" height="4" fill="#60a5fa" opacity="0.35"/>
-              <rect x="136" y="70" width="4" height="4" fill="#60a5fa" opacity="0.35"/>
-            </g>
-
-            <!-- Shimmering blue lake band -->
-            <rect class="z-water-1" x="0" y="94" width="180" height="22"/>
-            <rect class="z-water-2" x="0" y="94" width="180" height="8"/>
-            <g id="zone-waves-layer">
-              <rect x="8" y="97" width="12" height="2" fill="#e0f2fe"/>
-              <rect x="38" y="100" width="10" height="2" fill="#7dd3fc"/>
-              <rect x="64" y="96" width="14" height="2" fill="#ffffff"/>
-              <rect x="96" y="101" width="12" height="2" fill="#e0f2fe"/>
-              <rect x="124" y="97" width="10" height="2" fill="#7dd3fc"/>
-              <rect x="150" y="100" width="14" height="2" fill="#ffffff"/>
-              <rect x="24" y="106" width="14" height="2" fill="#bae6fd"/>
-              <rect x="82" y="108" width="12" height="2" fill="#7dd3fc"/>
-              <rect x="138" y="107" width="14" height="2" fill="#bae6fd"/>
-            </g>
-
-            <!-- Wind speed lines -->
-            <g class="z-wind-only">
-              <rect class="z-wind-line" x="0" y="62" width="18" height="2" fill="#ffffff"/>
-              <rect class="z-wind-line z-wind-b" x="0" y="84" width="22" height="2" fill="#e0f2fe"/>
-            </g>
-
-            <!-- Floating spinning golden rings along the path -->
-            <g transform="translate(50,113)">
-              <g class="z-ring-spin">
-                <rect x="-4" y="-5" width="8" height="10" fill="#facc15"/>
-                <rect x="-5" y="-3" width="10" height="6" fill="#facc15"/>
-                <rect x="-2" y="-3" width="4" height="6" fill="#0284c7"/>
-                <rect x="-3" y="-4" width="3" height="2" fill="#fef08a"/>
+              <rect x="0" y="96" width="180" height="6" fill="#1e1b2e"/>
+              <rect x="0" y="95" width="180" height="1" fill="#475569"/>
+              <rect x="16" y="102" width="6" height="22" fill="#171424"/>
+              <rect x="86" y="102" width="6" height="22" fill="#171424"/>
+              <rect x="154" y="102" width="6" height="22" fill="#171424"/>
+              <!-- Moving car headlights/taillights -->
+              <g id="neon-car-1">
+                <rect x="0" y="93" width="8" height="2" fill="#ef4444"/>
+                <rect x="6" y="93" width="3" height="2" fill="#fca5a5"/>
               </g>
-            </g>
-            <g transform="translate(90,109)">
-              <g class="z-ring-spin z-ring-d2">
-                <rect x="-4" y="-5" width="8" height="10" fill="#facc15"/>
-                <rect x="-5" y="-3" width="10" height="6" fill="#facc15"/>
-                <rect x="-2" y="-3" width="4" height="6" fill="#0284c7"/>
-                <rect x="-3" y="-4" width="3" height="2" fill="#fef08a"/>
-              </g>
-            </g>
-            <g transform="translate(130,113)">
-              <g class="z-ring-spin z-ring-d3">
-                <rect x="-4" y="-5" width="8" height="10" fill="#facc15"/>
-                <rect x="-5" y="-3" width="10" height="6" fill="#facc15"/>
-                <rect x="-2" y="-3" width="4" height="6" fill="#0284c7"/>
-                <rect x="-3" y="-4" width="3" height="2" fill="#fef08a"/>
+              <g id="neon-car-2">
+                <rect x="0" y="94" width="7" height="2" fill="#fef08a"/>
+                <rect x="-3" y="94" width="4" height="1" fill="#38bdf8" opacity="0.6"/>
               </g>
             </g>
 
-            <!-- Pixel palm trees framing left & right -->
-            <g transform="translate(26,76)">
-              <rect x="4" y="20" width="6" height="30" fill="#92400e"/>
-              <rect x="4" y="24" width="6" height="2" fill="#b45309"/>
-              <rect x="4" y="30" width="6" height="2" fill="#b45309"/>
-              <rect x="4" y="36" width="6" height="2" fill="#b45309"/>
-              <rect x="4" y="42" width="6" height="2" fill="#b45309"/>
-              <g class="z-palm-top">
-                <rect x="-8" y="14" width="14" height="4" fill="#16a34a"/>
-                <rect x="-12" y="18" width="8" height="4" fill="#15803d"/>
-                <rect x="2" y="10" width="10" height="6" fill="#22c55e"/>
-                <rect x="8" y="14" width="14" height="4" fill="#16a34a"/>
-                <rect x="16" y="18" width="8" height="4" fill="#15803d"/>
-                <rect x="0" y="14" width="14" height="3" fill="#4ade80"/>
+            <!-- Mid-ground brick storefronts + fire escape silhouettes -->
+            <g>
+              <rect class="n-store" x="0" y="86" width="54" height="44"/>
+              <rect class="n-store" x="58" y="82" width="64" height="48"/>
+              <rect class="n-store" x="126" y="88" width="54" height="42"/>
+              <!-- Fire escapes -->
+              <g fill="none" stroke="#090612" stroke-width="1">
+                <rect x="14" y="94" width="16" height="4"/>
+                <rect x="14" y="106" width="16" height="4"/>
+                <line x1="28" y1="98" x2="18" y2="106"/>
               </g>
+              <!-- Retro glowing neon signs: ARCADE, DINER, OPEN -->
+              <!-- ARCADE (magenta) -->
+              <g class="n-flicker">
+                <rect x="24" y="92" width="26" height="10" fill="#1f0826" stroke="#ec4899" stroke-width="1"/>
+                <text x="37" y="99.5" text-anchor="middle" font-family="VT323, monospace" font-size="8" fill="#f472b6" letter-spacing="0.4">ARCADE</text>
+              </g>
+              <!-- DINER (cyan) -->
+              <g>
+                <rect x="74" y="88" width="32" height="11" fill="#071926" stroke="#22d3ee" stroke-width="1"/>
+                <text x="90" y="96.5" text-anchor="middle" font-family="VT323, monospace" font-size="9" fill="#67e8f9" letter-spacing="0.5">DINER</text>
+              </g>
+              <!-- OPEN (amber) -->
+              <g class="n-flicker-b">
+                <rect x="134" y="96" width="22" height="9" fill="#241604" stroke="#facc15" stroke-width="1"/>
+                <text x="145" y="103" text-anchor="middle" font-family="VT323, monospace" font-size="7.5" fill="#fef08a" letter-spacing="0.4">OPEN</text>
+              </g>
+              <!-- Storefront awnings -->
+              <rect x="4" y="114" width="46" height="4" fill="#9d174d"/>
+              <rect x="62" y="112" width="56" height="4" fill="#0e7490"/>
+              <rect x="130" y="114" width="46" height="4" fill="#b45309"/>
+              <!-- Lit storefront glass -->
+              <rect x="8" y="118" width="38" height="12" fill="#f472b6" opacity="0.32"/>
+              <rect x="66" y="116" width="48" height="14" fill="#22d3ee" opacity="0.28"/>
+              <rect x="134" y="118" width="38" height="12" fill="#fbbf24" opacity="0.3"/>
             </g>
-            <g transform="translate(142,76)">
-              <rect x="2" y="20" width="6" height="30" fill="#92400e"/>
-              <rect x="2" y="24" width="6" height="2" fill="#b45309"/>
-              <rect x="2" y="30" width="6" height="2" fill="#b45309"/>
-              <rect x="2" y="36" width="6" height="2" fill="#b45309"/>
-              <rect x="2" y="42" width="6" height="2" fill="#b45309"/>
-              <g class="z-palm-top">
-                <rect x="-10" y="14" width="14" height="4" fill="#16a34a"/>
-                <rect x="-14" y="18" width="8" height="4" fill="#15803d"/>
-                <rect x="0" y="10" width="10" height="6" fill="#22c55e"/>
-                <rect x="6" y="14" width="14" height="4" fill="#16a34a"/>
-                <rect x="14" y="18" width="8" height="4" fill="#15803d"/>
-                <rect x="-2" y="14" width="14" height="3" fill="#4ade80"/>
+
+            <!-- Snow caps on rooftops, awnings & curb (snow) -->
+            <g class="n-snow-only" fill="#e2e8f0">
+              <rect x="0" y="84" width="54" height="2"/>
+              <rect x="58" y="80" width="64" height="2"/>
+              <rect x="126" y="86" width="54" height="2"/>
+              <rect x="4" y="112" width="46" height="2"/>
+              <rect x="62" y="110" width="56" height="2"/>
+              <rect x="130" y="112" width="46" height="2"/>
+              <rect x="0" y="128" width="180" height="2"/>
+            </g>
+
+            <!-- Cracked asphalt boulevard & sidewalk curb -->
+            <rect x="0" y="126" width="180" height="4" fill="#3b364a"/>
+            <rect class="n-road" x="0" y="130" width="180" height="50"/>
+            <!-- Dashed lane markings -->
+            <rect x="10" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
+            <rect x="48" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
+            <rect x="86" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
+            <rect x="124" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
+            <rect x="160" y="150" width="16" height="2" fill="#facc15" opacity="0.65"/>
+
+            <!-- Shimmering wet puddle neon reflections along curb -->
+            <g class="n-puddle-glow" opacity="0.65">
+              <rect x="26" y="134" width="22" height="3" fill="#ec4899" opacity="0.5"/>
+              <rect x="29" y="138" width="16" height="2" fill="#f472b6" opacity="0.38"/>
+              <rect x="76" y="134" width="28" height="3" fill="#22d3ee" opacity="0.5"/>
+              <rect x="80" y="138" width="20" height="2" fill="#67e8f9" opacity="0.35"/>
+              <rect x="134" y="134" width="18" height="3" fill="#facc15" opacity="0.46"/>
+            </g>
+
+            <!-- Street manhole grate + drifting rising steam -->
+            <g>
+              <rect x="112" y="138" width="10" height="3" fill="#090710"/>
+              <rect class="n-steam-1" x="114" y="134" width="4" height="3" fill="#cbd5e1" opacity="0.5"/>
+              <rect class="n-steam-2" x="116" y="132" width="5" height="3" fill="#e2e8f0" opacity="0.45"/>
+            </g>
+
+            <!-- Tall flickering streetlamps casting warm pools -->
+            <g>
+              <rect x="55" y="102" width="2" height="28" fill="#1e293b"/>
+              <rect x="51" y="100" width="8" height="2" fill="#334155"/>
+              <rect x="52" y="102" width="4" height="2" fill="#fef08a"/>
+              <rect x="122" y="102" width="2" height="28" fill="#1e293b"/>
+              <rect x="118" y="100" width="8" height="2" fill="#334155"/>
+              <rect x="120" y="102" width="4" height="2" fill="#fef08a"/>
+              <g class="n-lamp-only">
+                <polygon points="54,104 42,134 66,134" fill="#fde68a" opacity="0.16"/>
+                <polygon points="122,104 110,134 134,134" fill="#fde68a" opacity="0.16"/>
               </g>
             </g>
 
-            <!-- Green Hill checkerboard earth cliff -->
-            <rect x="0" y="128" width="180" height="52" fill="url(#zone-checker)"/>
-            <!-- Stepped shadow lip under grass -->
-            <rect x="0" y="128" width="180" height="4" fill="#451a03"/>
-            <!-- Thick bright green 16-bit grass ledge (turns snow-white in snow) -->
-            <rect class="z-grass-dark" x="0" y="124" width="180" height="4"/>
-            <rect class="z-grass-mid" x="0" y="120" width="180" height="4"/>
-            <rect class="z-grass-top" x="0" y="117" width="180" height="3"/>
-            <!-- Zig-zag grass overhang teeth -->
-            <path class="z-grass-dark" d="M0,128 h8 v4 h-8 z M16,128 h10 v4 h-10 z M36,128 h8 v4 h-8 z M54,128 h12 v4 h-12 z M76,128 h8 v4 h-8 z M96,128 h10 v4 h-10 z M116,128 h12 v4 h-12 z M138,128 h8 v4 h-8 z M156,128 h10 v4 h-10 z M172,128 h8 v4 h-8 z"/>
-
-            <!-- Spinning pixel sunflowers -->
-            <g transform="translate(42,107)">
-              <rect x="3" y="5" width="2" height="6" fill="#16a34a"/>
-              <g class="z-flower-head">
-                <rect x="0" y="0" width="8" height="8" fill="#dc2626"/>
-                <rect x="2" y="-1" width="4" height="10" fill="#ef4444"/>
-                <rect x="-1" y="2" width="10" height="4" fill="#ef4444"/>
-                <rect x="2" y="2" width="4" height="4" fill="#facc15"/>
-              </g>
-            </g>
-            <g transform="translate(132,107)">
-              <rect x="3" y="5" width="2" height="6" fill="#16a34a"/>
-              <g class="z-flower-head">
-                <rect x="0" y="0" width="8" height="8" fill="#dc2626"/>
-                <rect x="2" y="-1" width="4" height="10" fill="#ef4444"/>
-                <rect x="-1" y="2" width="10" height="4" fill="#ef4444"/>
-                <rect x="2" y="2" width="4" height="4" fill="#facc15"/>
-              </g>
+            <!-- Smoky street mist (cloudy / rain) -->
+            <g class="n-fog-only" opacity="0.28">
+              <rect x="0" y="122" width="180" height="10" fill="#a78bfa"/>
             </g>
 
-            <!-- Compact 16-bit blue hedgehog-inspired pixel speedster runner -->
-            <g id="zone-runner-track">
-              <g transform="translate(0,104)">
-                <!-- Dust puffs trailing behind sneakers -->
-                <g id="zone-dust">
-                  <rect x="-8" y="10" width="4" height="3" fill="#ffffff"/>
-                  <rect x="-13" y="8" width="3" height="3" fill="#e2e8f0"/>
-                </g>
-                <!-- Subtle dash streak -->
-                <rect x="-16" y="4" width="10" height="2" fill="#60a5fa" opacity="0.7"/>
-                <rect x="-12" y="7" width="8" height="1" fill="#93c5fd" opacity="0.7"/>
-                <g id="zone-runner-body">
-                  <!-- Spiky blue quills -->
-                  <rect x="0" y="1" width="5" height="3" fill="#1d4ed8"/>
-                  <rect x="2" y="0" width="6" height="4" fill="#2563eb"/>
-                  <rect x="1" y="4" width="8" height="4" fill="#1d4ed8"/>
-                  <!-- Head & bright eye -->
-                  <rect x="4" y="1" width="7" height="6" fill="#2563eb"/>
-                  <rect x="6" y="2" width="4" height="3" fill="#60a5fa"/>
-                  <rect x="8" y="2" width="2" height="3" fill="#ffffff"/>
-                  <rect x="9" y="3" width="1" height="2" fill="#091224"/>
-                  <!-- Muzzle & nose -->
-                  <rect x="9" y="5" width="4" height="2" fill="#fde68a"/>
-                  <rect x="12" y="5" width="2" height="1" fill="#091224"/>
-                  <!-- Torso -->
-                  <rect x="5" y="7" width="5" height="4" fill="#2563eb"/>
-                  <rect x="7" y="7" width="3" height="3" fill="#fde68a"/>
-                  <!-- Fast red sneakers with white stripe -->
-                  <rect x="3" y="10" width="4" height="3" fill="#dc2626"/>
-                  <rect x="4" y="11" width="3" height="1" fill="#ffffff"/>
-                  <rect x="8" y="10" width="4" height="3" fill="#dc2626"/>
-                  <rect x="9" y="11" width="3" height="1" fill="#ffffff"/>
-                </g>
-              </g>
+            <!-- Wind streaks (wind >= 15 mph) -->
+            <g class="n-wind-only">
+              <rect class="n-wind-line" x="0" y="76" width="20" height="1" fill="#e0f2fe"/>
+              <rect class="n-wind-line" x="20" y="118" width="24" height="1" fill="#f472b6"/>
             </g>
 
             <!-- Rain streaks (rain / storm) -->
-            <g class="z-rain-only" id="zone-rain-layer">
-              <rect x="22" y="10" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="48" y="34" width="1" height="10" fill="#bae6fd"/>
-              <rect x="74" y="18" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="102" y="42" width="1" height="10" fill="#bae6fd"/>
+            <g class="n-rain-only" id="neon-rain-layer">
+              <rect x="20" y="10" width="1" height="10" fill="#7dd3fc"/>
+              <rect x="46" y="34" width="1" height="10" fill="#e0f2fe"/>
+              <rect x="72" y="18" width="1" height="10" fill="#7dd3fc"/>
+              <rect x="102" y="42" width="1" height="10" fill="#e0f2fe"/>
               <rect x="132" y="16" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="156" y="36" width="1" height="10" fill="#bae6fd"/>
-              <rect x="36" y="78" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="88" y="84" width="1" height="10" fill="#bae6fd"/>
+              <rect x="156" y="36" width="1" height="10" fill="#e0f2fe"/>
+              <rect x="34" y="78" width="1" height="10" fill="#7dd3fc"/>
+              <rect x="88" y="84" width="1" height="10" fill="#e0f2fe"/>
               <rect x="142" y="76" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="64" y="112" width="1" height="10" fill="#bae6fd"/>
-              <rect x="118" y="118" width="1" height="10" fill="#7dd3fc"/>
+              <rect x="64" y="116" width="1" height="10" fill="#e0f2fe"/>
+              <rect x="118" y="120" width="1" height="10" fill="#7dd3fc"/>
             </g>
 
-            <!-- Snowflakes (snow) -->
-            <g class="z-snow-only" id="zone-snow-layer">
+            <!-- Drifting pixel snowflakes (snow) -->
+            <g class="n-snow-only" id="neon-snow-layer">
               <rect x="24" y="12" width="2" height="2" fill="#ffffff"/>
               <rect x="52" y="38" width="2" height="2" fill="#e0f2fe"/>
               <rect x="82" y="18" width="3" height="3" fill="#ffffff"/>
@@ -4312,43 +4516,33 @@
               <rect x="38" y="76" width="3" height="3" fill="#ffffff"/>
               <rect x="96" y="82" width="2" height="2" fill="#e0f2fe"/>
               <rect x="152" y="72" width="2" height="2" fill="#ffffff"/>
-              <rect x="66" y="110" width="2" height="2" fill="#ffffff"/>
-              <rect x="128" y="106" width="3" height="3" fill="#e0f2fe"/>
             </g>
 
-            <!-- Thunderstorm flash overlay -->
-            <rect class="z-storm-flash" id="zone-lightning-rect" x="0" y="0" width="180" height="180" fill="#e0f2fe" opacity="0"/>
+            <!-- Lightning flash overlay -->
+            <rect class="n-storm-only" id="neon-flash-rect" x="0" y="0" width="180" height="180" fill="#e0f2fe" opacity="0"/>
           </svg>
 
-          <!-- Top Genesis Arcade Clock HUD -->
-          <div class="zone-hud-top">
-            <div class="zone-eyebrow">GREEN ZONE WEATHER</div>
-            <div class="zone-time-row">
-              <span id="zone-time" class="zone-time">12:00</span>
-              <span id="zone-ampm" class="zone-ampm">AM</span>
+          <!-- Top 16-Bit Arcade Clock HUD -->
+          <div class="neon-hud-top">
+            <div class="neon-time-row">
+              <span id="neon-time" class="neon-time">12:00</span>
+              <span id="neon-ampm" class="neon-ampm">AM</span>
             </div>
           </div>
 
-          <!-- Bottom Genesis Scoreboard Strip (no location) -->
-          <div class="zone-hud-bottom">
-            <div class="zone-stat">
-              <svg width="20" height="22" viewBox="0 0 10 11" shape-rendering="crispEdges" aria-hidden="true">
-                <rect x="2" y="0" width="6" height="11" fill="#facc15"/>
-                <rect x="0" y="2" width="10" height="7" fill="#facc15"/>
-                <rect x="3" y="2" width="4" height="7" fill="#0b1633"/>
-                <rect x="2" y="1" width="3" height="2" fill="#fef08a"/>
-              </svg>
-              <span class="zone-stat-label">TEMP</span>
-              <span id="zone-temp" class="zone-stat-val">--°F</span>
+          <!-- Bottom 16-Bit Arcade Status Bar (no location clutter) -->
+          <div class="neon-hud-bottom">
+            <div class="neon-stat">
+              <span class="neon-stat-label">TEMP</span>
+              <span id="neon-temp" class="neon-stat-val">--°F</span>
             </div>
-            <div class="zone-stat">
-              <span class="zone-stat-label">COND</span>
-              <span id="zone-cond" class="zone-stat-val">CLEAR</span>
+            <div class="neon-stat">
+              <span class="neon-stat-label">COND</span>
+              <span id="neon-cond" class="neon-stat-val">CLEAR</span>
             </div>
           </div>
         </div>
       </section>
-
 
       <!-- ========================================================= -->
       <!-- 13TH VIEW: PSX CLIFF CASTLE (LOW-POLY FLAT-SHADED PS1)    -->
@@ -4593,6 +4787,274 @@
         </div>
       </section>
 
+
+      <!-- ========================================================= -->
+      <!-- 14TH VIEW: ZOMBOID SAFEHOUSE (ISOMETRIC SURVIVAL DIORAMA) -->
+      <!-- ========================================================= -->
+      <section id="view-14" class="view-panel" aria-label="Zomboid Safehouse">
+        <div id="zomb-stage" class="zomb-day">
+          <svg id="zomb-svg" viewBox="0 0 360 360" width="720" height="720" aria-hidden="true">
+            <defs>
+              <radialGradient id="zomb-fire-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Sparse night stars -->
+            <g class="zm-night-only" fill="#cbd5e1" opacity="0.65">
+              <circle cx="72" cy="84" r="1.1"/>
+              <circle cx="118" cy="64" r="1.2"/>
+              <circle cx="256" cy="70" r="1.1"/>
+              <circle cx="294" cy="96" r="1.3"/>
+              <circle cx="58" cy="136" r="1"/>
+              <circle cx="308" cy="144" r="1.1"/>
+            </g>
+
+            <!-- Floating isometric neighborhood tile (earth cut edges) -->
+            <!-- Top diamond: N(180,108) E(316,176) S(180,244) W(44,176) -->
+            <polygon points="44,176 180,244 180,264 44,196" fill="#3a332a"/>
+            <polygon points="180,244 316,176 316,196 180,264" fill="#27221c"/>
+            <polygon points="44,196 180,264 180,276 44,208" fill="#25221f"/>
+            <polygon points="180,264 316,196 316,208 180,276" fill="#181614"/>
+
+            <!-- Base olive-green lawn -->
+            <polygon class="zm-lawn" points="180,108 316,176 180,244 44,176" fill="#516244"/>
+
+            <!-- Cracked weathered asphalt road along SE edge -->
+            <polygon class="zm-road" points="132,220 268,152 316,176 180,244" fill="#3b4042"/>
+            <!-- Faded yellow double center line -->
+            <line x1="158" y1="230" x2="290" y2="164" stroke="#b59d45" stroke-width="1.4" stroke-dasharray="10 7" opacity="0.72"/>
+            <line x1="160" y1="232" x2="292" y2="166" stroke="#b59d45" stroke-width="1" stroke-dasharray="10 7" opacity="0.55"/>
+            <!-- Asphalt cracks -->
+            <polyline points="200,192 206,196 202,202" fill="none" stroke="#1f2324" stroke-width="0.9"/>
+            <polyline points="246,174 252,172 256,178" fill="none" stroke="#1f2324" stroke-width="0.9"/>
+
+            <!-- Concrete driveway & walkway -->
+            <polygon points="184,162 232,186 204,200 156,176" fill="#7c807c"/>
+            <polygon points="154,180 174,190 144,205 124,195" fill="#737773"/>
+
+            <!-- Wet road puddle ripples (rain / storm) -->
+            <g class="zm-rain-only" fill="none" stroke="#93c5fd" stroke-width="1">
+              <ellipse cx="222" cy="198" rx="9" ry="4" fill="#1e293b" opacity="0.45" stroke="none"/>
+              <ellipse class="zm-ripple-1" cx="222" cy="198" rx="5" ry="2.2"/>
+              <ellipse cx="264" cy="176" rx="7" ry="3.2" fill="#1e293b" opacity="0.45" stroke="none"/>
+              <ellipse class="zm-ripple-2" cx="264" cy="176" rx="4" ry="1.8"/>
+            </g>
+
+            <!-- Backyard wooden privacy fence (weathered planks) -->
+            <g>
+              <polygon points="74,164 176,113 176,131 74,182" fill="#5e4b38"/>
+              <line x1="94" y1="154" x2="94" y2="172" stroke="#3f3124" stroke-width="1.4"/>
+              <line x1="114" y1="144" x2="114" y2="162" stroke="#3f3124" stroke-width="1.4"/>
+              <line x1="134" y1="134" x2="134" y2="152" stroke="#3f3124" stroke-width="1.4"/>
+              <line x1="154" y1="124" x2="154" y2="142" stroke="#3f3124" stroke-width="1.4"/>
+              <!-- Fence snow cap -->
+              <polygon class="zm-snow-only" points="74,163 176,112 176,116 74,167" fill="#e5edf0"/>
+            </g>
+
+            <!-- Small garden bed (left yard) -->
+            <g>
+              <polygon points="78,186 108,171 130,182 100,197" fill="#463729"/>
+              <polygon points="82,186 108,173 126,182 100,195" fill="#2f251b"/>
+              <circle cx="96" cy="184" r="2.2" fill="#4d6b3c"/>
+              <circle cx="106" cy="179" r="2.4" fill="#5a7d46"/>
+              <circle cx="108" cy="187" r="2" fill="#4d6b3c"/>
+              <circle cx="116" cy="183" r="2.2" fill="#5a7d46"/>
+              <polygon class="zm-snow-only" points="82,186 108,173 126,182 100,195" fill="#dde7eb" opacity="0.88"/>
+            </g>
+
+            <!-- Subtle distant silhouetted wanderer moving far down the road -->
+            <g id="zomb-wanderer" opacity="0.55">
+              <ellipse cx="182" cy="218" rx="3.2" ry="1.4" fill="#101313" opacity="0.6"/>
+              <rect x="180.5" y="211" width="3" height="6" fill="#1e2422"/>
+              <circle cx="182" cy="209.5" r="1.8" fill="#1e2422"/>
+            </g>
+
+            <!-- Back pine/oak trees -->
+            <g class="zm-tree" transform="translate(174,122)">
+              <rect x="-1.5" y="-4" width="3" height="12" fill="#423325"/>
+              <polygon points="0,-32 -12,-10 12,-10" fill="#2d4029"/>
+              <polygon points="0,-24 -10,-4 10,-4" fill="#3a5234"/>
+              <polygon class="zm-snow-only" points="0,-32 -8,-17 8,-17" fill="#e5edf0"/>
+            </g>
+            <g class="zm-tree" transform="translate(206,136)">
+              <rect x="-1.5" y="-4" width="3" height="12" fill="#423325"/>
+              <polygon points="0,-28 -11,-8 11,-8" fill="#33452d"/>
+              <polygon points="0,-20 -9,-2 9,-2" fill="#415938"/>
+              <polygon class="zm-snow-only" points="0,-28 -7,-15 7,-15" fill="#e5edf0"/>
+            </g>
+
+            <!-- Barricaded Safehouse Cabin / Ranch (Isometric 2:1) -->
+            <g id="zomb-house">
+              <!-- Cast shadow -->
+              <polygon points="104,174 178,137 204,150 130,187" fill="#182117" opacity="0.45"/>
+
+              <!-- Left wood-plank siding wall (facing SW) -->
+              <polygon points="116,170 166,195 166,162 116,137" fill="#6b5e4d"/>
+              <!-- Wood plank horizontal lines -->
+              <line x1="116" y1="145" x2="166" y2="170" stroke="#524739" stroke-width="0.9"/>
+              <line x1="116" y1="153" x2="166" y2="178" stroke="#524739" stroke-width="0.9"/>
+              <line x1="116" y1="161" x2="166" y2="186" stroke="#524739" stroke-width="0.9"/>
+
+              <!-- Right siding wall (facing SE, shadowed) -->
+              <polygon points="166,195 206,175 206,142 166,162" fill="#4a4136"/>
+
+              <!-- Shingled gable roof -->
+              <polygon points="110,136 160,111 190,126 166,162" fill="#463f3a"/>
+              <polygon points="166,162 190,126 212,140 166,164" fill="#312c29"/>
+              <polygon points="154,113 190,126 212,140 166,162 110,136" fill="none" stroke="#26211e" stroke-width="1"/>
+
+              <!-- Snow-covered roof -->
+              <polygon class="zm-snow-only" points="110,136 160,111 190,126 166,162" fill="#e5edf0"/>
+              <polygon class="zm-snow-only" points="166,162 190,126 212,140 166,164" fill="#cbd5d9"/>
+
+              <!-- Warm lantern glow halos (dusk/night/rain/storm) -->
+              <g class="zm-lamp-glow">
+                <circle cx="142" cy="171" r="14" fill="url(#zomb-fire-glow)"/>
+                <circle cx="184" cy="166" r="12" fill="url(#zomb-fire-glow)"/>
+              </g>
+
+              <!-- Boarded-up window on left wall (interior amber peeking between planks!) -->
+              <polygon points="128,156 142,163 142,174 128,167" fill="#d97706"/>
+              <polygon class="zm-lamp-glow" points="128,156 142,163 142,174 128,167" fill="#fbbf24" opacity="0.75"/>
+              <!-- Nailed wooden barricade planks -->
+              <line x1="126" y1="158" x2="144" y2="167" stroke="#5c422c" stroke-width="2.6"/>
+              <line x1="126" y1="165" x2="144" y2="171" stroke="#473322" stroke-width="2.4"/>
+
+              <!-- Front door + tiny porch lamp (right wall) -->
+              <polygon points="178,189 190,183 190,164 178,170" fill="#2e241b"/>
+              <rect x="193" y="164" width="2.4" height="3.2" fill="#fbbf24"/>
+
+              <!-- Rain barrel beside porch corner -->
+              <g transform="translate(168,196)">
+                <ellipse cx="0" cy="-2" rx="4" ry="2.2" fill="#334155"/>
+                <rect x="-4" y="-2" width="8" height="7" fill="#475569"/>
+                <ellipse cx="0" cy="5" rx="4" ry="2" fill="#334155"/>
+                <ellipse cx="0" cy="-2" rx="3" ry="1.5" fill="#1e3a5f"/>
+              </g>
+            </g>
+
+            <!-- Boxy 90s rust-red pickup truck in driveway -->
+            <g id="zomb-truck" transform="translate(198,174)">
+              <!-- Shadow -->
+              <polygon points="-2,8 22,-4 38,4 14,16" fill="#1a1c1c" opacity="0.5"/>
+              <!-- Flatbed & body -->
+              <polygon points="0,4 18,-5 34,3 16,12" fill="#7d3b32"/>
+              <polygon points="0,4 16,12 16,2 0,-6" fill="#5e2a23"/>
+              <polygon points="16,12 34,3 34,-7 16,2" fill="#47201b"/>
+              <!-- Cab -->
+              <polygon points="14,-2 24,-7 31,-3 21,2" fill="#8f453b"/>
+              <polygon points="14,-2 21,2 21,-5 14,-9" fill="#6b322a"/>
+              <polygon points="21,2 31,-3 31,-10 21,-5" fill="#94a3b8" opacity="0.72"/>
+              <!-- Wheels -->
+              <ellipse cx="8" cy="9" rx="3.2" ry="3.6" fill="#18191a"/>
+              <ellipse cx="26" cy="0" rx="3" ry="3.4" fill="#18191a"/>
+              <!-- Dim warm headlights at dusk/night -->
+              <g class="zm-lamp-glow">
+                <circle cx="33" cy="-2" r="2" fill="#fef08a"/>
+                <polygon points="34,-2 54,4 48,14 33,2" fill="#fde68a" opacity="0.16"/>
+              </g>
+              <!-- Snow on truck roof/hood -->
+              <polygon class="zm-snow-only" points="14,-9 24,-14 31,-10 21,-5" fill="#e5edf0"/>
+              <polygon class="zm-snow-only" points="0,-6 14,-13 21,-9 7,-2" fill="#dde7eb"/>
+            </g>
+
+            <!-- Flickering burn barrel / campfire on front-left lawn -->
+            <g transform="translate(116,204)">
+              <circle cx="0" cy="-2" r="24" fill="url(#zomb-fire-glow)"/>
+              <ellipse cx="0" cy="4" rx="5" ry="2.6" fill="#1e2422"/>
+              <rect x="-5" y="-5" width="10" height="9" fill="#374151"/>
+              <ellipse cx="0" cy="-5" rx="5" ry="2.4" fill="#1f2937"/>
+              <!-- Flickering flame -->
+              <g id="zomb-fire">
+                <polygon points="-3.5,-5 0,-13 3.5,-5" fill="#f97316"/>
+                <polygon points="-2,-5 0,-10 2,-5" fill="#fde047"/>
+              </g>
+              <!-- Gentle rising smoke wisps -->
+              <circle class="zm-smoke-1" cx="0" cy="-14" r="3.6" fill="#cbd5e1" opacity="0.5"/>
+              <circle class="zm-smoke-2" cx="-2" cy="-15" r="4.2" fill="#94a3b8" opacity="0.45"/>
+              <circle class="zm-smoke-3" cx="2" cy="-14" r="3.8" fill="#cbd5e1" opacity="0.45"/>
+            </g>
+
+            <!-- Front-left oak tree -->
+            <g class="zm-tree" transform="translate(76,178)">
+              <rect x="-1.5" y="-4" width="3" height="12" fill="#423325"/>
+              <polygon points="0,-26 -11,-8 11,-8" fill="#2f422b"/>
+              <polygon points="0,-18 -9,-2 9,-2" fill="#3c5436"/>
+              <polygon class="zm-snow-only" points="0,-26 -7,-14 7,-14" fill="#e5edf0"/>
+            </g>
+
+            <!-- Drifting ground fog ribbons -->
+            <g id="zomb-fog-layer">
+              <ellipse cx="148" cy="222" rx="54" ry="12" fill="#9fb3a8" opacity="0.22"/>
+              <ellipse class="zm-fog-thick" cx="222" cy="196" rx="66" ry="16" fill="#a8bab2" opacity="0.28"/>
+            </g>
+
+            <!-- Wind blowing leaves (wind >= 15 mph) -->
+            <g class="zm-wind-only" fill="#8f6b3a">
+              <rect class="zm-leaf-1" x="60" y="160" width="4" height="2" rx="1"/>
+              <rect class="zm-leaf-2" x="40" y="186" width="3.5" height="2" rx="1"/>
+            </g>
+
+            <!-- Crisp isometric rain streaks -->
+            <g class="zm-rain-only" id="zomb-rain-layer" stroke="#93c5fd" stroke-width="1" opacity="0.65">
+              <line x1="80" y1="60" x2="72" y2="82"/>
+              <line x1="130" y1="40" x2="122" y2="62"/>
+              <line x1="184" y1="54" x2="176" y2="76"/>
+              <line x1="238" y1="44" x2="230" y2="66"/>
+              <line x1="286" y1="74" x2="278" y2="96"/>
+              <line x1="108" y1="142" x2="100" y2="164"/>
+              <line x1="168" y1="158" x2="160" y2="180"/>
+              <line x1="226" y1="146" x2="218" y2="168"/>
+              <line x1="274" y1="168" x2="266" y2="190"/>
+              <line x1="144" y1="226" x2="136" y2="248"/>
+              <line x1="208" y1="214" x2="200" y2="236"/>
+            </g>
+
+            <!-- Drifting snow particles -->
+            <g class="zm-snow-only" id="zomb-snow-layer" fill="#f1f5f9">
+              <circle cx="84" cy="60" r="1.8"/>
+              <circle cx="142" cy="48" r="2.2"/>
+              <circle cx="204" cy="58" r="1.8"/>
+              <circle cx="262" cy="68" r="2.1"/>
+              <circle cx="116" cy="144" r="2"/>
+              <circle cx="182" cy="136" r="1.8"/>
+              <circle cx="242" cy="152" r="2.2"/>
+              <circle cx="154" cy="212" r="1.9"/>
+              <circle cx="222" cy="204" r="2.1"/>
+            </g>
+
+            <!-- Thunderstorm lightning flash -->
+            <rect class="zm-storm-only" id="zomb-flash-rect" x="0" y="0" width="360" height="360" fill="#e2e8f0" opacity="0"/>
+          </svg>
+
+          <!-- Atmospheric vignette & lantern tint -->
+          <div id="zomb-tint" aria-hidden="true"></div>
+
+          <!-- Top Survival Clock HUD -->
+          <div class="zomb-hud-top">
+            <div class="zomb-time-row">
+              <span id="zomb-time" class="zomb-time">12:00</span>
+              <span id="zomb-ampm" class="zomb-ampm">AM</span>
+            </div>
+          </div>
+
+          <!-- Bottom Survival Status Strip (no location clutter) -->
+          <div class="zomb-hud-bottom">
+            <div class="zomb-stat">
+              <span class="zomb-stat-label">TEMP</span>
+              <span id="zomb-temp" class="zomb-stat-val">--°F</span>
+            </div>
+            <div class="zomb-stat">
+              <span class="zomb-stat-label">COND</span>
+              <span id="zomb-cond" class="zomb-stat-val">CLEAR</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ========================================================= -->
       <!-- CURVED BOTTOM NAVIGATION BAR                              -->
       <!-- ========================================================= -->
@@ -4603,19 +5065,20 @@
         </button>
 
         <div id="weather-dots-group">
-          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 244px; top: 663px; transform: rotate(21.0deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 262px; top: 670px; transform: rotate(17.5deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 281px; top: 675px; transform: rotate(14.0deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 301px; top: 680px; transform: rotate(10.5deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 320px; top: 683px; transform: rotate(7.0deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 340px; top: 684px; transform: rotate(3.5deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 360px; top: 685px; transform: rotate(-0.0deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 380px; top: 684px; transform: rotate(-3.5deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 400px; top: 683px; transform: rotate(-7.0deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 419px; top: 680px; transform: rotate(-10.5deg);" aria-label="8-Bit NES Weather"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="10" style="left: 439px; top: 675px; transform: rotate(-14.0deg);" aria-label="Ghibli Forecast"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="11" style="left: 458px; top: 670px; transform: rotate(-17.5deg);" aria-label="16-Bit Zone Clock"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="12" style="left: 476px; top: 663px; transform: rotate(-21.0deg);" aria-label="PSX Cliff Castle"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 245px; top: 664px; transform: rotate(20.8deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 262px; top: 670px; transform: rotate(17.6deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 279px; top: 675px; transform: rotate(14.4deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 297px; top: 679px; transform: rotate(11.2deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 315px; top: 682px; transform: rotate(8.0deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 333px; top: 684px; transform: rotate(4.8deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 351px; top: 685px; transform: rotate(1.6deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 369px; top: 685px; transform: rotate(-1.6deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 387px; top: 684px; transform: rotate(-4.8deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 405px; top: 682px; transform: rotate(-8.0deg);" aria-label="8-Bit NES Weather"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="10" style="left: 423px; top: 679px; transform: rotate(-11.2deg);" aria-label="Ghibli Forecast"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="11" style="left: 441px; top: 675px; transform: rotate(-14.4deg);" aria-label="16-Bit Neon City"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="12" style="left: 458px; top: 670px; transform: rotate(-17.6deg);" aria-label="PSX Cliff Castle"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="13" style="left: 475px; top: 664px; transform: rotate(-20.8deg);" aria-label="Zomboid Safehouse"><span class="nav-dot-pill"></span></button>
         </div>
 
         <button id="btn-display-settings" type="button" class="curved-hit curved-settings-btn" style="left: 505px; top: 651px; transform: rotate(-26deg);" aria-label="Display Settings">
@@ -4779,13 +5242,13 @@
             <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#2f4b3c]/50 text-[#1d3428] bg-[#fdf6e3]/85">ART</span>
           </button>
 
-          <button id="btn-select-zone" type="button" class="zone-mode-tile w-full max-w-[440px] flex items-center justify-between">
+          <button id="btn-select-neon" type="button" class="neon-mode-tile w-full max-w-[440px] flex items-center justify-between">
             <div>
-              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#facc15]">Genesis Platformer</div>
-              <div class="text-lg font-bold text-white mt-0.5">16-Bit Zone Clock</div>
-              <div class="text-xs text-sky-100 mt-0.5">Checkerboard hills, spinning rings &amp; speedster HUD</div>
+              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#22d3ee]">16-Bit Genesis Street</div>
+              <div class="text-lg font-bold text-white mt-0.5">Neon City</div>
+              <div class="text-xs text-fuchsia-200 mt-0.5">Skyline, neon signs, rain-slicked puddles &amp; steam</div>
             </div>
-            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#facc15] text-[#facc15] bg-[#0b1633]/90">16-BIT</span>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#22d3ee] text-[#22d3ee] bg-[#0c081c]/90">16-BIT</span>
           </button>
 
           <button id="btn-select-psx" type="button" class="psx-mode-tile w-full max-w-[440px] flex items-center justify-between">
@@ -4795,6 +5258,15 @@
               <div class="text-xs text-slate-300 mt-0.5">Gothic cliff fortress, fog, lightning &amp; CRT dither</div>
             </div>
             <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-slate-400 text-slate-200 bg-slate-900/90">PS1</span>
+          </button>
+
+          <button id="btn-select-zomb" type="button" class="zomb-mode-tile w-full max-w-[440px] flex items-center justify-between">
+            <div>
+              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#a3b19b]">Isometric Survival</div>
+              <div class="text-lg font-bold text-[#f1f5f0] mt-0.5">Zomboid</div>
+              <div class="text-xs text-[#b5c2af] mt-0.5">Barricaded safehouse, burn barrel &amp; live weather</div>
+            </div>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#6b7280] text-[#cbd5c1] bg-[#0f1311]/90">ISO</span>
           </button>
 
           <div class="w-full max-w-[440px]">
@@ -4915,7 +5387,7 @@
       { label: "FOGGY MORNING 48°", phase: "dawn", temp: 48, code: 45 }
     ];
 
-    const TOTAL_VIEWS = 13;
+    const TOTAL_VIEWS = 14;
     const TOTAL_FUN_APPS = 3;
 
     // =========================================================================
@@ -5091,7 +5563,7 @@
     // =========================================================================
     // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 9-APP ROTATION + CLOCK INTERLUDE)
     // =========================================================================
-    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-3", "view-4", "fun-0", "fun-1", "fun-2", "view-8", "view-9", "view-10", "view-11", "view-12", "view-13"];
+    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-3", "view-4", "fun-0", "fun-1", "fun-2", "view-8", "view-9", "view-10", "view-11", "view-12", "view-13", "view-14"];
 
     function switchView(idx, userTriggered = false) {
       const target = ((idx % TOTAL_VIEWS) + TOTAL_VIEWS) % TOTAL_VIEWS;
@@ -5115,8 +5587,9 @@
       document.getElementById("btn-select-pet")?.classList.toggle("active-mode", target === 8);
       document.getElementById("btn-select-nes")?.classList.toggle("active-mode", target === 9);
       document.getElementById("btn-select-ghibli")?.classList.toggle("active-mode", target === 10);
-      document.getElementById("btn-select-zone")?.classList.toggle("active-mode", target === 11);
+      document.getElementById("btn-select-neon")?.classList.toggle("active-mode", target === 11);
       document.getElementById("btn-select-psx")?.classList.toggle("active-mode", target === 12);
+      document.getElementById("btn-select-zomb")?.classList.toggle("active-mode", target === 13);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
         tile.classList.toggle("active-mode", isFun && Number(tile.dataset.funSelect) === target - 4);
       });
@@ -5146,9 +5619,11 @@
         } else if (target === 10) {
           renderGhibliForecast();
         } else if (target === 11) {
-          renderZoneClock();
+          renderNeonCity();
         } else if (target === 12) {
           renderPsxCastle();
+        } else if (target === 13) {
+          renderZomboidView();
         }
       } catch (err) {
         console.warn("View init error:", err);
@@ -5219,8 +5694,9 @@
       8: 50,  // Weather Pet Cat
       9: 50,  // 8-Bit NES Weather
       10: 75, // 3-Day Studio Ghibli Forecast
-      11: 50, // 16-Bit Zone Clock
+      11: 50, // 16-Bit Neon City
       12: 50, // PSX Cliff Castle
+      13: 50, // Zomboid Safehouse
     };
 
     function getViewDwellSec(idx) {
@@ -5459,10 +5935,12 @@
       setText("pet-clock-label", `${h12}:${m} ${ap}`);
       setText("nes-clock-label", `${h12}:${m} ${ap}`);
       setText("ghibli-clock-label", `${h12}:${m} ${ap}`);
-      setText("zone-time", `${h12}:${m}`);
-      setText("zone-ampm", ap);
+      setText("neon-time", `${h12}:${m}`);
+      setText("neon-ampm", ap);
       setText("psx-time", `${h12}:${m}`);
       setText("psx-ampm", ap);
+      setText("zomb-time", `${h12}:${m}`);
+      setText("zomb-ampm", ap);
 
       setText("clock-hm", `${h12}:${m}`);
       setText("clock-ampm", ap);
@@ -5856,8 +6334,9 @@
       try { renderWeatherPet(); } catch (err) { console.error("WeatherPet render error:", err); }
       try { renderNesWeather(); } catch (err) { console.error("NesWeather render error:", err); }
       try { renderGhibliForecast(); } catch (err) { console.error("Ghibli render error:", err); }
-      try { renderZoneClock(); } catch (err) { console.error("ZoneClock render error:", err); }
+      try { renderNeonCity(); } catch (err) { console.error("NeonCity render error:", err); }
       try { renderPsxCastle(); } catch (err) { console.error("PsxCastle render error:", err); }
+      try { renderZomboidView(); } catch (err) { console.error("Zomboid render error:", err); }
 
       // 10-Hour Forecast & Astronomy view (#view-2) removed
 
@@ -6810,6 +7289,51 @@
 
 
 
+
+    function renderZomboidView() {
+      const stage = document.getElementById("zomb-stage");
+      if (!stage) return;
+
+      const cur = state.weather?.current;
+      const now = new Date();
+      const hr = now.getHours() + now.getMinutes() / 60;
+      const isDay = cur ? Number(cur.is_day) === 1 : (hr >= 6.5 && hr < 18.5);
+      const code = cur ? Number(cur.weather_code) : 0;
+      const temp = cur ? `${Math.round(cur.temperature_2m)}°F` : "--°F";
+      const wind = cur ? Number(cur.wind_speed_10m || 0) : 0;
+
+      let condLabel = wmoInfo(code, isDay).label.toUpperCase();
+      if (condLabel.length > 10) {
+        if (condLabel.includes("THUNDER")) condLabel = "STORM";
+        else if (condLabel.includes("SHOWER")) condLabel = "SHOWERS";
+        else if (condLabel.includes("PARTLY")) condLabel = "PT CLOUDY";
+        else if (condLabel.includes("MOSTLY")) condLabel = "M CLOUDY";
+        else if (condLabel.includes("LIGHT")) condLabel = condLabel.replace("LIGHT ", "");
+        else if (condLabel.includes("HEAVY")) condLabel = condLabel.replace("HEAVY ", "");
+        else if (condLabel.includes("FREEZING")) condLabel = "ICE RAIN";
+      }
+
+      setText("zomb-temp", temp);
+      setText("zomb-cond", condLabel);
+
+      let theme = "zomb-day";
+      const isStorm = code >= 95;
+      const isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+      const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
+      const isCloudy = code === 2 || code === 3 || code === 45 || code === 48;
+
+      if (isStorm) theme = "zomb-storm";
+      else if (isSnow) theme = "zomb-snow";
+      else if (isRain) theme = "zomb-rain";
+      else if (!isDay) theme = "zomb-night";
+      else if ((hr >= 17.0 && hr < 19.2) || (hr >= 6.0 && hr < 7.8)) theme = "zomb-dusk";
+      else if (isCloudy) theme = "zomb-cloudy";
+
+      stage.classList.remove("zomb-day", "zomb-dusk", "zomb-night", "zomb-cloudy", "zomb-rain", "zomb-storm", "zomb-snow", "zomb-windy");
+      stage.classList.add(theme);
+      if (wind >= 15) stage.classList.add("zomb-windy");
+    }
+
     function renderPsxCastle() {
       const stage = document.getElementById("psx-stage");
       if (!stage) return;
@@ -6854,8 +7378,8 @@
       if (wind >= 15) stage.classList.add("psx-windy");
     }
 
-    function renderZoneClock() {
-      const stage = document.getElementById("zone-stage");
+    function renderNeonCity() {
+      const stage = document.getElementById("neon-stage");
       if (!stage) return;
 
       const cur = state.weather?.current;
@@ -6877,27 +7401,25 @@
         else if (condLabel.includes("FREEZING")) condLabel = "ICE RAIN";
       }
 
-      setText("zone-temp", temp);
-      setText("zone-cond", condLabel);
+      setText("neon-temp", temp);
+      setText("neon-cond", condLabel);
 
-      // Determine weather sky theme
-      let theme = "zone-day";
+      let theme = "neon-day";
       const isStorm = code >= 95;
       const isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
       const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
       const isCloudy = code === 2 || code === 3 || code === 45 || code === 48;
 
-      if (isStorm) theme = "zone-storm";
-      else if (isSnow) theme = "zone-snow";
-      else if (isRain) theme = "zone-rain";
-      else if (!isDay) theme = "zone-night";
-      else if (hr >= 17.0 && hr < 19.2) theme = "zone-sunset";
-      else if (hr >= 6.0 && hr < 7.8) theme = "zone-sunset";
-      else if (isCloudy) theme = "zone-cloudy";
+      if (isStorm) theme = "neon-storm";
+      else if (isSnow) theme = "neon-snow";
+      else if (isRain) theme = "neon-rain";
+      else if (!isDay) theme = "neon-night";
+      else if ((hr >= 17.0 && hr < 19.2) || (hr >= 6.0 && hr < 7.8)) theme = "neon-sunset";
+      else if (isCloudy) theme = "neon-cloudy";
 
-      stage.classList.remove("zone-day", "zone-sunset", "zone-night", "zone-cloudy", "zone-rain", "zone-storm", "zone-snow", "zone-windy");
+      stage.classList.remove("neon-day", "neon-sunset", "neon-night", "neon-cloudy", "neon-rain", "neon-storm", "neon-snow", "neon-windy");
       stage.classList.add(theme);
-      if (wind >= 12) stage.classList.add("zone-windy");
+      if (wind >= 15) stage.classList.add("neon-windy");
     }
 
     function renderGhibliForecast() {
@@ -8136,8 +8658,9 @@
       document.getElementById("btn-select-pet")?.addEventListener("click", () => { closeModeDrawer(); switchView(8, true); });
       document.getElementById("btn-select-nes")?.addEventListener("click", () => { closeModeDrawer(); switchView(9, true); });
       document.getElementById("btn-select-ghibli")?.addEventListener("click", () => { closeModeDrawer(); switchView(10, true); });
-      document.getElementById("btn-select-zone")?.addEventListener("click", () => { closeModeDrawer(); switchView(11, true); });
+      document.getElementById("btn-select-neon")?.addEventListener("click", () => { closeModeDrawer(); switchView(11, true); });
       document.getElementById("btn-select-psx")?.addEventListener("click", () => { closeModeDrawer(); switchView(12, true); });
+      document.getElementById("btn-select-zomb")?.addEventListener("click", () => { closeModeDrawer(); switchView(13, true); });
       document.getElementById("pet-lcd-stage")?.addEventListener("click", boopWeatherPet);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
         tile.addEventListener("click", () => setAppMode("fun", Number(tile.dataset.funSelect)));
