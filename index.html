@@ -1878,251 +1878,258 @@
     }
 
     /* ===================================================================== */
-    /* 12TH VIEW (#view-12): 16-BIT NEON CITY (STREETS OF RAGE 2 INSPIRED)   */
+    /* 12TH VIEW (#view-12): CRYSTAL VISTA (CLASSIC FINAL FANTASY LANDSCAPE) */
     /* ===================================================================== */
     #view-12 {
       padding: 0;
       overflow: hidden;
-      background: #0e0720;
+      background: #0d1a3a;
     }
 
-    #neon-stage {
+    #ff-stage {
       position: relative;
       width: 720px;
       height: 720px;
       border-radius: 50%;
       overflow: hidden;
-      font-family: "VT323", monospace;
       user-select: none;
-      background: #140928;
+      background: #102048;
+      font-family: "Georgia", "Times New Roman", serif;
     }
 
-    #neon-svg {
+    #ff-svg {
       position: absolute;
       inset: 0;
       width: 720px;
       height: 720px;
       display: block;
-      shape-rendering: crispEdges;
-      image-rendering: pixelated;
     }
 
-    /* Stepped 16-bit Genesis sky palettes */
-    #neon-stage.neon-day .n-sky-1 { fill: #0e7490; }
-    #neon-stage.neon-day .n-sky-2 { fill: #06b6d4; }
-    #neon-stage.neon-day .n-sky-3 { fill: #67e8f9; }
-    #neon-stage.neon-day .n-sky-4 { fill: #fef3c7; }
-    #neon-stage.neon-day .n-bldg-far { fill: #334155; }
-    #neon-stage.neon-day .n-bldg-mid { fill: #1e293b; }
-    #neon-stage.neon-day .n-store { fill: #3f2b36; }
-    #neon-stage.neon-day .n-road { fill: #2a2d36; }
-
-    #neon-stage.neon-sunset .n-sky-1 { fill: #240b36; }
-    #neon-stage.neon-sunset .n-sky-2 { fill: #7a1c5c; }
-    #neon-stage.neon-sunset .n-sky-3 { fill: #d94646; }
-    #neon-stage.neon-sunset .n-sky-4 { fill: #f59e0b; }
-    #neon-stage.neon-sunset .n-bldg-far { fill: #2e1542; }
-    #neon-stage.neon-sunset .n-bldg-mid { fill: #1c102e; }
-    #neon-stage.neon-sunset .n-store { fill: #2d1828; }
-    #neon-stage.neon-sunset .n-road { fill: #1d1929; }
-
-    #neon-stage.neon-night .n-sky-1 { fill: #060312; }
-    #neon-stage.neon-night .n-sky-2 { fill: #12082a; }
-    #neon-stage.neon-night .n-sky-3 { fill: #220f42; }
-    #neon-stage.neon-night .n-sky-4 { fill: #36195e; }
-    #neon-stage.neon-night .n-bldg-far { fill: #140c29; }
-    #neon-stage.neon-night .n-bldg-mid { fill: #0d081c; }
-    #neon-stage.neon-night .n-store { fill: #1d1124; }
-    #neon-stage.neon-night .n-road { fill: #12101d; }
-
-    #neon-stage.neon-cloudy .n-sky-1 { fill: #272038; }
-    #neon-stage.neon-cloudy .n-sky-2 { fill: #3e3352; }
-    #neon-stage.neon-cloudy .n-sky-3 { fill: #584a6e; }
-    #neon-stage.neon-cloudy .n-sky-4 { fill: #77688a; }
-    #neon-stage.neon-cloudy .n-bldg-far { fill: #251f33; }
-    #neon-stage.neon-cloudy .n-bldg-mid { fill: #181424; }
-    #neon-stage.neon-cloudy .n-store { fill: #281e2c; }
-    #neon-stage.neon-cloudy .n-road { fill: #1a1824; }
-
-    #neon-stage.neon-rain .n-sky-1,
-    #neon-stage.neon-storm .n-sky-1 { fill: #0a0617; }
-    #neon-stage.neon-rain .n-sky-2,
-    #neon-stage.neon-storm .n-sky-2 { fill: #18102e; }
-    #neon-stage.neon-rain .n-sky-3,
-    #neon-stage.neon-storm .n-sky-3 { fill: #291b47; }
-    #neon-stage.neon-rain .n-sky-4,
-    #neon-stage.neon-storm .n-sky-4 { fill: #3d2b5e; }
-    #neon-stage.neon-rain .n-bldg-far,
-    #neon-stage.neon-storm .n-bldg-far { fill: #151029; }
-    #neon-stage.neon-rain .n-bldg-mid,
-    #neon-stage.neon-storm .n-bldg-mid { fill: #0c091a; }
-    #neon-stage.neon-rain .n-store,
-    #neon-stage.neon-storm .n-store { fill: #191224; }
-    #neon-stage.neon-rain .n-road,
-    #neon-stage.neon-storm .n-road { fill: #0e0d1a; }
-
-    #neon-stage.neon-snow .n-sky-1 { fill: #1e2942; }
-    #neon-stage.neon-snow .n-sky-2 { fill: #334566; }
-    #neon-stage.neon-snow .n-sky-3 { fill: #526a8c; }
-    #neon-stage.neon-snow .n-sky-4 { fill: #8fa6c2; }
-    #neon-stage.neon-snow .n-bldg-far { fill: #2a344a; }
-    #neon-stage.neon-snow .n-bldg-mid { fill: #1a2130; }
-    #neon-stage.neon-snow .n-store { fill: #272738; }
-    #neon-stage.neon-snow .n-road { fill: #1f2433; }
-
-    /* Conditional weather/time layers */
-    #neon-stage .n-night-only,
-    #neon-stage .n-day-only,
-    #neon-stage .n-lamp-only,
-    #neon-stage .n-rain-only,
-    #neon-stage .n-storm-only,
-    #neon-stage .n-snow-only,
-    #neon-stage .n-wind-only,
-    #neon-stage .n-fog-only {
+    /* Weather & time-of-day layer toggles */
+    #ff-stage .ff-stars-only,
+    #ff-stage .ff-moon-only,
+    #ff-stage .ff-aurora-only,
+    #ff-stage .ff-sun-only,
+    #ff-stage .ff-rain-only,
+    #ff-stage .ff-snow-only,
+    #ff-stage .ff-storm-only,
+    #ff-stage .ff-fog-only,
+    #ff-stage .ff-wind-only,
+    #ff-stage .ff-snow-caps-extra {
       display: none;
     }
-    #neon-stage.neon-day .n-day-only { display: inline; }
-    #neon-stage.neon-night .n-night-only { display: inline; }
-    #neon-stage.neon-sunset .n-lamp-only,
-    #neon-stage.neon-night .n-lamp-only,
-    #neon-stage.neon-rain .n-lamp-only,
-    #neon-stage.neon-storm .n-lamp-only,
-    #neon-stage.neon-cloudy .n-lamp-only,
-    #neon-stage.neon-snow .n-lamp-only { display: inline; }
-    #neon-stage.neon-rain .n-rain-only,
-    #neon-stage.neon-storm .n-rain-only { display: inline; }
-    #neon-stage.neon-storm .n-storm-only { display: inline; }
-    #neon-stage.neon-snow .n-snow-only { display: inline; }
-    #neon-stage.neon-windy .n-wind-only { display: inline; }
-    #neon-stage.neon-cloudy .n-fog-only,
-    #neon-stage.neon-rain .n-fog-only { display: inline; }
-    #neon-stage.neon-rain .n-puddle-glow,
-    #neon-stage.neon-storm .n-puddle-glow { opacity: 0.96; }
 
-    /* Lightweight 16-bit CSS animations (auto-paused when #view-12 is inactive) */
-    @keyframes neon-sign-flicker {
-      0%, 88%, 92%, 100% { opacity: 1; }
-      90% { opacity: 0.35; }
-      94% { opacity: 0.72; }
+    #ff-stage.ff-day .ff-sun-only { display: block; }
+    #ff-stage.ff-sunset .ff-sun-only { display: block; }
+    #ff-stage.ff-night .ff-stars-only,
+    #ff-stage.ff-night .ff-moon-only,
+    #ff-stage.ff-night .ff-aurora-only { display: block; }
+    #ff-stage.ff-cloudy .ff-fog-only { display: block; }
+    #ff-stage.ff-rain .ff-rain-only,
+    #ff-stage.ff-rain .ff-fog-only { display: block; }
+    #ff-stage.ff-storm .ff-rain-only,
+    #ff-stage.ff-storm .ff-storm-only,
+    #ff-stage.ff-storm .ff-fog-only { display: block; }
+    #ff-stage.ff-snow .ff-snow-only,
+    #ff-stage.ff-snow .ff-snow-caps-extra,
+    #ff-stage.ff-snow .ff-fog-only { display: block; }
+    #ff-stage.ff-windy .ff-wind-only { display: block; }
+
+    /* Classic FF atmospheric palettes for terrain / foliage / water */
+    #ff-stage.ff-day .ff-mtn-far { fill: #5f86b8; }
+    #ff-stage.ff-day .ff-mtn-mid { fill: #466e9c; }
+    #ff-stage.ff-day .ff-ridge-bg { fill: #3f7c6c; }
+    #ff-stage.ff-day .ff-meadow-mid { fill: #3c8c5c; }
+    #ff-stage.ff-day .ff-meadow-fg { fill: #296b45; }
+    #ff-stage.ff-day .ff-lake { fill: #1d6fb8; }
+    #ff-stage.ff-day .ff-cloud { fill: #ffffff; opacity: 0.9; }
+
+    #ff-stage.ff-sunset .ff-mtn-far { fill: #7c5f8c; }
+    #ff-stage.ff-sunset .ff-mtn-mid { fill: #5c436b; }
+    #ff-stage.ff-sunset .ff-ridge-bg { fill: #4e565e; }
+    #ff-stage.ff-sunset .ff-meadow-mid { fill: #496649; }
+    #ff-stage.ff-sunset .ff-meadow-fg { fill: #2e4532; }
+    #ff-stage.ff-sunset .ff-lake { fill: #704e85; }
+    #ff-stage.ff-sunset .ff-cloud { fill: #ffd8c2; opacity: 0.88; }
+
+    #ff-stage.ff-night .ff-mtn-far { fill: #202d57; }
+    #ff-stage.ff-night .ff-mtn-mid { fill: #162042; }
+    #ff-stage.ff-night .ff-ridge-bg { fill: #183040; }
+    #ff-stage.ff-night .ff-meadow-mid { fill: #163632; }
+    #ff-stage.ff-night .ff-meadow-fg { fill: #0e2422; }
+    #ff-stage.ff-night .ff-lake { fill: #143266; }
+    #ff-stage.ff-night .ff-cloud { fill: #5c6f9e; opacity: 0.38; }
+
+    #ff-stage.ff-cloudy .ff-mtn-far { fill: #69758c; }
+    #ff-stage.ff-cloudy .ff-mtn-mid { fill: #4f5b70; }
+    #ff-stage.ff-cloudy .ff-ridge-bg { fill: #44615e; }
+    #ff-stage.ff-cloudy .ff-meadow-mid { fill: #3c634f; }
+    #ff-stage.ff-cloudy .ff-meadow-fg { fill: #284738; }
+    #ff-stage.ff-cloudy .ff-lake { fill: #3b5f80; }
+    #ff-stage.ff-cloudy .ff-cloud { fill: #d0d8e4; opacity: 0.85; }
+
+    #ff-stage.ff-rain .ff-mtn-far { fill: #44536e; }
+    #ff-stage.ff-rain .ff-mtn-mid { fill: #323e57; }
+    #ff-stage.ff-rain .ff-ridge-bg { fill: #294548; }
+    #ff-stage.ff-rain .ff-meadow-mid { fill: #23473a; }
+    #ff-stage.ff-rain .ff-meadow-fg { fill: #163329; }
+    #ff-stage.ff-rain .ff-lake { fill: #224466; }
+    #ff-stage.ff-rain .ff-cloud { fill: #8b9ab5; opacity: 0.78; }
+
+    #ff-stage.ff-storm .ff-mtn-far { fill: #28304f; }
+    #ff-stage.ff-storm .ff-mtn-mid { fill: #1b223d; }
+    #ff-stage.ff-storm .ff-ridge-bg { fill: #192d36; }
+    #ff-stage.ff-storm .ff-meadow-mid { fill: #172e29; }
+    #ff-stage.ff-storm .ff-meadow-fg { fill: #0e1e1c; }
+    #ff-stage.ff-storm .ff-lake { fill: #172a4a; }
+    #ff-stage.ff-storm .ff-cloud { fill: #526080; opacity: 0.88; }
+
+    #ff-stage.ff-snow .ff-mtn-far { fill: #8ba3bf; }
+    #ff-stage.ff-snow .ff-mtn-mid { fill: #6e88a6; }
+    #ff-stage.ff-snow .ff-ridge-bg { fill: #6e8f9e; }
+    #ff-stage.ff-snow .ff-meadow-mid { fill: #b8d0e0; }
+    #ff-stage.ff-snow .ff-meadow-fg { fill: #d6e6f2; }
+    #ff-stage.ff-snow .ff-lake { fill: #4b7da8; }
+    #ff-stage.ff-snow .ff-cloud { fill: #edf3f8; opacity: 0.9; }
+
+    /* Lightweight CSS Keyframe Animations */
+    @keyframes ff-airship-cruise {
+      0% { transform: translateX(-110px) translateY(0px); }
+      25% { transform: translateX(170px) translateY(-5px); }
+      50% { transform: translateX(460px) translateY(2px); }
+      75% { transform: translateX(730px) translateY(-4px); }
+      100% { transform: translateX(850px) translateY(0px); }
     }
-    @keyframes neon-car-east {
+    @keyframes ff-prop-spin {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.18); }
+    }
+    @keyframes ff-cloud-drift {
       0% { transform: translateX(-30px); }
-      100% { transform: translateX(210px); }
-    }
-    @keyframes neon-car-west {
-      0% { transform: translateX(210px); }
+      50% { transform: translateX(35px); }
       100% { transform: translateX(-30px); }
     }
-    @keyframes neon-steam-rise {
-      0% { transform: translateY(0px); opacity: 0.55; }
-      100% { transform: translateY(-20px); opacity: 0; }
+    @keyframes ff-mote-float {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+      25% { opacity: 0.9; }
+      75% { opacity: 0.7; }
+      100% { transform: translateY(-130px) translateX(18px); opacity: 0; }
     }
-    @keyframes neon-puddle-shimmer {
-      0%, 100% { opacity: 0.9; transform: translateX(0px); }
-      50% { opacity: 0.45; transform: translateX(2px); }
+    @keyframes ff-star-twinkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
     }
-    @keyframes neon-cloud-drift {
-      0% { transform: translateX(-16px); }
-      100% { transform: translateX(22px); }
+    @keyframes ff-aurora-wave {
+      0%, 100% { opacity: 0.28; transform: translateX(-10px); }
+      50% { opacity: 0.52; transform: translateX(12px); }
     }
-    @keyframes neon-rain-fall {
-      0% { transform: translate(0px, -24px); }
-      100% { transform: translate(-18px, 180px); }
+    @keyframes ff-rain-fall {
+      0% { transform: translateY(-20px) translateX(8px); opacity: 0.7; }
+      100% { transform: translateY(520px) translateX(-48px); opacity: 0.2; }
     }
-    @keyframes neon-snow-fall {
-      0% { transform: translate(0px, -16px); }
-      100% { transform: translate(10px, 180px); }
+    @keyframes ff-snow-fall {
+      0% { transform: translateY(-15px) translateX(0px); opacity: 0.9; }
+      50% { transform: translateY(250px) translateX(18px); opacity: 0.85; }
+      100% { transform: translateY(540px) translateX(-12px); opacity: 0.25; }
     }
-    @keyframes neon-bolt-flash {
-      0%, 89%, 93%, 96%, 100% { opacity: 0; }
-      90% { opacity: 1; }
-      91.5% { opacity: 0.2; }
-      94% { opacity: 0.75; }
+    @keyframes ff-lightning-flash {
+      0%, 84%, 89%, 94%, 100% { opacity: 0; }
+      85%, 90% { opacity: 0.85; }
+      87% { opacity: 0.25; }
     }
-    @keyframes neon-star-blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    @keyframes ff-wind-sweep {
+      0% { transform: translateX(-120px); opacity: 0; }
+      30% { opacity: 0.55; }
+      100% { transform: translateX(820px); opacity: 0; }
     }
-    @keyframes neon-wind-zip {
-      0% { transform: translateX(190px); opacity: 0; }
-      20% { opacity: 0.7; }
-      80% { opacity: 0.7; }
-      100% { transform: translateX(-190px); opacity: 0; }
+    @keyframes ff-ripple {
+      0%, 100% { transform: scaleX(0.92); opacity: 0.35; }
+      50% { transform: scaleX(1.08); opacity: 0.7; }
+    }
+    @keyframes ff-meadow-sway {
+      0%, 100% { transform: skewX(0deg); }
+      50% { transform: skewX(4deg); }
     }
 
-    .n-flicker { animation: neon-sign-flicker 4.2s steps(2, end) infinite; }
-    .n-flicker-b { animation: neon-sign-flicker 5.6s steps(2, end) 1.4s infinite; }
-    #neon-car-1 { animation: neon-car-east 5.5s linear infinite; }
-    #neon-car-2 { animation: neon-car-west 7.2s linear 2.1s infinite; }
-    .n-steam-1 { animation: neon-steam-rise 2.8s steps(5, end) infinite; }
-    .n-steam-2 { animation: neon-steam-rise 2.8s steps(5, end) 1.4s infinite; }
-    .n-puddle-glow { animation: neon-puddle-shimmer 2.1s steps(2, end) infinite; }
-    #neon-clouds { animation: neon-cloud-drift 28s ease-in-out infinite alternate; }
-    #neon-rain-layer { animation: neon-rain-fall 0.75s linear infinite; }
-    #neon-snow-layer { animation: neon-snow-fall 6.8s linear infinite; }
-    #neon-bolt-group { animation: neon-bolt-flash 6.8s linear infinite; }
-    #neon-flash-rect { animation: neon-bolt-flash 6.8s linear infinite; }
-    .n-star { animation: neon-star-blink 2.2s steps(2, end) infinite; }
-    .n-star-b { animation-delay: 1s; }
-    .n-wind-line { animation: neon-wind-zip 1.4s linear infinite; }
+    #ff-airship { animation: ff-airship-cruise 38s linear infinite; }
+    #ff-stage.ff-windy #ff-airship { animation-duration: 21s; }
+    .ff-prop { transform-origin: center; transform-box: fill-box; animation: ff-prop-spin 0.35s linear infinite; }
+    #ff-clouds-group { animation: ff-cloud-drift 28s ease-in-out infinite; }
+    #ff-stage.ff-windy #ff-clouds-group { animation-duration: 12s; }
+    .ff-mote { animation: ff-mote-float 9s ease-in-out infinite; }
+    .ff-mote-b { animation: ff-mote-float 11s ease-in-out 2.5s infinite; }
+    .ff-mote-c { animation: ff-mote-float 8s ease-in-out 5s infinite; }
+    .ff-star { animation: ff-star-twinkle 3.8s ease-in-out infinite; }
+    .ff-star-b { animation: ff-star-twinkle 2.6s ease-in-out 1.1s infinite; }
+    .ff-aurora { animation: ff-aurora-wave 12s ease-in-out infinite; }
+    .ff-rain-drop { animation: ff-rain-fall 1.15s linear infinite; }
+    .ff-rain-drop-b { animation: ff-rain-fall 0.95s linear 0.45s infinite; }
+    .ff-snowflake { animation: ff-snow-fall 7s linear infinite; }
+    .ff-snowflake-b { animation: ff-snow-fall 9s linear 3s infinite; }
+    #ff-lightning-bolt, #ff-flash-rect { animation: ff-lightning-flash 6.5s ease-in-out infinite; }
+    .ff-wind-streak { animation: ff-wind-sweep 2.8s linear infinite; }
+    .ff-ripple { transform-origin: center; transform-box: fill-box; animation: ff-ripple 4s ease-in-out infinite; }
+    .ff-grass-tuft { transform-origin: bottom center; transform-box: fill-box; animation: ff-meadow-sway 3.6s ease-in-out infinite; }
 
-    #neon-stage.neon-windy .n-steam-1,
-    #neon-stage.neon-windy .n-steam-2 { animation-duration: 1.2s; }
-
-    /* Pause animations when #view-12 is inactive (Pi-4 friendly) */
-    #view-12:not(.active) .n-flicker,
-    #view-12:not(.active) .n-flicker-b,
-    #view-12:not(.active) #neon-car-1,
-    #view-12:not(.active) #neon-car-2,
-    #view-12:not(.active) .n-steam-1,
-    #view-12:not(.active) .n-steam-2,
-    #view-12:not(.active) .n-puddle-glow,
-    #view-12:not(.active) #neon-clouds,
-    #view-12:not(.active) #neon-rain-layer,
-    #view-12:not(.active) #neon-snow-layer,
-    #view-12:not(.active) #neon-bolt-group,
-    #view-12:not(.active) #neon-flash-rect,
-    #view-12:not(.active) .n-star,
-    #view-12:not(.active) .n-wind-line {
+    /* Pause all animations when #view-12 is inactive (Pi-4 friendly) */
+    #view-12:not(.active) #ff-airship,
+    #view-12:not(.active) .ff-prop,
+    #view-12:not(.active) #ff-clouds-group,
+    #view-12:not(.active) .ff-mote,
+    #view-12:not(.active) .ff-mote-b,
+    #view-12:not(.active) .ff-mote-c,
+    #view-12:not(.active) .ff-star,
+    #view-12:not(.active) .ff-star-b,
+    #view-12:not(.active) .ff-aurora,
+    #view-12:not(.active) .ff-rain-drop,
+    #view-12:not(.active) .ff-rain-drop-b,
+    #view-12:not(.active) .ff-snowflake,
+    #view-12:not(.active) .ff-snowflake-b,
+    #view-12:not(.active) #ff-lightning-bolt,
+    #view-12:not(.active) #ff-flash-rect,
+    #view-12:not(.active) .ff-wind-streak,
+    #view-12:not(.active) .ff-ripple,
+    #view-12:not(.active) .ff-grass-tuft {
       animation-play-state: paused !important;
     }
 
-    /* Classic 16-bit Arcade HUD (no location clutter) */
-    .neon-hud-top {
+    /* Authentic Classic Final Fantasy Dialogue Box HUD */
+    .ff-hud-top {
       position: absolute;
-      top: 72px;
-      left: 0;
-      right: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      z-index: 6;
-    }
-    .neon-time-row {
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       align-items: baseline;
       justify-content: center;
       gap: 8px;
-    }
-    .neon-time {
-      font-family: "VT323", monospace;
-      font-size: 92px;
-      line-height: 0.84;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      text-shadow: 4px 4px 0 #ec4899, -2px -2px 0 #06b6d4, 6px 6px 0 #090314;
-      font-variant-numeric: tabular-nums;
-    }
-    .neon-ampm {
-      font-family: "VT323", monospace;
-      font-size: 32px;
-      line-height: 1;
-      color: #22d3ee;
-      text-shadow: 2px 2px 0 #090314;
+      padding: 6px 26px 8px;
+      background: linear-gradient(180deg, rgba(27, 59, 140, 0.88) 0%, rgba(11, 27, 74, 0.92) 100%);
+      border: 3px solid #f8fafc;
+      box-shadow: 0 0 0 2px #1e293b, 0 6px 18px rgba(0, 0, 0, 0.65);
+      border-radius: 10px;
+      pointer-events: none;
     }
 
-    .neon-hud-bottom {
+    .ff-time {
+      font-size: 68px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #f8fafc;
+      text-shadow: 2px 3px 0 #091333, 0 0 10px rgba(186, 230, 253, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ff-ampm {
+      font-size: 24px;
+      font-weight: 700;
+      color: #bae6fd;
+      text-shadow: 1px 2px 0 #091333;
+      letter-spacing: 0.06em;
+    }
+
+    .ff-hud-bottom {
       position: absolute;
       bottom: 84px;
       left: 50%;
@@ -2130,47 +2137,53 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
-      padding: 6px 20px;
-      background: rgba(12, 8, 28, 0.88);
-      border: 2px solid #22d3ee;
-      box-shadow: 0 4px 0 #05020d, 0 0 12px rgba(34, 211, 238, 0.25);
+      gap: 28px;
+      padding: 10px 28px;
+      background: linear-gradient(180deg, #1b3b8c 0%, #0b1b4a 100%);
+      border: 3px solid #f8fafc;
+      box-shadow: 0 0 0 2px #1e293b, 0 4px 14px rgba(0, 0, 0, 0.65);
+      border-radius: 10px;
+      min-width: 280px;
       pointer-events: none;
-      z-index: 6;
-      white-space: nowrap;
-    }
-    .neon-stat {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      line-height: 1;
-    }
-    .neon-stat-label {
-      font-family: "VT323", monospace;
-      font-size: 26px;
-      letter-spacing: 0.08em;
-      color: #f472b6;
-    }
-    .neon-stat-val {
-      font-family: "VT323", monospace;
-      font-size: 34px;
-      letter-spacing: 0.05em;
-      color: #f8fafc;
-      font-variant-numeric: tabular-nums;
     }
 
-    /* Mode drawer tile for Neon City */
-    .neon-mode-tile {
-      background: linear-gradient(180deg, #240b36 0%, #581c5c 55%, #12082a 100%);
-      border: 2px solid #22d3ee;
+    .ff-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+    }
+
+    .ff-stat-label {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #93c5fd;
+      text-transform: uppercase;
+      font-weight: 700;
+      text-shadow: 1px 1px 0 #091333;
+    }
+
+    .ff-stat-val {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 1px 2px 0 #091333;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Mode drawer tile for Crystal Vista (Final Fantasy) */
+    .ff-mode-tile {
+      background: linear-gradient(180deg, #1b3b8c 0%, #0b1b4a 100%);
+      border: 2px solid #f8fafc;
       border-radius: 16px;
       padding: 12px 16px;
       text-align: left;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .neon-mode-tile:active { transform: scale(0.98); }
-    .neon-mode-tile.active-mode {
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.55);
+    .ff-mode-tile:active { transform: scale(0.98); }
+    .ff-mode-tile.active-mode {
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.65);
     }
 
     /* ===================================================================== */
@@ -3040,55 +3053,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- VIEW 4: 7-DAY FORECAST RING (10S AUTO-SCROLL)             -->
-      <!-- ========================================================= -->
-      <section id="view-3" class="view-panel" aria-label="7-Day Forecast Ring">
-        <svg id="week-ring-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 720 720" aria-hidden="true"></svg>
-        <div id="week-nodes-layer" class="absolute inset-0"></div>
-
-        <div id="week-center-hub" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[294px] h-[294px] rounded-full flex flex-col items-center justify-center text-center cursor-pointer z-20" style="background: var(--surface-solid); border: 1px solid var(--border-subtle); box-shadow: 0 10px 30px rgba(0,0,0,0.65);">
-          <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 294 294">
-            <circle cx="147" cy="147" r="143" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="5" />
-            <circle id="week-progress-circle" cx="147" cy="147" r="143" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="898.5" stroke-dashoffset="898.5" />
-          </svg>
-
-          <span class="font-mono-num text-xs font-bold tracking-[0.16em] uppercase" style="color: var(--accent);">7-Day Outlook</span>
-          <span id="week-hub-date" class="text-lg font-bold text-white mt-0.5">Today</span>
-
-          <div class="flex items-center gap-3 my-1.5">
-            <span id="week-hub-icon" class="text-5xl leading-none">--</span>
-            <div class="text-left leading-tight">
-              <div id="week-hub-hi" class="font-mono-num text-4xl font-bold text-amber-300">--&deg;</div>
-              <div id="week-hub-lo" class="font-mono-num text-base font-semibold text-sky-300">Low --&deg;</div>
-            </div>
-          </div>
-
-          <span id="week-hub-cond" class="text-sm font-semibold text-slate-200 max-w-[220px] truncate mb-2">--</span>
-
-          <div class="grid grid-cols-3 gap-1.5 w-[232px] text-center">
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1.5 px-1">
-              <div class="font-mono-num text-[11px] text-slate-400">RAIN</div>
-              <div id="week-hub-rain" class="font-mono-num text-sm font-bold text-sky-300">--%</div>
-            </div>
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1.5 px-1">
-              <div class="font-mono-num text-[11px] text-slate-400">WIND</div>
-              <div id="week-hub-wind" class="font-mono-num text-sm font-bold text-slate-100">--</div>
-            </div>
-            <div class="rounded-xl bg-slate-900/75 border border-slate-700/40 py-1.5 px-1">
-              <div class="font-mono-num text-[11px] text-slate-400">UV</div>
-              <div id="week-hub-uv" class="font-mono-num text-sm font-bold text-amber-300">--</div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-1.5 mt-2">
-            <span id="week-cycle-dot" class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
-            <span id="week-cycle-status" class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-300">AUTO 10S</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
+<!-- ========================================================= -->
       <!-- VIEW 5: AIR QUALITY & UV INDEX GAUGE                      -->
       <!-- ========================================================= -->
       <section id="view-4" class="view-panel" aria-label="Air Quality and UV Index">
@@ -4312,233 +4277,214 @@
 
 
       <!-- ========================================================= -->
-      <!-- 12TH VIEW (#view-12): 16-BIT NEON CITY (SOR2 INSPIRED)    -->
+      <!-- 12TH VIEW (#view-12): CRYSTAL VISTA (FINAL FANTASY)       -->
       <!-- ========================================================= -->
-      <section id="view-12" class="view-panel" aria-label="16-Bit Neon City">
-        <div id="neon-stage" class="neon-sunset">
-          <svg id="neon-svg" viewBox="0 0 180 180" width="720" height="720" shape-rendering="crispEdges" aria-hidden="true">
-            <!-- Stepped 16-bit Genesis sky bands -->
-            <rect class="n-sky-1" x="0" y="0" width="180" height="28"/>
-            <rect class="n-sky-2" x="0" y="28" width="180" height="26"/>
-            <rect class="n-sky-3" x="0" y="54" width="180" height="26"/>
-            <rect class="n-sky-4" x="0" y="80" width="180" height="24"/>
+      <section id="view-12" class="view-panel" aria-label="Crystal Vista">
+        <div id="ff-stage" class="ff-day">
+          <svg id="ff-svg" viewBox="0 0 720 720" width="720" height="720" aria-hidden="true">
+            <defs>
+              <linearGradient id="ff-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="ff-stop-1" offset="0%" stop-color="#1d64b8"/>
+                <stop id="ff-stop-2" offset="38%" stop-color="#5ea8e6"/>
+                <stop id="ff-stop-3" offset="72%" stop-color="#a8dcfa"/>
+                <stop id="ff-stop-4" offset="100%" stop-color="#fdeec4"/>
+              </linearGradient>
+              <radialGradient id="ff-sun-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#fde68a" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ff-aurora-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+                <stop offset="35%" stop-color="#34d399" stop-opacity="0.6"/>
+                <stop offset="65%" stop-color="#818cf8" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
 
-            <!-- Night stars & pixel crescent moon -->
-            <g class="n-night-only">
-              <rect class="n-star" x="30" y="28" width="2" height="2" fill="#e0f2fe"/>
-              <rect class="n-star n-star-b" x="58" y="20" width="2" height="2" fill="#f472b6"/>
-              <rect class="n-star" x="126" y="22" width="2" height="2" fill="#fef08a"/>
-              <rect class="n-star n-star-b" x="148" y="38" width="2" height="2" fill="#22d3ee"/>
-              <rect class="n-star" x="22" y="50" width="2" height="2" fill="#f8fafc"/>
-              <rect x="134" y="28" width="12" height="12" fill="#fef08a"/>
-              <rect x="132" y="30" width="16" height="8" fill="#fef08a"/>
-              <rect x="138" y="28" width="10" height="10" fill="#12082a"/>
-            </g>
+            <!-- Sky backdrop -->
+            <rect x="0" y="0" width="720" height="520" fill="url(#ff-sky-grad)"/>
 
-            <!-- Drifting pixel clouds (day) -->
-            <g class="n-day-only" id="neon-clouds" opacity="0.88">
-              <rect x="18" y="52" width="28" height="4" fill="#ffffff"/>
-              <rect x="24" y="48" width="16" height="4" fill="#f8fafc"/>
-              <rect x="112" y="58" width="32" height="4" fill="#e0f2fe"/>
-              <rect x="118" y="54" width="20" height="4" fill="#ffffff"/>
-            </g>
-
-            <!-- Thunderstorm forked lightning behind rooftops -->
-            <g class="n-storm-only" id="neon-bolt-group">
-              <polygon points="104,10 94,42 102,42 88,78 96,78 112,36 103,36 114,10" fill="#e0f2fe"/>
-              <polygon points="104,10 98,42 102,42 91,74 108,36 103,36" fill="#ffffff"/>
+            <!-- Daytime / Sunset sun glow -->
+            <g class="ff-sun-only">
+              <circle cx="360" cy="300" r="145" fill="url(#ff-sun-glow)"/>
+              <circle cx="360" cy="300" r="36" fill="#fffbeb" opacity="0.92"/>
             </g>
 
-            <!-- Far metropolitan skyscraper silhouettes -->
-            <g class="n-bldg-far">
-              <rect x="0" y="64" width="22" height="58"/>
-              <rect x="24" y="54" width="18" height="68"/>
-              <rect x="44" y="70" width="24" height="52"/>
-              <rect x="70" y="48" width="20" height="74"/>
-              <rect x="92" y="60" width="26" height="62"/>
-              <rect x="120" y="46" width="22" height="76"/>
-              <rect x="144" y="58" width="18" height="64"/>
-              <rect x="164" y="66" width="16" height="56"/>
-            </g>
-            <!-- Distant lit pixel windows -->
-            <g fill="#facc15" opacity="0.72">
-              <rect x="28" y="60" width="2" height="2"/><rect x="34" y="60" width="2" height="2"/>
-              <rect x="28" y="68" width="2" height="2"/><rect x="34" y="76" width="2" height="2"/>
-              <rect x="74" y="54" width="2" height="2"/><rect x="82" y="54" width="2" height="2"/>
-              <rect x="74" y="62" width="2" height="2"/><rect x="82" y="70" width="2" height="2"/>
-              <rect x="124" y="54" width="2" height="2"/><rect x="132" y="54" width="2" height="2"/>
-              <rect x="124" y="64" width="2" height="2"/><rect x="132" y="72" width="2" height="2"/>
-            </g>
-            <g fill="#22d3ee" opacity="0.6">
-              <rect x="98" y="66" width="2" height="2"/><rect x="108" y="74" width="2" height="2"/>
-              <rect x="48" y="76" width="2" height="2"/><rect x="150" y="64" width="2" height="2"/>
+            <!-- Night aurora ribbon -->
+            <g class="ff-aurora-only">
+              <path class="ff-aurora" d="M 40 205 Q 190 120 350 185 T 690 155 L 690 215 Q 520 245 350 220 T 40 250 Z" fill="url(#ff-aurora-grad)"/>
             </g>
 
-            <!-- Elevated steel highway bridge & streaking traffic lights -->
+            <!-- Night stars -->
+            <g class="ff-stars-only" fill="#f8fafc">
+              <circle class="ff-star" cx="148" cy="185" r="2.2"/>
+              <circle class="ff-star-b" cx="212" cy="128" r="1.6"/>
+              <circle class="ff-star" cx="274" cy="212" r="1.8"/>
+              <circle class="ff-star-b" cx="318" cy="96" r="1.5"/>
+              <circle class="ff-star" cx="412" cy="110" r="2.1"/>
+              <circle class="ff-star-b" cx="468" cy="168" r="1.7"/>
+              <circle class="ff-star" cx="534" cy="134" r="2.0"/>
+              <circle class="ff-star-b" cx="588" cy="204" r="1.6"/>
+              <circle class="ff-star" cx="122" cy="252" r="1.4"/>
+              <circle class="ff-star-b" cx="614" cy="272" r="1.5"/>
+              <circle class="ff-star" cx="252" cy="162" r="1.3"/>
+              <circle class="ff-star-b" cx="496" cy="222" r="1.4"/>
+            </g>
+
+            <!-- Pearl Moon (Night) -->
+            <g class="ff-moon-only">
+              <circle cx="520" cy="196" r="56" fill="#bae6fd" opacity="0.18"/>
+              <circle cx="520" cy="196" r="28" fill="#f8fafc"/>
+              <circle cx="529" cy="190" r="24" fill="#cbd5e1" opacity="0.22"/>
+            </g>
+
+            <!-- Billowing soft JRPG clouds -->
+            <g id="ff-clouds-group">
+              <g class="ff-cloud">
+                <ellipse cx="145" cy="242" rx="68" ry="22"/>
+                <ellipse cx="185" cy="226" rx="44" ry="20"/>
+                <ellipse cx="112" cy="238" rx="34" ry="15"/>
+              </g>
+              <g class="ff-cloud">
+                <ellipse cx="560" cy="264" rx="74" ry="20"/>
+                <ellipse cx="522" cy="248" rx="42" ry="18"/>
+                <ellipse cx="602" cy="256" rx="36" ry="14"/>
+              </g>
+              <g class="ff-cloud">
+                <ellipse cx="348" cy="272" rx="82" ry="16"/>
+              </g>
+            </g>
+
+            <!-- Classic wooden/brass airship silhouette gliding across horizon -->
+            <g id="ff-airship">
+              <g transform="translate(0, 224)">
+                <path d="M -28 6 Q -12 18 18 16 Q 38 14 48 4 L 34 0 L -22 0 Z" fill="#5c3a21" stroke="#2d1a0d" stroke-width="1.2"/>
+                <rect x="-18" y="-3" width="44" height="4" fill="#8b5a2b"/>
+                <rect x="0" y="-10" width="20" height="8" rx="2" fill="#d9a05b" stroke="#4a2e14" stroke-width="1"/>
+                <ellipse cx="8" cy="-22" rx="34" ry="11" fill="#e8e2d5" stroke="#5c4b3a" stroke-width="1.2"/>
+                <path d="M -18 -22 Q 8 -14 34 -22" fill="none" stroke="#9b7b56" stroke-width="1.2"/>
+                <line x1="-10" y1="-12" x2="-4" y2="-2" stroke="#4a2e14" stroke-width="0.9"/>
+                <line x1="26" y1="-12" x2="22" y2="-2" stroke="#4a2e14" stroke-width="0.9"/>
+                <polygon points="-28,4 -40,-4 -36,10" fill="#a83232"/>
+                <ellipse class="ff-prop" cx="50" cy="4" rx="2.5" ry="9" fill="#f8fafc" opacity="0.88"/>
+              </g>
+            </g>
+
+            <!-- Distant snow-capped alpine peaks -->
             <g>
-              <rect x="0" y="96" width="180" height="6" fill="#1e1b2e"/>
-              <rect x="0" y="95" width="180" height="1" fill="#475569"/>
-              <rect x="16" y="102" width="6" height="22" fill="#171424"/>
-              <rect x="86" y="102" width="6" height="22" fill="#171424"/>
-              <rect x="154" y="102" width="6" height="22" fill="#171424"/>
-              <!-- Moving car headlights/taillights -->
-              <g id="neon-car-1">
-                <rect x="0" y="93" width="8" height="2" fill="#ef4444"/>
-                <rect x="6" y="93" width="3" height="2" fill="#fca5a5"/>
-              </g>
-              <g id="neon-car-2">
-                <rect x="0" y="94" width="7" height="2" fill="#fef08a"/>
-                <rect x="-3" y="94" width="4" height="1" fill="#38bdf8" opacity="0.6"/>
-              </g>
+              <polygon class="ff-mtn-far" points="-20,430 95,270 190,360 285,238 380,350 475,260 580,368 675,285 750,430"/>
+              <polygon fill="#f1f5f9" opacity="0.85" points="95,270 72,304 92,296 108,308 124,296"/>
+              <polygon fill="#f8fafc" opacity="0.9" points="285,238 256,280 278,272 294,288 314,274"/>
+              <polygon fill="#f1f5f9" opacity="0.85" points="475,260 450,295 470,287 486,299 502,286"/>
+              <polygon fill="#e2e8f0" opacity="0.8" points="675,285 654,316 672,308 692,318"/>
             </g>
 
-            <!-- Mid-ground brick storefronts + fire escape silhouettes -->
+            <!-- Midground mountain ridge -->
             <g>
-              <rect class="n-store" x="0" y="86" width="54" height="44"/>
-              <rect class="n-store" x="58" y="82" width="64" height="48"/>
-              <rect class="n-store" x="126" y="88" width="54" height="42"/>
-              <!-- Fire escapes -->
-              <g fill="none" stroke="#090612" stroke-width="1">
-                <rect x="14" y="94" width="16" height="4"/>
-                <rect x="14" y="106" width="16" height="4"/>
-                <line x1="28" y1="98" x2="18" y2="106"/>
-              </g>
-              <!-- Retro glowing neon signs: ARCADE, DINER, OPEN -->
-              <!-- ARCADE (magenta) -->
-              <g class="n-flicker">
-                <rect x="24" y="92" width="26" height="10" fill="#1f0826" stroke="#ec4899" stroke-width="1"/>
-                <text x="37" y="99.5" text-anchor="middle" font-family="VT323, monospace" font-size="8" fill="#f472b6" letter-spacing="0.4">ARCADE</text>
-              </g>
-              <!-- DINER (cyan) -->
-              <g>
-                <rect x="74" y="88" width="32" height="11" fill="#071926" stroke="#22d3ee" stroke-width="1"/>
-                <text x="90" y="96.5" text-anchor="middle" font-family="VT323, monospace" font-size="9" fill="#67e8f9" letter-spacing="0.5">DINER</text>
-              </g>
-              <!-- OPEN (amber) -->
-              <g class="n-flicker-b">
-                <rect x="134" y="96" width="22" height="9" fill="#241604" stroke="#facc15" stroke-width="1"/>
-                <text x="145" y="103" text-anchor="middle" font-family="VT323, monospace" font-size="7.5" fill="#fef08a" letter-spacing="0.4">OPEN</text>
-              </g>
-              <!-- Storefront awnings -->
-              <rect x="4" y="114" width="46" height="4" fill="#9d174d"/>
-              <rect x="62" y="112" width="56" height="4" fill="#0e7490"/>
-              <rect x="130" y="114" width="46" height="4" fill="#b45309"/>
-              <!-- Lit storefront glass -->
-              <rect x="8" y="118" width="38" height="12" fill="#f472b6" opacity="0.32"/>
-              <rect x="66" y="116" width="48" height="14" fill="#22d3ee" opacity="0.28"/>
-              <rect x="134" y="118" width="38" height="12" fill="#fbbf24" opacity="0.3"/>
+              <polygon class="ff-mtn-mid" points="-10,455 120,340 265,388 395,320 535,385 660,335 740,455"/>
             </g>
 
-            <!-- Snow caps on rooftops, awnings & curb (snow) -->
-            <g class="n-snow-only" fill="#e2e8f0">
-              <rect x="0" y="84" width="54" height="2"/>
-              <rect x="58" y="80" width="64" height="2"/>
-              <rect x="126" y="86" width="54" height="2"/>
-              <rect x="4" y="112" width="46" height="2"/>
-              <rect x="62" y="110" width="56" height="2"/>
-              <rect x="130" y="112" width="46" height="2"/>
-              <rect x="0" y="128" width="180" height="2"/>
+            <!-- Soft valley mist (cloudy/rain/storm/snow) -->
+            <g class="ff-fog-only" opacity="0.34">
+              <ellipse cx="220" cy="405" rx="220" ry="34" fill="#e2e8f0"/>
+              <ellipse cx="520" cy="398" rx="210" ry="30" fill="#cbd5e1"/>
             </g>
 
-            <!-- Cracked asphalt boulevard & sidewalk curb -->
-            <rect x="0" y="126" width="180" height="4" fill="#3b364a"/>
-            <rect class="n-road" x="0" y="130" width="180" height="50"/>
-            <!-- Dashed lane markings -->
-            <rect x="10" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
-            <rect x="48" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
-            <rect x="86" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
-            <rect x="124" y="150" width="18" height="2" fill="#facc15" opacity="0.65"/>
-            <rect x="160" y="150" width="16" height="2" fill="#facc15" opacity="0.65"/>
-
-            <!-- Shimmering wet puddle neon reflections along curb -->
-            <g class="n-puddle-glow" opacity="0.65">
-              <rect x="26" y="134" width="22" height="3" fill="#ec4899" opacity="0.5"/>
-              <rect x="29" y="138" width="16" height="2" fill="#f472b6" opacity="0.38"/>
-              <rect x="76" y="134" width="28" height="3" fill="#22d3ee" opacity="0.5"/>
-              <rect x="80" y="138" width="20" height="2" fill="#67e8f9" opacity="0.35"/>
-              <rect x="134" y="134" width="18" height="3" fill="#facc15" opacity="0.46"/>
+            <!-- Winding Sapphire Lake / River reflecting sky -->
+            <rect class="ff-lake" x="0" y="425" width="720" height="295"/>
+            <path d="M 190 425 Q 360 448 530 425 L 720 468 L 0 468 Z" fill="#93c5fd" opacity="0.22"/>
+            <g fill="#e0f2fe">
+              <rect class="ff-ripple" x="280" y="458" width="120" height="3" rx="2"/>
+              <rect class="ff-ripple" x="340" y="482" width="90" height="2.5" rx="2"/>
+              <rect class="ff-ripple" x="235" y="510" width="145" height="3" rx="2"/>
+              <rect class="ff-ripple" x="410" y="538" width="105" height="2.5" rx="2"/>
             </g>
 
-            <!-- Street manhole grate + drifting rising steam -->
+            <!-- Midground valley hill -->
+            <path class="ff-ridge-bg" d="M 0 445 Q 190 385 365 445 T 720 432 L 720 465 L 0 465 Z"/>
+
+
+            <!-- Foreground mossy meadow banks -->
+            <path class="ff-meadow-mid" d="M 0 545 Q 140 500 285 552 L 320 720 L 0 720 Z"/>
+            <path class="ff-meadow-mid" d="M 425 562 Q 565 495 720 538 L 720 720 L 405 720 Z"/>
+            <path class="ff-meadow-fg" d="M 0 598 Q 165 562 355 612 T 720 582 L 720 720 L 0 720 Z"/>
+
+            <!-- Extra snow dusting on ridges (Snow weather only) -->
+            <g class="ff-snow-caps-extra" fill="#f8fafc" opacity="0.82">
+              <path d="M 0 545 Q 140 500 285 552 L 285 566 Q 140 516 0 562 Z"/>
+              <path d="M 425 562 Q 565 495 720 538 L 720 554 Q 565 512 425 574 Z"/>
+            </g>
+
+
+            <!-- Swaying meadow grass tufts -->
+            <g class="ff-grass-tuft" stroke="#6ee7b7" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M 92 612 Q 90 598 84 590"/>
+              <path d="M 96 612 Q 98 596 105 588"/>
+              <path d="M 615 595 Q 612 580 606 572"/>
+              <path d="M 620 595 Q 624 578 632 570"/>
+            </g>
+
+            <!-- Floating luminous crystal / aether motes -->
             <g>
-              <rect x="112" y="138" width="10" height="3" fill="#090710"/>
-              <rect class="n-steam-1" x="114" y="134" width="4" height="3" fill="#cbd5e1" opacity="0.5"/>
-              <rect class="n-steam-2" x="116" y="132" width="5" height="3" fill="#e2e8f0" opacity="0.45"/>
+              <circle class="ff-mote" cx="220" cy="545" r="3" fill="#a5f3fc"/>
+              <circle class="ff-mote-b" cx="385" cy="560" r="2.5" fill="#fde68a"/>
+              <circle class="ff-mote-c" cx="495" cy="520" r="3.2" fill="#67e8f9"/>
+              <circle class="ff-mote" cx="585" cy="500" r="2.2" fill="#e0f2fe"/>
+              <circle class="ff-mote-b" cx="165" cy="495" r="2.4" fill="#bae6fd"/>
+              <circle class="ff-mote-c" cx="305" cy="470" r="2" fill="#fef08a"/>
             </g>
 
-            <!-- Tall flickering streetlamps casting warm pools -->
-            <g>
-              <rect x="55" y="102" width="2" height="28" fill="#1e293b"/>
-              <rect x="51" y="100" width="8" height="2" fill="#334155"/>
-              <rect x="52" y="102" width="4" height="2" fill="#fef08a"/>
-              <rect x="122" y="102" width="2" height="28" fill="#1e293b"/>
-              <rect x="118" y="100" width="8" height="2" fill="#334155"/>
-              <rect x="120" y="102" width="4" height="2" fill="#fef08a"/>
-              <g class="n-lamp-only">
-                <polygon points="54,104 42,134 66,134" fill="#fde68a" opacity="0.16"/>
-                <polygon points="122,104 110,134 134,134" fill="#fde68a" opacity="0.16"/>
-              </g>
+            <!-- Rain streaks (Rain / Storm) -->
+            <g class="ff-rain-only" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
+              <line class="ff-rain-drop" x1="120" y1="0" x2="106" y2="34"/>
+              <line class="ff-rain-drop-b" x1="210" y1="40" x2="196" y2="74"/>
+              <line class="ff-rain-drop" x1="305" y1="10" x2="291" y2="44"/>
+              <line class="ff-rain-drop-b" x1="400" y1="50" x2="386" y2="84"/>
+              <line class="ff-rain-drop" x1="495" y1="0" x2="481" y2="34"/>
+              <line class="ff-rain-drop-b" x1="590" y1="30" x2="576" y2="64"/>
+              <line class="ff-rain-drop" x1="260" y1="120" x2="246" y2="154"/>
+              <line class="ff-rain-drop-b" x1="450" y1="140" x2="436" y2="174"/>
             </g>
 
-            <!-- Smoky street mist (cloudy / rain) -->
-            <g class="n-fog-only" opacity="0.28">
-              <rect x="0" y="122" width="180" height="10" fill="#a78bfa"/>
+            <!-- Crystalline snowflakes (Snow) -->
+            <g class="ff-snow-only" fill="#f8fafc">
+              <circle class="ff-snowflake" cx="140" cy="0" r="3"/>
+              <circle class="ff-snowflake-b" cx="240" cy="30" r="2.5"/>
+              <circle class="ff-snowflake" cx="340" cy="10" r="3.5"/>
+              <circle class="ff-snowflake-b" cx="440" cy="40" r="2.8"/>
+              <circle class="ff-snowflake" cx="540" cy="0" r="3"/>
+              <circle class="ff-snowflake-b" cx="620" cy="25" r="2.4"/>
             </g>
 
             <!-- Wind streaks (wind >= 15 mph) -->
-            <g class="n-wind-only">
-              <rect class="n-wind-line" x="0" y="76" width="20" height="1" fill="#e0f2fe"/>
-              <rect class="n-wind-line" x="20" y="118" width="24" height="1" fill="#f472b6"/>
+            <g class="ff-wind-only" stroke="#e0f2fe" stroke-width="2" fill="none" opacity="0.5">
+              <path class="ff-wind-streak" d="M 0 290 Q 45 282 90 290"/>
+              <path class="ff-wind-streak" d="M 40 375 Q 95 366 150 375"/>
             </g>
 
-            <!-- Rain streaks (rain / storm) -->
-            <g class="n-rain-only" id="neon-rain-layer">
-              <rect x="20" y="10" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="46" y="34" width="1" height="10" fill="#e0f2fe"/>
-              <rect x="72" y="18" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="102" y="42" width="1" height="10" fill="#e0f2fe"/>
-              <rect x="132" y="16" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="156" y="36" width="1" height="10" fill="#e0f2fe"/>
-              <rect x="34" y="78" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="88" y="84" width="1" height="10" fill="#e0f2fe"/>
-              <rect x="142" y="76" width="1" height="10" fill="#7dd3fc"/>
-              <rect x="64" y="116" width="1" height="10" fill="#e0f2fe"/>
-              <rect x="118" y="120" width="1" height="10" fill="#7dd3fc"/>
+            <!-- Thunderstorm forked lightning & flash -->
+            <g class="ff-storm-only">
+              <polygon id="ff-lightning-bolt" points="415,120 398,215 418,215 390,320 434,198 412,198 432,120" fill="#e0f2fe" opacity="0"/>
+              <rect id="ff-flash-rect" x="0" y="0" width="720" height="720" fill="#e0f2fe" opacity="0"/>
             </g>
-
-            <!-- Drifting pixel snowflakes (snow) -->
-            <g class="n-snow-only" id="neon-snow-layer">
-              <rect x="24" y="12" width="2" height="2" fill="#ffffff"/>
-              <rect x="52" y="38" width="2" height="2" fill="#e0f2fe"/>
-              <rect x="82" y="18" width="3" height="3" fill="#ffffff"/>
-              <rect x="112" y="44" width="2" height="2" fill="#e0f2fe"/>
-              <rect x="144" y="22" width="2" height="2" fill="#ffffff"/>
-              <rect x="38" y="76" width="3" height="3" fill="#ffffff"/>
-              <rect x="96" y="82" width="2" height="2" fill="#e0f2fe"/>
-              <rect x="152" y="72" width="2" height="2" fill="#ffffff"/>
-            </g>
-
-            <!-- Lightning flash overlay -->
-            <rect class="n-storm-only" id="neon-flash-rect" x="0" y="0" width="180" height="180" fill="#e0f2fe" opacity="0"/>
           </svg>
 
-          <!-- Top 16-Bit Arcade Clock HUD -->
-          <div class="neon-hud-top">
-            <div class="neon-time-row">
-              <span id="neon-time" class="neon-time">12:00</span>
-              <span id="neon-ampm" class="neon-ampm">AM</span>
-            </div>
+          <!-- Top classic FF royal-blue clock window -->
+          <div class="ff-hud-top">
+            <span id="ff-time" class="ff-time">12:00</span>
+            <span id="ff-ampm" class="ff-ampm">AM</span>
           </div>
 
-          <!-- Bottom 16-Bit Arcade Status Bar (no location clutter) -->
-          <div class="neon-hud-bottom">
-            <div class="neon-stat">
-              <span class="neon-stat-label">TEMP</span>
-              <span id="neon-temp" class="neon-stat-val">--°F</span>
+          <!-- Bottom classic FF royal-blue dialogue box (TEMP & COND) -->
+          <div class="ff-hud-bottom">
+            <div class="ff-stat">
+              <span class="ff-stat-label">TEMP</span>
+              <span id="ff-temp" class="ff-stat-val">--°F</span>
             </div>
-            <div class="neon-stat">
-              <span class="neon-stat-label">COND</span>
-              <span id="neon-cond" class="neon-stat-val">CLEAR</span>
+            <div class="ff-stat">
+              <span class="ff-stat-label">COND</span>
+              <span id="ff-cond" class="ff-stat-val">CLEAR</span>
             </div>
           </div>
         </div>
@@ -5065,20 +5011,19 @@
         </button>
 
         <div id="weather-dots-group">
-          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 245px; top: 664px; transform: rotate(20.8deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 262px; top: 670px; transform: rotate(17.6deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 279px; top: 675px; transform: rotate(14.4deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 297px; top: 679px; transform: rotate(11.2deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 315px; top: 682px; transform: rotate(8.0deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 333px; top: 684px; transform: rotate(4.8deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 351px; top: 685px; transform: rotate(1.6deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 369px; top: 685px; transform: rotate(-1.6deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 387px; top: 684px; transform: rotate(-4.8deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 405px; top: 682px; transform: rotate(-8.0deg);" aria-label="8-Bit NES Weather"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="10" style="left: 423px; top: 679px; transform: rotate(-11.2deg);" aria-label="Ghibli Forecast"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="11" style="left: 441px; top: 675px; transform: rotate(-14.4deg);" aria-label="16-Bit Neon City"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="12" style="left: 458px; top: 670px; transform: rotate(-17.6deg);" aria-label="PSX Cliff Castle"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="13" style="left: 475px; top: 664px; transform: rotate(-20.8deg);" aria-label="Zomboid Safehouse"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 249px; top: 665px; transform: rotate(20.0deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 267px; top: 671px; transform: rotate(16.7deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 285px; top: 676px; transform: rotate(13.3deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 304px; top: 680px; transform: rotate(10.0deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 322px; top: 683px; transform: rotate(6.7deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 341px; top: 684px; transform: rotate(3.3deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 360px; top: 685px; transform: rotate(0.0deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 379px; top: 684px; transform: rotate(-3.3deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 398px; top: 683px; transform: rotate(-6.7deg);" aria-label="8-Bit NES Weather"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 416px; top: 680px; transform: rotate(-10.0deg);" aria-label="Ghibli Forecast"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="10" style="left: 435px; top: 676px; transform: rotate(-13.3deg);" aria-label="Crystal Vista"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="11" style="left: 453px; top: 671px; transform: rotate(-16.7deg);" aria-label="PSX Cliff Castle"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="12" style="left: 471px; top: 665px; transform: rotate(-20.0deg);" aria-label="Zomboid Safehouse"><span class="nav-dot-pill"></span></button>
         </div>
 
         <button id="btn-display-settings" type="button" class="curved-hit curved-settings-btn" style="left: 505px; top: 651px; transform: rotate(-26deg);" aria-label="Display Settings">
@@ -5201,7 +5146,7 @@
             <div>
               <div class="font-mono-num text-sm font-bold tracking-widest uppercase" style="color: var(--accent);">Weather Suite</div>
               <div class="text-xl font-bold text-white mt-0.5">Clock, Radar &amp; Forecasts</div>
-              <div class="text-sm text-slate-300 mt-0.5">4 weather instruments + NWS alerts</div>
+              <div class="text-sm text-slate-300 mt-0.5">3 weather instruments + NWS alerts</div>
             </div>
             <span class="text-4xl">&#9925;</span>
           </button>
@@ -5242,13 +5187,13 @@
             <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#2f4b3c]/50 text-[#1d3428] bg-[#fdf6e3]/85">ART</span>
           </button>
 
-          <button id="btn-select-neon" type="button" class="neon-mode-tile w-full max-w-[440px] flex items-center justify-between">
+          <button id="btn-select-ff" type="button" class="ff-mode-tile w-full max-w-[440px] flex items-center justify-between">
             <div>
-              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#22d3ee]">16-Bit Genesis Street</div>
-              <div class="text-lg font-bold text-white mt-0.5">Neon City</div>
-              <div class="text-xs text-fuchsia-200 mt-0.5">Skyline, neon signs, rain-slicked puddles &amp; steam</div>
+              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-sky-200">Classic JRPG Panorama</div>
+              <div class="text-lg font-bold text-white mt-0.5">Crystal Vista</div>
+              <div class="text-xs text-sky-100 mt-0.5">Final Fantasy landscape</div>
             </div>
-            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#22d3ee] text-[#22d3ee] bg-[#0c081c]/90">16-BIT</span>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-white text-white bg-[#0b1b4a]/90">FF</span>
           </button>
 
           <button id="btn-select-psx" type="button" class="psx-mode-tile w-full max-w-[440px] flex items-center justify-between">
@@ -5387,7 +5332,7 @@
       { label: "FOGGY MORNING 48°", phase: "dawn", temp: 48, code: 45 }
     ];
 
-    const TOTAL_VIEWS = 14;
+    const TOTAL_VIEWS = 13;
     const TOTAL_FUN_APPS = 3;
 
     // =========================================================================
@@ -5563,14 +5508,14 @@
     // =========================================================================
     // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 9-APP ROTATION + CLOCK INTERLUDE)
     // =========================================================================
-    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-3", "view-4", "fun-0", "fun-1", "fun-2", "view-8", "view-9", "view-10", "view-11", "view-12", "view-13", "view-14"];
+    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-4", "fun-0", "fun-1", "fun-2", "view-8", "view-9", "view-10", "view-11", "view-12", "view-13", "view-14"];
 
     function switchView(idx, userTriggered = false) {
       const target = ((idx % TOTAL_VIEWS) + TOTAL_VIEWS) % TOTAL_VIEWS;
-      const isFun = target >= 4 && target <= 6;
+      const isFun = target >= 3 && target <= 5;
       state.currentView = target;
       state.appMode = isFun ? "fun" : "weather";
-      if (isFun) state.currentFunApp = target - 4;
+      if (isFun) state.currentFunApp = target - 3;
 
       stopAllFunApps();
       stopWeekCycle();
@@ -5582,47 +5527,45 @@
       document.querySelectorAll("#weather-dots-group .nav-dot-btn").forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.view) === target);
       });
-      document.getElementById("btn-select-weather-mode")?.classList.toggle("active-mode", target < 4);
-      document.getElementById("btn-select-crt-radar")?.classList.toggle("active-mode", target === 7);
-      document.getElementById("btn-select-pet")?.classList.toggle("active-mode", target === 8);
-      document.getElementById("btn-select-nes")?.classList.toggle("active-mode", target === 9);
-      document.getElementById("btn-select-ghibli")?.classList.toggle("active-mode", target === 10);
-      document.getElementById("btn-select-neon")?.classList.toggle("active-mode", target === 11);
-      document.getElementById("btn-select-psx")?.classList.toggle("active-mode", target === 12);
-      document.getElementById("btn-select-zomb")?.classList.toggle("active-mode", target === 13);
+      document.getElementById("btn-select-weather-mode")?.classList.toggle("active-mode", target < 3);
+      document.getElementById("btn-select-crt-radar")?.classList.toggle("active-mode", target === 6);
+      document.getElementById("btn-select-pet")?.classList.toggle("active-mode", target === 7);
+      document.getElementById("btn-select-nes")?.classList.toggle("active-mode", target === 8);
+      document.getElementById("btn-select-ghibli")?.classList.toggle("active-mode", target === 9);
+      document.getElementById("btn-select-ff")?.classList.toggle("active-mode", target === 10);
+      document.getElementById("btn-select-psx")?.classList.toggle("active-mode", target === 11);
+      document.getElementById("btn-select-zomb")?.classList.toggle("active-mode", target === 12);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
-        tile.classList.toggle("active-mode", isFun && Number(tile.dataset.funSelect) === target - 4);
+        tile.classList.toggle("active-mode", isFun && Number(tile.dataset.funSelect) === target - 3);
       });
 
       try {
         if (target === 1 && state.map) {
           setTimeout(() => state.map.invalidateSize(), 60);
-        } else if (target === 2) {
-          startWeekCycle(true);
-        } else if (target === 4) {
+        } else if (target === 3) {
           startFlightTracker();
-        } else if (target === 5) {
+        } else if (target === 4) {
           startIssSkyApp();
-        } else if (target === 6) {
+        } else if (target === 5) {
           startSpaceQuakeApp();
-        } else if (target === 7) {
+        } else if (target === 6) {
           initCrtRadarMap();
           setTimeout(() => {
             state.crtMap?.invalidateSize();
             updateCrtRangeLabels();
           }, 80);
-        } else if (target === 8) {
+        } else if (target === 7) {
           renderWeatherPet();
-        } else if (target === 9) {
+        } else if (target === 8) {
           renderNesWeather();
           startNesLife();
-        } else if (target === 10) {
+        } else if (target === 9) {
           renderGhibliForecast();
+        } else if (target === 10) {
+          renderCrystalVista();
         } else if (target === 11) {
-          renderNeonCity();
-        } else if (target === 12) {
           renderPsxCastle();
-        } else if (target === 13) {
+        } else if (target === 12) {
           renderZomboidView();
         }
       } catch (err) {
@@ -5685,18 +5628,17 @@
     const VIEW_DWELL_SEC = {
       0: CONFIG.autoCycleSec, // Clock standalone (interlude uses CONFIG.clockInterludeSec = 5)
       1: 105, // Live Weather Radar
-      2: 75,  // 7-Day Forecast Ring
-      3: 75,  // Air Quality & UV
-      4: 105, // Live Flight Radar
-      5: 105, // ISS & Star Chart
-      6: 105, // Space Weather & Quakes
-      7: 105, // 80s Local Radar
-      8: 50,  // Weather Pet Cat
-      9: 50,  // 8-Bit NES Weather
-      10: 75, // 3-Day Studio Ghibli Forecast
-      11: 50, // 16-Bit Neon City
-      12: 50, // PSX Cliff Castle
-      13: 50, // Zomboid Safehouse
+      2: 75,  // Air Quality & UV
+      3: 105, // Live Flight Radar
+      4: 105, // ISS & Star Chart
+      5: 105, // Space Weather & Quakes
+      6: 105, // 80s Local Radar
+      7: 50,  // Weather Pet Cat
+      8: 50,  // 8-Bit NES Weather
+      9: 75,  // 3-Day Studio Ghibli Forecast
+      10: 50, // Crystal Vista (Final Fantasy)
+      11: 50, // PSX Cliff Castle
+      12: 50, // Zomboid Safehouse
     };
 
     function getViewDwellSec(idx) {
@@ -5935,8 +5877,8 @@
       setText("pet-clock-label", `${h12}:${m} ${ap}`);
       setText("nes-clock-label", `${h12}:${m} ${ap}`);
       setText("ghibli-clock-label", `${h12}:${m} ${ap}`);
-      setText("neon-time", `${h12}:${m}`);
-      setText("neon-ampm", ap);
+      setText("ff-time", `${h12}:${m}`);
+      setText("ff-ampm", ap);
       setText("psx-time", `${h12}:${m}`);
       setText("psx-ampm", ap);
       setText("zomb-time", `${h12}:${m}`);
@@ -6334,13 +6276,12 @@
       try { renderWeatherPet(); } catch (err) { console.error("WeatherPet render error:", err); }
       try { renderNesWeather(); } catch (err) { console.error("NesWeather render error:", err); }
       try { renderGhibliForecast(); } catch (err) { console.error("Ghibli render error:", err); }
-      try { renderNeonCity(); } catch (err) { console.error("NeonCity render error:", err); }
+      try { renderCrystalVista(); } catch (err) { console.error("CrystalVista render error:", err); }
       try { renderPsxCastle(); } catch (err) { console.error("PsxCastle render error:", err); }
       try { renderZomboidView(); } catch (err) { console.error("Zomboid render error:", err); }
 
       // 10-Hour Forecast & Astronomy view (#view-2) removed
 
-      renderWeekRing();
       renderAirQualityView();
       renderClockBackdrop(false);
 
@@ -6534,6 +6475,7 @@
     }
 
     function startWeekCycle(reset = false) {
+      return; // 7-Day Forecast Ring removed
       stopWeekCycle();
       if (reset) {
         state.selectedWeekIdx = 0;
@@ -6547,7 +6489,7 @@
       const circumference = 898.5;
 
       state.weekTimer = setInterval(() => {
-        if (state.weekAutoPaused || state.currentView !== 2 || state.appMode !== "weather") return;
+        return; // 7-Day Forecast Ring removed
         state.weekSecRemaining -= 1;
         const frac = 1 - state.weekSecRemaining / CONFIG.weekStepSec;
         if (circ) circ.style.strokeDashoffset = (circumference * (1 - frac)).toFixed(1);
@@ -6938,7 +6880,7 @@
           showRadarFrame(state.radarFrameIdx);
         }
         const isLatest = state.radarFrames.length > 0 && state.radarFrameIdx === state.radarFrames.length - 1;
-        const delay = isLatest && state.currentView === 7 ? 1900 : CONFIG.radarFrameDelayMs;
+        const delay = isLatest && state.currentView === 6 ? 1900 : CONFIG.radarFrameDelayMs;
         state.radarTimer = setTimeout(step, delay);
       };
       state.radarTimer = setTimeout(step, CONFIG.radarFrameDelayMs);
@@ -7182,7 +7124,7 @@
     }
 
     function runNesGroundEvent() {
-      if (state.currentView !== 9) return;
+      if (state.currentView !== 8) return;
       clearNesLayerClasses(NES_GROUND_IDS);
       const f = getNesWeatherFlags();
       const lr = Math.random() < 0.5;
@@ -7205,7 +7147,7 @@
     }
 
     function runNesSkyEvent() {
-      if (state.currentView !== 9) return;
+      if (state.currentView !== 8) return;
       clearNesLayerClasses(NES_SKY_IDS);
       const f = getNesWeatherFlags();
       const lr = Math.random() < 0.5;
@@ -7378,8 +7320,8 @@
       if (wind >= 15) stage.classList.add("psx-windy");
     }
 
-    function renderNeonCity() {
-      const stage = document.getElementById("neon-stage");
+    function renderCrystalVista() {
+      const stage = document.getElementById("ff-stage");
       if (!stage) return;
 
       const cur = state.weather?.current;
@@ -7401,25 +7343,48 @@
         else if (condLabel.includes("FREEZING")) condLabel = "ICE RAIN";
       }
 
-      setText("neon-temp", temp);
-      setText("neon-cond", condLabel);
+      setText("ff-temp", temp);
+      setText("ff-cond", condLabel);
 
-      let theme = "neon-day";
+      let theme = "ff-day";
+      let s1 = "#1d64b8", s2 = "#5ea8e6", s3 = "#a8dcfa", s4 = "#fdeec4";
       const isStorm = code >= 95;
       const isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
       const isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
       const isCloudy = code === 2 || code === 3 || code === 45 || code === 48;
 
-      if (isStorm) theme = "neon-storm";
-      else if (isSnow) theme = "neon-snow";
-      else if (isRain) theme = "neon-rain";
-      else if (!isDay) theme = "neon-night";
-      else if ((hr >= 17.0 && hr < 19.2) || (hr >= 6.0 && hr < 7.8)) theme = "neon-sunset";
-      else if (isCloudy) theme = "neon-cloudy";
+      if (isStorm) {
+        theme = "ff-storm";
+        s1 = "#0e132b"; s2 = "#1e274f"; s3 = "#323d69"; s4 = "#4a5378";
+      } else if (isSnow) {
+        theme = "ff-snow";
+        s1 = "#6f8fb0"; s2 = "#9ab6d1"; s3 = "#c8dbe8"; s4 = "#eef4f8";
+      } else if (isRain) {
+        theme = "ff-rain";
+        s1 = "#2d3b54"; s2 = "#475975"; s3 = "#677a96"; s4 = "#8fa2ba";
+      } else if (!isDay) {
+        theme = "ff-night";
+        s1 = "#080d28"; s2 = "#172252"; s3 = "#2b3c7d"; s4 = "#495a9e";
+      } else if ((hr >= 17.0 && hr < 19.2) || (hr >= 6.0 && hr < 7.8)) {
+        theme = "ff-sunset";
+        s1 = "#2e2f6b"; s2 = "#b85a82"; s3 = "#f08f6e"; s4 = "#fde19a";
+      } else if (isCloudy) {
+        theme = "ff-cloudy";
+        s1 = "#556885"; s2 = "#7e91ab"; s3 = "#adbbc9"; s4 = "#dce3eb";
+      }
 
-      stage.classList.remove("neon-day", "neon-sunset", "neon-night", "neon-cloudy", "neon-rain", "neon-storm", "neon-snow", "neon-windy");
+      const setStop = (id, color) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("stop-color", color);
+      };
+      setStop("ff-stop-1", s1);
+      setStop("ff-stop-2", s2);
+      setStop("ff-stop-3", s3);
+      setStop("ff-stop-4", s4);
+
+      stage.classList.remove("ff-day", "ff-sunset", "ff-night", "ff-cloudy", "ff-rain", "ff-storm", "ff-snow", "ff-windy");
       stage.classList.add(theme);
-      if (wind >= 15) stage.classList.add("neon-windy");
+      if (wind >= 15) stage.classList.add("ff-windy");
     }
 
     function renderGhibliForecast() {
@@ -7693,7 +7658,7 @@
       closeModeDrawer();
       if (mode === "fun") {
         const targetFun = funIdx !== null ? ((funIdx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS : 0;
-        switchView(4 + targetFun, true);
+        switchView(3 + targetFun, true);
       } else {
         switchView(0, true);
       }
@@ -7701,7 +7666,7 @@
 
     function switchFunApp(idx) {
       const targetFun = ((idx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS;
-      switchView(4 + targetFun, true);
+      switchView(3 + targetFun, true);
     }
 
     // =========================================================================
@@ -8654,13 +8619,13 @@
       document.getElementById("mode-grab-bar")?.addEventListener("click", openModeDrawer);
       document.getElementById("btn-close-mode-drawer")?.addEventListener("click", closeModeDrawer);
       document.getElementById("btn-select-weather-mode")?.addEventListener("click", () => setAppMode("weather"));
-      document.getElementById("btn-select-crt-radar")?.addEventListener("click", () => { closeModeDrawer(); switchView(7, true); });
-      document.getElementById("btn-select-pet")?.addEventListener("click", () => { closeModeDrawer(); switchView(8, true); });
-      document.getElementById("btn-select-nes")?.addEventListener("click", () => { closeModeDrawer(); switchView(9, true); });
-      document.getElementById("btn-select-ghibli")?.addEventListener("click", () => { closeModeDrawer(); switchView(10, true); });
-      document.getElementById("btn-select-neon")?.addEventListener("click", () => { closeModeDrawer(); switchView(11, true); });
-      document.getElementById("btn-select-psx")?.addEventListener("click", () => { closeModeDrawer(); switchView(12, true); });
-      document.getElementById("btn-select-zomb")?.addEventListener("click", () => { closeModeDrawer(); switchView(13, true); });
+      document.getElementById("btn-select-crt-radar")?.addEventListener("click", () => { closeModeDrawer(); switchView(6, true); });
+      document.getElementById("btn-select-pet")?.addEventListener("click", () => { closeModeDrawer(); switchView(7, true); });
+      document.getElementById("btn-select-nes")?.addEventListener("click", () => { closeModeDrawer(); switchView(8, true); });
+      document.getElementById("btn-select-ghibli")?.addEventListener("click", () => { closeModeDrawer(); switchView(9, true); });
+      document.getElementById("btn-select-ff")?.addEventListener("click", () => { closeModeDrawer(); switchView(10, true); });
+      document.getElementById("btn-select-psx")?.addEventListener("click", () => { closeModeDrawer(); switchView(11, true); });
+      document.getElementById("btn-select-zomb")?.addEventListener("click", () => { closeModeDrawer(); switchView(12, true); });
       document.getElementById("pet-lcd-stage")?.addEventListener("click", boopWeatherPet);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
         tile.addEventListener("click", () => setAppMode("fun", Number(tile.dataset.funSelect)));
@@ -8754,7 +8719,7 @@
         }
 
         const onMap =
-          (state.appMode === "weather" && (state.currentView === 1 || state.currentView === 7)) ||
+          (state.appMode === "weather" && (state.currentView === 1 || state.currentView === 6)) ||
           (state.appMode === "fun" && state.currentFunApp === 0 && state.flightViewMode !== "scope");
         if (!onMap && !drawerOpen && !modalOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
           lastDialTapTime = 0;
