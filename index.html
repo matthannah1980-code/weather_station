@@ -915,6 +915,310 @@
       border-color: #fde047;
       box-shadow: 0 0 16px rgba(250, 204, 21, 0.35), 4px 4px 0 #02081a;
     }
+
+    /* ========================================================= */
+    /* VIEW 10: FULL-SCREEN B&W WEATHER CAT LCD (#view-9)        */
+    /* ========================================================= */
+    #view-9 {
+      background: radial-gradient(circle at 46% 42%, #c6d3b4 0%, #b2c19e 100%);
+      font-family: "VT323", "JetBrains Mono", ui-monospace, monospace;
+      color: #1e2b19;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Subtle olive dot-matrix pixel grid overlay across the entire 720x720 circle */
+    #view-9::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(30, 43, 25, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 43, 25, 0.08) 1px, transparent 1px);
+      background-size: 5px 5px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 42px rgba(30, 43, 25, 0.22);
+      z-index: 5;
+    }
+
+    .pet-full-screen {
+      width: 720px;
+      height: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 66px 86px 76px 86px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pet-lcd-topbar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 4px solid #1e2b19;
+      padding-bottom: 4px;
+      font-size: 92px;
+      line-height: 0.85;
+      letter-spacing: 0.04em;
+      color: #1e2b19;
+      text-transform: uppercase;
+    }
+
+    .pet-lcd-stage {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    #pet-scene-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 580px;
+      max-height: 292px;
+      shape-rendering: crispEdges;
+    }
+
+    .pet-lcd-bottombar {
+      width: 100%;
+      max-width: 472px;
+      border-top: 4px solid #1e2b19;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pet-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      line-height: 0.92;
+      gap: 12px;
+    }
+
+    .pet-quip-strip {
+      background: #1e2b19;
+      color: #c6d3b4;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      padding: 2px 12px;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    /* Pixel animations (pausable when #view-9 is hidden) */
+    .pet-anim-bob {
+      animation: petIdleBob 1.3s steps(2, end) infinite;
+      transform-origin: 60px 54px;
+    }
+
+    .pet-anim-bob.pet-state-sleep {
+      animation: petSleepBob 2.6s steps(2, end) infinite;
+    }
+
+    .pet-anim-bob.pet-state-shiver {
+      animation: petShiver 0.28s steps(2, end) infinite;
+    }
+
+    .pet-anim-bob.pet-state-wind {
+      animation: petWindLean 0.9s steps(2, end) infinite;
+    }
+
+    .pet-anim-bob.pet-boop-hop {
+      animation: petBoopHop 0.65s steps(4, end) 1 !important;
+    }
+
+    @keyframes petIdleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes petSleepBob {
+      0%, 100% { transform: translateY(1px); }
+      50% { transform: translateY(2px); }
+    }
+
+    @keyframes petShiver {
+      0%, 100% { transform: translateX(-1px); }
+      50% { transform: translateX(1px); }
+    }
+
+    @keyframes petWindLean {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      50% { transform: translateX(2px) rotate(3deg); }
+    }
+
+    @keyframes petBoopHop {
+      0% { transform: translateY(0px); }
+      25% { transform: translateY(-6px); }
+      50% { transform: translateY(0px); }
+      75% { transform: translateY(-4px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .pet-cloud-drift {
+      animation: petCloudSlide 8s steps(16, end) infinite alternate;
+    }
+
+    @keyframes petCloudSlide {
+      from { transform: translateX(-3px); }
+      to { transform: translateX(3px); }
+    }
+
+    .pet-rain-fall {
+      animation: petRainStep 0.55s steps(3, end) infinite;
+    }
+
+    @keyframes petRainStep {
+      from { transform: translateY(-4px); }
+      to { transform: translateY(10px); }
+    }
+
+    .pet-snow-fall {
+      animation: petSnowStep 1.8s steps(5, end) infinite;
+    }
+
+    @keyframes petSnowStep {
+      from { transform: translateY(-4px); }
+      to { transform: translateY(12px); }
+    }
+
+    .pet-wind-swoosh {
+      animation: petWindStep 0.75s steps(4, end) infinite;
+    }
+
+    @keyframes petWindStep {
+      from { transform: translateX(-14px); opacity: 0.9; }
+      to { transform: translateX(14px); opacity: 0.25; }
+    }
+
+    .pet-sun-blink {
+      animation: petSunPulse 1.6s steps(2, end) infinite;
+    }
+
+    @keyframes petSunPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.62; }
+    }
+
+    .pet-lightning-flash {
+      animation: petBoltFlash 2.8s steps(1, end) infinite;
+    }
+
+    @keyframes petBoltFlash {
+      0%, 82%, 88%, 100% { opacity: 0; }
+      83%, 87% { opacity: 1; }
+    }
+
+    .pet-zzz-float {
+      animation: petZzzRise 2.2s steps(4, end) infinite;
+    }
+
+    @keyframes petZzzRise {
+      0% { transform: translate(0px, 0px); opacity: 1; }
+      100% { transform: translate(4px, -10px); opacity: 0.15; }
+    }
+
+    .pet-heart-burst {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pet-heart-burst.popping {
+      animation: petHeartPop 1.05s steps(5, end) 1 forwards;
+    }
+
+    @keyframes petHeartPop {
+      0% { transform: translateY(4px); opacity: 1; }
+      80% { transform: translateY(-10px); opacity: 1; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+
+    /* Cat-specific Pi-4-friendly pixel animations */
+    .pet-cat-tail {
+      transform-origin: 76px 49px;
+      animation: petTailWag 2.1s steps(3, end) infinite;
+    }
+
+    .pet-cat-tail.tail-alert {
+      animation: petTailAlert 0.6s steps(2, end) infinite;
+    }
+
+    @keyframes petTailWag {
+      0%, 100% { transform: rotate(0deg); }
+      33% { transform: rotate(9deg); }
+      66% { transform: rotate(-6deg); }
+    }
+
+    @keyframes petTailAlert {
+      0%, 100% { transform: rotate(-10deg) scale(1.06); }
+      50% { transform: rotate(12deg) scale(1.06); }
+    }
+
+    .pet-cat-blink {
+      animation: petEyeBlink 4.2s steps(1, end) infinite;
+    }
+
+    @keyframes petEyeBlink {
+      0%, 91%, 96%, 100% { transform: scaleY(1); }
+      92%, 95% { transform: scaleY(0.18); }
+    }
+
+    .pet-cat-ears {
+      transform-origin: 60px 30px;
+      animation: petEarTwitch 5.4s steps(1, end) infinite;
+    }
+
+    @keyframes petEarTwitch {
+      0%, 84%, 90%, 100% { transform: rotate(0deg) translateY(0px); }
+      85%, 87% { transform: rotate(-3deg) translateY(-1px); }
+      88%, 89% { transform: rotate(2deg) translateY(0px); }
+    }
+
+    #view-9:not(.active) .pet-anim-bob,
+    #view-9:not(.active) .pet-cat-tail,
+    #view-9:not(.active) .pet-cat-blink,
+    #view-9:not(.active) .pet-cat-ears,
+    #view-9:not(.active) .pet-cloud-drift,
+    #view-9:not(.active) .pet-rain-fall,
+    #view-9:not(.active) .pet-snow-fall,
+    #view-9:not(.active) .pet-wind-swoosh,
+    #view-9:not(.active) .pet-sun-blink,
+    #view-9:not(.active) .pet-lightning-flash,
+    #view-9:not(.active) .pet-zzz-float {
+      animation-play-state: paused;
+    }
+
+    .pet-mode-tile {
+      background: linear-gradient(135deg, #c6d3b4, #b2c19e);
+      border: 2px solid #1e2b19;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+      color: #1e2b19;
+      box-shadow: 3px 3px 0 #0d140b;
+      transition: transform 0.12s ease;
+      cursor: pointer;
+    }
+
+    .pet-mode-tile:active {
+      transform: translate(1px, 1px);
+    }
+
+    .pet-mode-tile.active-mode {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.45), 3px 3px 0 #000000;
+    }
   </style>
 </head>
 <body class="theme-dark">
@@ -1546,6 +1850,267 @@
       </section>
 
       <!-- ========================================================= -->
+      <!-- VIEW 10: FULL-SCREEN B&W WEATHER CAT LCD                  -->
+      <!-- ========================================================= -->
+      <section id="view-9" class="view-panel" aria-label="Weather Pet">
+        <div class="pet-full-screen">
+          <!-- BIG TIME AT TOP (no location) -->
+          <div class="pet-lcd-topbar">
+            <span id="pet-clock-label">--:-- --</span>
+          </div>
+
+          <!-- LARGE ANIMATED PIXEL-ART CAT (Tap to pet!) -->
+          <div id="pet-lcd-stage" class="pet-lcd-stage" title="Tap cat to pet!">
+            <svg id="pet-scene-svg" viewBox="0 0 120 64" aria-hidden="true">
+                  <!-- Pixel Ground Line & Tiny Grass Tufts -->
+                  <rect x="4" y="57" width="112" height="2" fill="#1e2b19" />
+                  <rect x="14" y="55" width="2" height="2" fill="#1e2b19" />
+                  <rect x="16" y="56" width="2" height="1" fill="#1e2b19" />
+                  <rect x="98" y="55" width="2" height="2" fill="#1e2b19" />
+                  <rect x="100" y="54" width="2" height="3" fill="#1e2b19" />
+                  <rect x="30" y="55" width="2" height="2" fill="#1e2b19" fill-opacity="0.45" />
+
+                  <!-- SKY: SUNNY DAY -->
+                  <g id="pet-sky-sun" style="display:none;">
+                    <rect x="92" y="10" width="10" height="10" fill="#1e2b19" />
+                    <g class="pet-sun-blink">
+                      <rect x="96" y="4" width="2" height="4" fill="#1e2b19" />
+                      <rect x="96" y="22" width="2" height="4" fill="#1e2b19" />
+                      <rect x="86" y="14" width="4" height="2" fill="#1e2b19" />
+                      <rect x="104" y="14" width="4" height="2" fill="#1e2b19" />
+                      <rect x="88" y="6" width="2" height="2" fill="#1e2b19" />
+                      <rect x="104" y="6" width="2" height="2" fill="#1e2b19" />
+                      <rect x="88" y="22" width="2" height="2" fill="#1e2b19" />
+                      <rect x="104" y="22" width="2" height="2" fill="#1e2b19" />
+                    </g>
+                  </g>
+
+                  <!-- SKY: CLEAR NIGHT (MOON + STARS) -->
+                  <g id="pet-sky-night" style="display:none;">
+                    <path d="M 94 7 h 6 v 2 h -2 v 2 h -2 v 6 h 2 v 2 h 2 v 2 h -6 v -2 h -2 v -10 h 2 z" fill="#1e2b19" />
+                    <g class="pet-sun-blink">
+                      <rect x="18" y="10" width="2" height="2" fill="#1e2b19" />
+                      <rect x="28" y="16" width="2" height="2" fill="#1e2b19" />
+                      <rect x="12" y="22" width="2" height="2" fill="#1e2b19" />
+                      <rect x="78" y="12" width="2" height="2" fill="#1e2b19" />
+                      <rect x="108" y="18" width="2" height="2" fill="#1e2b19" />
+                    </g>
+                  </g>
+
+                  <!-- SKY: CLOUDS -->
+                  <g id="pet-sky-clouds" class="pet-cloud-drift" style="display:none;">
+                    <rect x="14" y="10" width="18" height="4" fill="#1e2b19" fill-opacity="0.82" />
+                    <rect x="18" y="7" width="10" height="3" fill="#1e2b19" fill-opacity="0.82" />
+                    <rect x="78" y="13" width="24" height="5" fill="#1e2b19" />
+                    <rect x="82" y="9" width="14" height="4" fill="#1e2b19" />
+                    <rect x="86" y="7" width="6" height="2" fill="#1e2b19" />
+                  </g>
+
+                  <!-- FX: RAIN DROPLETS -->
+                  <g id="pet-fx-rain" class="pet-rain-fall" style="display:none;">
+                    <rect x="16" y="20" width="2" height="5" fill="#1e2b19" />
+                    <rect x="26" y="32" width="2" height="5" fill="#1e2b19" />
+                    <rect x="34" y="16" width="2" height="5" fill="#1e2b19" />
+                    <rect x="84" y="22" width="2" height="5" fill="#1e2b19" />
+                    <rect x="94" y="34" width="2" height="5" fill="#1e2b19" />
+                    <rect x="104" y="18" width="2" height="5" fill="#1e2b19" />
+                    <rect x="20" y="42" width="2" height="4" fill="#1e2b19" />
+                    <rect x="98" y="44" width="2" height="4" fill="#1e2b19" />
+                  </g>
+
+                  <!-- FX: LIGHTNING BOLT -->
+                  <g id="pet-fx-lightning" class="pet-lightning-flash" style="display:none;">
+                    <rect x="90" y="18" width="4" height="4" fill="#1e2b19" />
+                    <rect x="88" y="22" width="4" height="4" fill="#1e2b19" />
+                    <rect x="86" y="26" width="8" height="3" fill="#1e2b19" />
+                    <rect x="90" y="29" width="4" height="4" fill="#1e2b19" />
+                    <rect x="88" y="33" width="3" height="5" fill="#1e2b19" />
+                  </g>
+
+                  <!-- FX: SNOWFLAKES -->
+                  <g id="pet-fx-snow" class="pet-snow-fall" style="display:none;">
+                    <rect x="16" y="18" width="3" height="3" fill="#1e2b19" />
+                    <rect x="28" y="34" width="3" height="3" fill="#1e2b19" />
+                    <rect x="40" y="22" width="2" height="2" fill="#1e2b19" />
+                    <rect x="82" y="24" width="3" height="3" fill="#1e2b19" />
+                    <rect x="96" y="38" width="3" height="3" fill="#1e2b19" />
+                    <rect x="106" y="20" width="2" height="2" fill="#1e2b19" />
+                    <rect x="22" y="46" width="2" height="2" fill="#1e2b19" />
+                    <rect x="90" y="46" width="2" height="2" fill="#1e2b19" />
+                  </g>
+
+                  <!-- FX: WIND LINES -->
+                  <g id="pet-fx-wind" class="pet-wind-swoosh" style="display:none;">
+                    <rect x="10" y="30" width="18" height="2" fill="#1e2b19" />
+                    <rect x="24" y="28" width="4" height="2" fill="#1e2b19" />
+                    <rect x="82" y="38" width="20" height="2" fill="#1e2b19" />
+                    <rect x="98" y="36" width="4" height="2" fill="#1e2b19" />
+                    <rect x="14" y="44" width="14" height="2" fill="#1e2b19" />
+                  </g>
+
+                  <!-- FX: SLEEPY ZZZ -->
+                  <g id="pet-fx-zzz" class="pet-zzz-float" style="display:none;">
+                    <rect x="74" y="22" width="6" height="2" fill="#1e2b19" />
+                    <rect x="76" y="24" width="2" height="2" fill="#1e2b19" />
+                    <rect x="74" y="26" width="6" height="2" fill="#1e2b19" />
+                    <rect x="82" y="14" width="8" height="2" fill="#1e2b19" />
+                    <rect x="86" y="16" width="2" height="2" fill="#1e2b19" />
+                    <rect x="84" y="18" width="2" height="2" fill="#1e2b19" />
+                    <rect x="82" y="20" width="8" height="2" fill="#1e2b19" />
+                  </g>
+
+                  <!-- FX: FLOATING BOOP HEARTS -->
+                  <g id="pet-fx-hearts" class="pet-heart-burst">
+                    <path d="M 40 20 h 2 v 2 h 2 v -2 h 2 v 4 h -2 v 2 h -2 v -2 h -2 z" fill="#1e2b19" />
+                    <path d="M 74 18 h 2 v 2 h 2 v -2 h 2 v 4 h -2 v 2 h -2 v -2 h -2 z" fill="#1e2b19" />
+                    <path d="M 56 12 h 3 v 2 h 2 v -2 h 3 v 5 h -3 v 2 h -2 v -2 h -3 z" fill="#1e2b19" />
+                  </g>
+
+                  <!-- PIXEL-ART CAT SPRITE -->
+                  <g id="pet-sprite-group" class="pet-anim-bob">
+                    <!-- Ground Shadow -->
+                    <rect x="44" y="55" width="32" height="2" fill="#1e2b19" fill-opacity="0.35" />
+
+                    <!-- Curling Wagging Pixel Tail -->
+                    <g id="pet-cat-tail" class="pet-cat-tail">
+                      <rect x="75" y="47" width="6" height="3" fill="#1e2b19" />
+                      <rect x="80" y="43" width="4" height="6" fill="#1e2b19" />
+                      <rect x="82" y="38" width="4" height="6" fill="#1e2b19" />
+                      <rect x="80" y="34" width="4" height="4" fill="#1e2b19" />
+                      <rect x="76" y="33" width="4" height="3" fill="#1e2b19" />
+                    </g>
+
+                    <!-- Pointy Cat Ears (with occasional twitch!) -->
+                    <g id="pet-cat-ears" class="pet-cat-ears">
+                      <!-- Left Ear -->
+                      <rect x="45" y="21" width="3" height="3" fill="#1e2b19" />
+                      <rect x="44" y="24" width="6" height="3" fill="#1e2b19" />
+                      <rect x="43" y="27" width="9" height="4" fill="#1e2b19" />
+                      <rect x="46" y="25" width="3" height="4" fill="#c6d3b4" class="pet-inner-cut" />
+                      <!-- Right Ear -->
+                      <rect x="72" y="21" width="3" height="3" fill="#1e2b19" />
+                      <rect x="70" y="24" width="6" height="3" fill="#1e2b19" />
+                      <rect x="68" y="27" width="9" height="4" fill="#1e2b19" />
+                      <rect x="71" y="25" width="3" height="4" fill="#c6d3b4" class="pet-inner-cut" />
+                    </g>
+
+                    <!-- Cat Head & Chunky Sitting Body -->
+                    <rect x="43" y="30" width="34" height="22" fill="#1e2b19" />
+                    <rect x="41" y="33" width="38" height="16" fill="#1e2b19" />
+                    <!-- Inner Fill -->
+                    <rect x="45" y="32" width="30" height="18" fill="#c6d3b4" class="pet-inner-cut" />
+                    <rect x="43" y="35" width="34" height="12" fill="#c6d3b4" class="pet-inner-cut" />
+
+                    <!-- Forehead Tabby Stripes -->
+                    <rect x="55" y="32" width="2" height="3" fill="#1e2b19" />
+                    <rect x="59" y="32" width="2" height="4" fill="#1e2b19" />
+                    <rect x="63" y="32" width="2" height="3" fill="#1e2b19" />
+
+                    <!-- Cute Paws -->
+                    <rect x="46" y="52" width="8" height="4" fill="#1e2b19" />
+                    <rect x="48" y="53" width="2" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+                    <rect x="66" y="52" width="8" height="4" fill="#1e2b19" />
+                    <rect x="70" y="53" width="2" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+
+                    <!-- Side Whiskers -->
+                    <rect x="36" y="39" width="6" height="2" fill="#1e2b19" />
+                    <rect x="35" y="43" width="7" height="2" fill="#1e2b19" />
+                    <rect x="78" y="39" width="6" height="2" fill="#1e2b19" />
+                    <rect x="78" y="43" width="7" height="2" fill="#1e2b19" />
+
+                    <!-- Eyes: Normal (with crisp pixel blink!) -->
+                    <g id="pet-eyes-normal" class="pet-cat-blink" style="transform-origin: 60px 39px;">
+                      <rect x="49" y="37" width="4" height="4" fill="#1e2b19" />
+                      <rect x="50" y="37" width="1" height="1" fill="#c6d3b4" class="pet-inner-cut" />
+                      <rect x="67" y="37" width="4" height="4" fill="#1e2b19" />
+                      <rect x="68" y="37" width="1" height="1" fill="#c6d3b4" class="pet-inner-cut" />
+                    </g>
+                    <!-- Eyes: Sleepy -->
+                    <g id="pet-eyes-sleep" style="display:none;">
+                      <rect x="48" y="39" width="6" height="2" fill="#1e2b19" />
+                      <rect x="66" y="39" width="6" height="2" fill="#1e2b19" />
+                    </g>
+                    <!-- Eyes: Startled / Storm -->
+                    <g id="pet-eyes-wide" style="display:none;">
+                      <rect x="48" y="36" width="6" height="5" fill="#1e2b19" />
+                      <rect x="50" y="37" width="2" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+                      <rect x="66" y="36" width="6" height="5" fill="#1e2b19" />
+                      <rect x="68" y="37" width="2" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+                    </g>
+
+                    <!-- Cute Cat Nose -->
+                    <rect x="58" y="41" width="4" height="2" fill="#1e2b19" />
+
+                    <!-- Mouth: Happy Cat Smile (:3) -->
+                    <g id="pet-mouth-happy">
+                      <rect x="55" y="43" width="3" height="2" fill="#1e2b19" />
+                      <rect x="59" y="43" width="2" height="2" fill="#1e2b19" />
+                      <rect x="62" y="43" width="3" height="2" fill="#1e2b19" />
+                    </g>
+                    <!-- Mouth: Relaxed / Sleep -->
+                    <g id="pet-mouth-flat" style="display:none;">
+                      <rect x="57" y="44" width="6" height="2" fill="#1e2b19" />
+                    </g>
+                    <!-- Mouth: Ooh / Storm -->
+                    <g id="pet-mouth-ooh" style="display:none;">
+                      <rect x="58" y="44" width="4" height="3" fill="#1e2b19" />
+                    </g>
+
+                    <!-- ACCESSORY: Sunglasses (Sunny Day) -->
+                    <g id="pet-acc-sunglasses" style="display:none;">
+                      <rect x="45" y="37" width="12" height="4" fill="#1e2b19" />
+                      <rect x="63" y="37" width="12" height="4" fill="#1e2b19" />
+                      <rect x="57" y="38" width="6" height="2" fill="#1e2b19" />
+                      <rect x="47" y="38" width="2" height="1" fill="#c6d3b4" class="pet-inner-cut" />
+                      <rect x="65" y="38" width="2" height="1" fill="#c6d3b4" class="pet-inner-cut" />
+                    </g>
+
+                    <!-- ACCESSORY: Cozy Beanie & Scarf (Cold / Snow) -->
+                    <g id="pet-acc-beanie" style="display:none;">
+                      <rect x="58" y="18" width="4" height="3" fill="#1e2b19" />
+                      <rect x="46" y="21" width="28" height="6" fill="#1e2b19" />
+                      <rect x="43" y="27" width="34" height="4" fill="#1e2b19" />
+                      <rect x="47" y="28" width="4" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+                      <rect x="58" y="28" width="4" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+                      <rect x="69" y="28" width="4" height="2" fill="#c6d3b4" class="pet-inner-cut" />
+                      <!-- Scarf -->
+                      <rect x="42" y="47" width="36" height="4" fill="#1e2b19" />
+                      <rect x="65" y="49" width="6" height="7" fill="#1e2b19" />
+                    </g>
+
+                    <!-- ACCESSORY: Pixel Umbrella (Rain / Drizzle / Storm) -->
+                    <g id="pet-acc-umbrella" style="display:none;">
+                      <rect x="33" y="17" width="54" height="4" fill="#1e2b19" />
+                      <rect x="37" y="13" width="46" height="4" fill="#1e2b19" />
+                      <rect x="45" y="10" width="30" height="3" fill="#1e2b19" />
+                      <rect x="58" y="7" width="4" height="3" fill="#1e2b19" />
+                      <rect x="59" y="21" width="2" height="10" fill="#1e2b19" />
+                    </g>
+
+                    <!-- ACCESSORY: Heat Sweat Drop (Hot >= 85°F) -->
+                    <g id="pet-acc-sweat" style="display:none;">
+                      <rect x="81" y="27" width="2" height="2" fill="#1e2b19" />
+                      <rect x="80" y="29" width="4" height="4" fill="#1e2b19" />
+                    </g>
+                  </g>
+                </svg>
+          </div>
+
+          <!-- BIG TEMP, CONDITION & 4 MOOD HEARTS -->
+          <div class="pet-lcd-bottombar">
+            <div class="pet-stats-row">
+              <span id="pet-temp-big" class="text-[76px] leading-[0.86] font-bold tracking-tight text-[#1e2b19]">--&deg;F</span>
+              <span id="pet-cond-label" class="text-[44px] leading-[0.88] uppercase text-right truncate text-[#1e2b19]">LOADING</span>
+            </div>
+            <div class="pet-stats-row" style="margin-top: 4px;">
+              <span id="pet-mood-hearts" class="text-[34px] leading-none tracking-tight text-[#1e2b19]">&hearts;&hearts;&hearts;&hearts;</span>
+              <span id="pet-quip" class="pet-quip-strip">MEOW!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
       <!-- CURVED BOTTOM NAVIGATION BAR                              -->
       <!-- ========================================================= -->
       <nav id="curved-nav-shell" aria-label="Dashboard View Navigation">
@@ -1555,15 +2120,16 @@
         </button>
 
         <div id="weather-dots-group">
-          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 264px; top: 672px; transform: rotate(17.2deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 288px; top: 678px; transform: rotate(12.8deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 312px; top: 682px; transform: rotate(8.5deg);" aria-label="10-Hour Forecast View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 336px; top: 684px; transform: rotate(4.2deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 360px; top: 685px; transform: rotate(0deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 384px; top: 684px; transform: rotate(-4.2deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 408px; top: 682px; transform: rotate(-8.5deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 432px; top: 678px; transform: rotate(-12.8deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 456px; top: 672px; transform: rotate(-17.2deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 256px; top: 671px; transform: rotate(18.5deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 279px; top: 677px; transform: rotate(14.4deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 302px; top: 681px; transform: rotate(10.3deg);" aria-label="10-Hour Forecast View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 325px; top: 684px; transform: rotate(6.2deg);" aria-label="7-Day Ring View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 348px; top: 685px; transform: rotate(2.1deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 372px; top: 685px; transform: rotate(-2.1deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 395px; top: 684px; transform: rotate(-6.2deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 418px; top: 681px; transform: rotate(-10.3deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 441px; top: 677px; transform: rotate(-14.4deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 464px; top: 671px; transform: rotate(-18.5deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
         </div>
 
         <button id="btn-display-settings" type="button" class="curved-hit curved-settings-btn" style="left: 505px; top: 651px; transform: rotate(-26deg);" aria-label="Display Settings">
@@ -1700,6 +2266,15 @@
             <span class="font-mono-num text-xs font-bold px-2.5 py-1 border-2 border-[#facc15] text-[#fde047] bg-[#061130]">80s</span>
           </button>
 
+          <button id="btn-select-pet" type="button" class="pet-mode-tile w-full max-w-[440px] flex items-center justify-between">
+            <div>
+              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-neutral-600">Full-Screen Retro LCD</div>
+              <div class="text-lg font-bold text-black mt-0.5">Weather Pet</div>
+              <div class="text-xs text-neutral-700 mt-0.5">Animated pixel cat, big time, temp &amp; mood hearts</div>
+            </div>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded border-2 border-black text-white bg-black">CAT</span>
+          </button>
+
           <div class="w-full max-w-[440px]">
             <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-amber-300 mb-2 pl-1">Fun Apps</div>
             <div class="grid grid-cols-2 gap-3">
@@ -1818,7 +2393,7 @@
       { label: "FOGGY MORNING 48°", phase: "dawn", temp: 48, code: 45 }
     ];
 
-    const TOTAL_VIEWS = 9;
+    const TOTAL_VIEWS = 10;
     const TOTAL_FUN_APPS = 3;
 
     // =========================================================================
@@ -1987,7 +2562,7 @@
     // =========================================================================
     // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 9-APP ROTATION + CLOCK INTERLUDE)
     // =========================================================================
-    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-2", "view-3", "view-4", "fun-0", "fun-1", "fun-2", "view-8"];
+    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-2", "view-3", "view-4", "fun-0", "fun-1", "fun-2", "view-8", "view-9"];
 
     function switchView(idx, userTriggered = false) {
       const target = ((idx % TOTAL_VIEWS) + TOTAL_VIEWS) % TOTAL_VIEWS;
@@ -2007,6 +2582,7 @@
       });
       document.getElementById("btn-select-weather-mode")?.classList.toggle("active-mode", target < 5);
       document.getElementById("btn-select-crt-radar")?.classList.toggle("active-mode", target === 8);
+      document.getElementById("btn-select-pet")?.classList.toggle("active-mode", target === 9);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
         tile.classList.toggle("active-mode", isFun && Number(tile.dataset.funSelect) === target - 5);
       });
@@ -2028,6 +2604,8 @@
             state.crtMap?.invalidateSize();
             updateCrtRangeLabels();
           }, 80);
+        } else if (target === 9) {
+          renderWeatherPet();
         }
       } catch (err) {
         console.warn("View init error:", err);
@@ -2114,6 +2692,7 @@
       const m = String(now.getMinutes()).padStart(2, "0");
       const s = String(now.getSeconds()).padStart(2, "0");
       const dateStr = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      setText("pet-clock-label", `${h12}:${m} ${ap}`);
 
       setText("clock-hm", `${h12}:${m}`);
       setText("clock-ampm", ap);
@@ -2493,6 +3072,7 @@
       setText("crt-temp", `${temp}°`);
       setText("crt-cond", info.label.toUpperCase());
       setText("crt-wind", `WIND: ${Math.round(cur.wind_speed_10m)} MPH ${degToCompass(cur.wind_direction_10m)}`);
+      renderWeatherPet();
 
       renderHourlyChart();
       setText("astro-sunrise", fmtTimeShort(daily.sunrise?.[0]));
@@ -3101,6 +3681,117 @@
         state.radarTimer = setTimeout(step, delay);
       };
       state.radarTimer = setTimeout(step, CONFIG.radarFrameDelayMs);
+    }
+
+    // =========================================================================
+    // VIEW 10: TAMAGOTCHI WEATHER PET
+    // =========================================================================
+    function renderWeatherPet() {
+      const w = state.weather;
+      const cur = w?.current;
+
+      const setVis = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = show ? "" : "none";
+      };
+
+      if (!cur) return;
+      const code = Number(cur.weather_code ?? 0);
+      const isDay = cur.is_day !== 0;
+      const temp = Math.round(cur.temperature_2m);
+      const wind = Math.round(cur.wind_speed_10m ?? 0);
+      const info = wmoInfo(code, isDay);
+
+      setText("pet-cond-label", info.label.toUpperCase());
+      setText("pet-temp-big", `${temp}°F`);
+
+      const isStorm = [95, 96, 99].includes(code);
+      const isSnow = [71, 73, 75, 77, 85, 86].includes(code);
+      const isRain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code);
+      const isCloudy = [2, 3, 45, 48].includes(code);
+      const isClear = code === 0 || code === 1;
+      const isWindy = wind >= 15;
+      const isCold = temp <= 50;
+      const isHot = temp >= 85;
+
+      // Sky layers
+      setVis("pet-sky-sun", isClear && isDay);
+      setVis("pet-sky-night", isClear && !isDay);
+      setVis("pet-sky-clouds", isCloudy || isRain || isStorm || isSnow);
+      setVis("pet-fx-rain", isRain || isStorm);
+      setVis("pet-fx-lightning", isStorm);
+      setVis("pet-fx-snow", isSnow);
+      setVis("pet-fx-wind", isWindy);
+      setVis("pet-fx-zzz", isClear && !isDay && !isWindy);
+
+      // Accessories
+      setVis("pet-acc-sunglasses", isClear && isDay && !isStorm && !isRain);
+      setVis("pet-acc-beanie", isCold || isSnow);
+      setVis("pet-acc-umbrella", isRain || isStorm);
+      setVis("pet-acc-sweat", isHot && !isRain && !isStorm);
+
+      // Facial expressions & body animation
+      setVis("pet-eyes-normal", !isStorm && !(isClear && !isDay));
+      setVis("pet-eyes-sleep", isClear && !isDay && !isStorm);
+      setVis("pet-eyes-wide", isStorm);
+      setVis("pet-mouth-happy", isClear && isDay && !isCold && !isHot);
+      setVis("pet-mouth-flat", !(isClear && isDay && !isCold && !isHot) && !isStorm);
+      setVis("pet-mouth-ooh", isStorm);
+
+      const sprite = document.getElementById("pet-sprite-group");
+      if (sprite) {
+        sprite.classList.remove("pet-state-sleep", "pet-state-shiver", "pet-state-wind");
+        if (isSnow || (isCold && temp <= 38)) sprite.classList.add("pet-state-shiver");
+        else if (isWindy) sprite.classList.add("pet-state-wind");
+        else if (isClear && !isDay) sprite.classList.add("pet-state-sleep");
+      }
+      document.getElementById("pet-cat-tail")?.classList.toggle("tail-alert", isStorm);
+
+      // Compute 1-4 heart MOOD meter from weather comfort
+      let hearts = 4;
+      if (isStorm || temp < 28 || temp >= 98) hearts = 1;
+      else if (isRain || isSnow || temp < 45 || isHot) hearts = 2;
+      else if (isCloudy || isWindy || temp < 55 || temp >= 80) hearts = 3;
+
+      const filled = "♥".repeat(hearts);
+      const empty = "♡".repeat(4 - hearts);
+      setText("pet-mood-hearts", filled + empty);
+
+      // Tiny retro status quip
+      let quip = "COZY VIBES!";
+      if (isStorm) quip = "ZAP! STAY IN!";
+      else if (isSnow) quip = "BRR! SNOW DAY!";
+      else if (isRain) quip = "GRAB UMBRELLA!";
+      else if (isHot) quip = "TOO TOASTY!";
+      else if (isCold && !isDay) quip = "CHILLY NIGHT!";
+      else if (isCold) quip = "SNUG & WARM!";
+      else if (isWindy) quip = "BREEZY DAY!";
+      else if (isClear && isDay) quip = "SUNNY VIBES!";
+      else if (isClear && !isDay) quip = "SWEET DREAMS!";
+      else if (isCloudy) quip = "CHILL CLOUDS";
+      setText("pet-quip", quip);
+
+      // Keep inner eye/ear cutouts matched to classic greenish-gray LCD tint
+      document.querySelectorAll("#view-9 .pet-inner-cut").forEach((el) => {
+        el.setAttribute("fill", "#c6d3b4");
+      });
+    }
+
+    function boopWeatherPet() {
+      const sprite = document.getElementById("pet-sprite-group");
+      const hearts = document.getElementById("pet-fx-hearts");
+      if (sprite) {
+        sprite.classList.remove("pet-boop-hop");
+        void sprite.getBoundingClientRect();
+        sprite.classList.add("pet-boop-hop");
+      }
+      if (hearts) {
+        hearts.classList.remove("popping");
+        void hearts.getBoundingClientRect();
+        hearts.classList.add("popping");
+      }
+      setText("pet-quip", "PURR! MEOW! ♥");
+      setTimeout(() => renderWeatherPet(), 1400);
     }
 
     // =========================================================================
@@ -4185,6 +4876,8 @@
       document.getElementById("btn-close-mode-drawer")?.addEventListener("click", closeModeDrawer);
       document.getElementById("btn-select-weather-mode")?.addEventListener("click", () => setAppMode("weather"));
       document.getElementById("btn-select-crt-radar")?.addEventListener("click", () => { closeModeDrawer(); switchView(8, true); });
+      document.getElementById("btn-select-pet")?.addEventListener("click", () => { closeModeDrawer(); switchView(9, true); });
+      document.getElementById("pet-lcd-stage")?.addEventListener("click", boopWeatherPet);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
         tile.addEventListener("click", () => setAppMode("fun", Number(tile.dataset.funSelect)));
       });
@@ -4259,7 +4952,7 @@
         const isTap = Math.abs(dx) < 25 && Math.abs(dy) < 25;
         const onInteractive =
           e.target instanceof Element
-            ? e.target.closest("button, a, input, #top-weather-pill, #crt-top-pill, #week-center-hub")
+            ? e.target.closest("button, a, input, #top-weather-pill, #crt-top-pill, #pet-lcd-stage, #week-center-hub")
             : null;
 
         if (isTap && !drawerOpen && !modalOpen && !onInteractive) {
