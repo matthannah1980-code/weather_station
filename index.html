@@ -2600,11 +2600,55 @@
       box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.55);
     }
 
+
+    /* Subtle offline / aged-data STALE badge (pointer-events: none) */
+    #stale-badge {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: rgba(24, 18, 8, 0.78);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    #stale-badge.visible { display: inline-flex; }
+    #stale-badge .stale-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    /* Warm evening dim overlay (sunset -> 2:00 AM, pointer-events: none) */
+    #evening-warm-dim {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(46, 20, 4, 0.94), rgba(24, 10, 2, 0.98));
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: opacity 0.8s ease;
+    }
+
   </style>
 </head>
 <body class="theme-dark">
   <div id="dial-scaler">
     <main id="dial-frame" role="application" aria-label="Auburn GA Round Weather Dashboard">
+      <div id="stale-badge" aria-hidden="true"><span class="stale-dot"></span><span id="stale-badge-text">STALE</span></div>
 
       <!-- ========================================================= -->
       <!-- VIEW 1: INSTRUMENT CLOCK, WIND COMPASS & AI BACKDROP      -->
@@ -4905,6 +4949,9 @@
       pendingNextView: null,
       randomQueue: [],
       lastAutoApp: null,
+      lastWeatherSuccessAt: 0,
+      weatherFetchFailed: false,
+      pageVersionTag: null,
       nwsAlerts: [],
       nwsTestMode: 0,
       nwsAlertIdx: 0,
@@ -5117,7 +5164,7 @@
           }
         }
         if (state.autoCycleEnabled) {
-          state.autoCycleSecLeft = CONFIG.autoCycleSec;
+          state.autoCycleSecLeft = getViewDwellSec(target);
         }
       }
       updateAutoCycleButtonUI();
@@ -5160,6 +5207,190 @@
       return next;
     }
 
+    const VIEW_DWELL_SEC = {
+      0: CONFIG.autoCycleSec, // Clock standalone (interlude uses CONFIG.clockInterludeSec = 5)
+      1: 105, // Live Weather Radar
+      2: 75,  // 7-Day Forecast Ring
+      3: 75,  // Air Quality & UV
+      4: 105, // Live Flight Radar
+      5: 105, // ISS & Star Chart
+      6: 105, // Space Weather & Quakes
+      7: 105, // 80s Local Radar
+      8: 50,  // Weather Pet Cat
+      9: 50,  // 8-Bit NES Weather
+      10: 75, // 3-Day Studio Ghibli Forecast
+      11: 50, // 16-Bit Zone Clock
+      12: 50, // PSX Cliff Castle
+    };
+
+    function getViewDwellSec(idx) {
+      return VIEW_DWELL_SEC[idx] ?? CONFIG.autoCycleSec;
+    }
+
+    const WEATHER_CACHE_KEY = "weatherStationCache_v1";
+
+    function saveWeatherCache(wxData, aqData) {
+      try {
+        const payload = {
+          locationKey: CONFIG.locationName,
+          savedAt: Date.now(),
+          data: wxData,
+          aq: aqData || state.airQuality || null,
+        };
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadWeatherCache() {
+      try {
+        const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+        if (!raw) return false;
+        const cached = JSON.parse(raw);
+        if (!cached || cached.locationKey !== CONFIG.locationName || !cached.data?.current) return false;
+        state.weather = cached.data;
+        if (cached.aq) state.airQuality = cached.aq;
+        state.lastWeatherSuccessAt = Number(cached.savedAt) || 0;
+        try { renderWeatherViews(); } catch (err) { console.error("Cached weather render error:", err); }
+        if (state.airQuality) {
+          try { renderAirQualityView(); } catch (err) { console.error("Cached AQ render error:", err); }
+        }
+        updateStaleBadge();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateStaleBadge() {
+      const badge = document.getElementById("stale-badge");
+      const txt = document.getElementById("stale-badge-text");
+      if (!badge || !txt) return;
+      const STALE_MS = 30 * 60 * 1000;
+      const ageMs = state.lastWeatherSuccessAt > 0 ? Date.now() - state.lastWeatherSuccessAt : Infinity;
+      const isStale = state.weatherFetchFailed || ageMs >= STALE_MS;
+      if (!isStale) {
+        badge.classList.remove("visible");
+        return;
+      }
+      if (Number.isFinite(ageMs) && ageMs >= 60 * 1000) {
+        const mins = Math.floor(ageMs / 60000);
+        txt.textContent = mins >= 60 ? `${Math.floor(mins / 60)}H STALE` : `${mins}M STALE`;
+      } else {
+        txt.textContent = "STALE";
+      }
+      badge.classList.add("visible");
+    }
+
+    function computeEveningWarmDimOpacity(nowDate) {
+      const now = nowDate || new Date();
+      const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      let sunsetMin = 19 * 60; // fallback 19:00
+      const ssStr = state.weather?.daily?.sunset?.[0];
+      if (ssStr) {
+        const ss = new Date(ssStr);
+        if (!Number.isNaN(ss.getTime())) {
+          sunsetMin = ss.getHours() * 60 + ss.getMinutes();
+        }
+      }
+      const endMin = 2 * 60; // 02:00 AM local time
+      const rampMin = 45;
+      const maxOpacity = 0.32;
+
+      if (mins >= sunsetMin) {
+        const elapsed = mins - sunsetMin;
+        if (elapsed < rampMin) {
+          return Number((maxOpacity * (elapsed / rampMin)).toFixed(3));
+        }
+        return maxOpacity;
+      }
+      if (mins < endMin) {
+        return maxOpacity;
+      }
+      return 0;
+    }
+
+    function updateEveningWarmDim(nowDate) {
+      const el = document.getElementById("evening-warm-dim");
+      if (!el) return;
+      el.style.opacity = String(computeEveningWarmDimOpacity(nowDate));
+    }
+
+    function hasOpenModalOrDrawer() {
+      const ids = ["mode-drawer", "display-modal", "nws-modal"];
+      return ids.some((id) => {
+        const el = document.getElementById(id);
+        return el && (el.classList.contains("open") || el.classList.contains("active"));
+      });
+    }
+
+    function startAutoReloadPoller() {
+      try {
+        const proto = window.location?.protocol || "";
+        if (proto !== "http:" && proto !== "https:") return;
+        const pollUrl = String(window.location.href || "").split("#")[0];
+        if (!pollUrl) return;
+        const check = async () => {
+          try {
+            const res = await fetch(pollUrl, { method: "HEAD", cache: "no-store" });
+            if (!res || !res.ok || !res.headers) return;
+            const tag = res.headers.get("etag") || res.headers.get("last-modified") || "";
+            if (!tag) return;
+            if (!state.pageVersionTag) {
+              state.pageVersionTag = tag;
+            } else if (state.pageVersionTag !== tag && !hasOpenModalOrDrawer()) {
+              window.location.reload();
+            }
+          } catch (e) {}
+        };
+        check();
+        setInterval(check, 15 * 60 * 1000);
+      } catch (e) {}
+    }
+
+    function initDoubleTapSkip() {
+      const dial = document.getElementById("dial-frame");
+      if (!dial) return;
+      const IGNORE_SELECTOR =
+        "button, a, input, select, textarea, label, [role='button'], .modal-overlay, #mode-drawer, #mode-grab-bar, #pet-lcd-stage, #radar-map, #crt-radar-map, #atc-live-embed-wrap, #curved-nav-shell, #display-modal, #nws-modal";
+      let lastTapTime = 0;
+      let lastTapX = 0;
+      let lastTapY = 0;
+
+      const handleTap = (x, y, targetEl) => {
+        if (hasOpenModalOrDrawer()) return;
+        if (targetEl && typeof targetEl.closest === "function" && targetEl.closest(IGNORE_SELECTOR)) {
+          lastTapTime = 0;
+          return;
+        }
+        const now = Date.now();
+        const dist = Math.hypot(x - lastTapX, y - lastTapY);
+        if (now - lastTapTime <= 320 && dist < 28) {
+          lastTapTime = 0;
+          const next = getNextRandomApp();
+          state.pendingNextView = null;
+          state.autoCycleSecLeft = getViewDwellSec(next);
+          switchView(next, false);
+          if (typeof showToast === "function") showToast("SKIPPED → RANDOM");
+        } else {
+          lastTapTime = now;
+          lastTapX = x;
+          lastTapY = y;
+        }
+      };
+
+      dial.addEventListener("touchend", (e) => {
+        const t = e.changedTouches?.[0];
+        if (!t) return;
+        handleTap(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+
+      dial.addEventListener("click", (e) => {
+        // Skip synthetic duplicate clicks on touch devices
+        if (Date.now() - lastTapTime < 40 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 6) return;
+        handleTap(e.clientX, e.clientY, e.target);
+      });
+    }
+
     function startAutoCycleTimer() {
       stopAutoCycleTimer();
       state.pendingNextView = null;
@@ -5169,7 +5400,7 @@
           state.randomQueue = state.randomQueue.filter((i) => i !== state.currentView);
         }
       }
-      state.autoCycleSecLeft = CONFIG.autoCycleSec;
+      state.autoCycleSecLeft = getViewDwellSec(state.currentView);
       state.autoCycleTimer = setInterval(() => {
         if (!state.autoCycleEnabled) return;
         state.autoCycleSecLeft -= 1;
@@ -5177,11 +5408,11 @@
           if (state.pendingNextView !== null) {
             const next = state.pendingNextView;
             state.pendingNextView = null;
-            state.autoCycleSecLeft = CONFIG.autoCycleSec;
+            state.autoCycleSecLeft = getViewDwellSec(next);
             switchView(next, false);
           } else if (state.currentView === 0) {
             const next = getNextRandomApp();
-            state.autoCycleSecLeft = CONFIG.autoCycleSec;
+            state.autoCycleSecLeft = getViewDwellSec(next);
             switchView(next, false);
           } else {
             state.pendingNextView = getNextRandomApp();
@@ -5247,6 +5478,8 @@
       try { updateDaylightArc(now); } catch (err) { console.error("DaylightArc error:", err); }
       try { updateNightDimmer(); } catch (err) { console.error("NightDimmer error:", err); }
       try { updateNightstandOverlay(); } catch (err) { console.error("Nightstand error:", err); }
+      try { updateEveningWarmDim(now); } catch (err) { console.error("EveningWarmDim error:", err); }
+      if (now.getSeconds() === 0) { try { updateStaleBadge(); } catch (err) {} }
     }
 
     function updateDaylightArc(now) {
@@ -5554,15 +5787,24 @@
 
       try {
         const [wxRes, aqRes] = await Promise.all([fetch(wxUrl), fetch(aqUrl)]);
-        if (wxRes.ok) {
-          state.weather = await wxRes.json();
-          renderWeatherViews();
-        }
         if (aqRes.ok) {
           state.airQuality = await aqRes.json();
           renderAirQualityView();
         }
+        if (wxRes.ok) {
+          state.weather = await wxRes.json();
+          state.lastWeatherSuccessAt = Date.now();
+          state.weatherFetchFailed = false;
+          saveWeatherCache(state.weather, state.airQuality);
+          renderWeatherViews();
+          try { updateEveningWarmDim(); } catch (err) {}
+        } else {
+          state.weatherFetchFailed = true;
+        }
+        updateStaleBadge();
       } catch (err) {
+        state.weatherFetchFailed = true;
+        updateStaleBadge();
         console.warn("Weather fetch error:", err);
       }
     }
@@ -7661,7 +7903,10 @@
 
       try { initRadarMap(); } catch (err) { console.error("initRadarMap error:", err); }
       try { buildCrtAzimuthTicks(); } catch (err) { console.error("buildCrtAzimuthTicks error:", err); }
+      try { loadWeatherCache(); } catch (err) { console.error("loadWeatherCache error:", err); }
       try { fetchWeatherAndAQ(); } catch (err) { console.error("fetchWeatherAndAQ error:", err); }
+      try { startAutoReloadPoller(); } catch (err) { console.error("autoReload error:", err); }
+      try { initDoubleTapSkip(); } catch (err) { console.error("doubleTap error:", err); }
       try { fetchNwsAlerts(); } catch (err) { console.error("fetchNwsAlerts error:", err); }
       setInterval(fetchWeatherAndAQ, CONFIG.weatherRefreshMs);
       setInterval(fetchRainViewerFrames, CONFIG.radarRefreshMs);
@@ -8032,6 +8277,7 @@
   </script>
 
   <!-- 8:00 AM to 9:00 AM Gradual Brightness Fade-In (1 Hour) -->
+  <div id="evening-warm-dim" aria-hidden="true"></div>
   <div id="morning-fade" style="
     position: fixed;
     inset: 0;
