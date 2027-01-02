@@ -1016,6 +1016,47 @@
       text-transform: uppercase;
     }
 
+    /* Night mode (sunset -> sunrise): cleanly invert monochrome olive LCD palette */
+    #view-9.pet-night-mode {
+      background: radial-gradient(circle at 46% 42%, #1e2b19 0%, #141e11 100%);
+      color: #c6d3b4;
+    }
+
+    #view-9.pet-night-mode::after {
+      background-image:
+        linear-gradient(to right, rgba(198, 211, 180, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(198, 211, 180, 0.08) 1px, transparent 1px);
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.35);
+    }
+
+    #view-9.pet-night-mode .pet-lcd-topbar {
+      border-bottom-color: #c6d3b4;
+      color: #c6d3b4;
+    }
+
+    #view-9.pet-night-mode .pet-lcd-bottombar {
+      border-top-color: #c6d3b4;
+    }
+
+    #view-9.pet-night-mode #pet-temp-big,
+    #view-9.pet-night-mode #pet-cond-label,
+    #view-9.pet-night-mode #pet-mood-hearts {
+      color: #c6d3b4;
+    }
+
+    #view-9.pet-night-mode .pet-quip-strip {
+      background: #c6d3b4;
+      color: #1e2b19;
+    }
+
+    #view-9.pet-night-mode #pet-scene-svg [fill="#1e2b19"]:not(.pet-inner-cut) {
+      fill: #c6d3b4;
+    }
+
+    #view-9.pet-night-mode #pet-scene-svg .pet-inner-cut {
+      fill: #1e2b19;
+    }
+
     /* Pixel animations (pausable when #view-9 is hidden) */
     .pet-anim-bob {
       animation: petIdleBob 1.3s steps(2, end) infinite;
@@ -5733,6 +5774,39 @@
       el.style.opacity = String(computeEveningWarmDimOpacity(nowDate));
     }
 
+    function isTamagotchiNight(nowDate) {
+      const now = nowDate || new Date();
+      const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      let sunriseMin = 7 * 60;  // fallback 07:00
+      let sunsetMin = 18 * 60;  // fallback 18:00
+      const srStr = state.weather?.daily?.sunrise?.[0];
+      const ssStr = state.weather?.daily?.sunset?.[0];
+      if (srStr) {
+        const sr = new Date(srStr);
+        if (!Number.isNaN(sr.getTime())) {
+          sunriseMin = sr.getHours() * 60 + sr.getMinutes();
+        }
+      }
+      if (ssStr) {
+        const ss = new Date(ssStr);
+        if (!Number.isNaN(ss.getTime())) {
+          sunsetMin = ss.getHours() * 60 + ss.getMinutes();
+        }
+      }
+      return mins >= sunsetMin || mins < sunriseMin;
+    }
+
+    function updateTamagotchiNightMode(nowDate) {
+      const view = document.getElementById("view-9");
+      if (!view) return;
+      const isNight = isTamagotchiNight(nowDate);
+      view.classList.toggle("pet-night-mode", isNight);
+      const cutFill = isNight ? "#1e2b19" : "#c6d3b4";
+      view.querySelectorAll(".pet-inner-cut").forEach((el) => {
+        el.setAttribute("fill", cutFill);
+      });
+    }
+
     function hasOpenModalOrDrawer() {
       const ids = ["mode-drawer", "display-modal", "nws-modal"];
       return ids.some((id) => {
@@ -5899,6 +5973,7 @@
       try { updateNightDimmer(); } catch (err) { console.error("NightDimmer error:", err); }
       try { updateNightstandOverlay(); } catch (err) { console.error("Nightstand error:", err); }
       try { updateEveningWarmDim(now); } catch (err) { console.error("EveningWarmDim error:", err); }
+      try { updateTamagotchiNightMode(now); } catch (err) { console.error("TamagotchiNightMode error:", err); }
       if (now.getSeconds() === 0) { try { updateStaleBadge(); } catch (err) {} }
     }
 
@@ -6218,6 +6293,7 @@
           saveWeatherCache(state.weather, state.airQuality);
           renderWeatherViews();
           try { updateEveningWarmDim(); } catch (err) {}
+          try { updateTamagotchiNightMode(); } catch (err) {}
         } else {
           state.weatherFetchFailed = true;
         }
@@ -6974,10 +7050,8 @@
       else if (isCloudy) quip = "CHILL CLOUDS";
       setText("pet-quip", quip);
 
-      // Keep inner eye/ear cutouts matched to classic greenish-gray LCD tint
-      document.querySelectorAll("#view-9 .pet-inner-cut").forEach((el) => {
-        el.setAttribute("fill", "#c6d3b4");
-      });
+      // Sync LCD light/dark palette and inner cutouts with sunrise/sunset night mode
+      updateTamagotchiNightMode();
     }
 
     function boopWeatherPet() {
