@@ -677,17 +677,39 @@
     }
 
     /* Live ADS-B Iframe: Full-Circle Display */
+    #fun-0 {
+      background-color: #0b0f14;
+    }
+
     #atc-live-embed-wrap {
       position: absolute;
       inset: 0;
       border-radius: 50%;
       overflow: hidden;
+      background-color: #0b0f14;
     }
 
     #atc-live-embed-wrap iframe {
       width: 100%;
       height: 100%;
       border: 0;
+      background-color: #0b0f14;
+      color-scheme: dark;
+      opacity: 0;
+      transition: opacity 0.35s ease, filter 0.35s ease;
+    }
+
+    #atc-live-embed-wrap iframe.atc-loaded {
+      opacity: 1;
+    }
+
+    /* Flight radar night mode (6:00 PM - 6:00 AM): paired with tar1090 native mapDim */
+    #atc-live-embed-wrap.atc-night-mode iframe.atc-loaded {
+      filter: brightness(0.9) contrast(1.08);
+    }
+
+    #atc-live-embed-wrap.atc-night-mode #atc-embed-vignette {
+      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.92) !important;
     }
 
     .atc-pill-btn {
@@ -1442,6 +1464,21 @@
     /* ========================================================= */
     /* NES WORLD LIFE: ANIMALS & RARE EVENTS ANIMATIONS          */
     /* ========================================================= */
+    /* NES cottage door animation & cozy indoor animal silhouettes */
+    #nes-door-leaf {
+      transform-origin: 72px 103px;
+      transition: transform 0.55s steps(4, end);
+    }
+
+    #nes-door-leaf.door-open {
+      transform: scaleX(0.32) skewY(6deg);
+    }
+
+    #nes-door-interior,
+    #nes-indoor-animals {
+      transition: opacity 0.4s ease;
+    }
+
     .nes-life-layer {
       opacity: 0;
       pointer-events: none;
@@ -1666,6 +1703,23 @@
         radial-gradient(circle at 50% 44%, transparent 56%, rgba(28, 36, 48, 0.24) 88%, rgba(16, 22, 32, 0.52) 100%);
       box-shadow: inset 0 0 40px rgba(255, 248, 225, 0.16);
       z-index: 6;
+    }
+
+    .ghibli-scene-layer {
+      transition: opacity 1.1s ease;
+    }
+
+    @keyframes ghibliTrainGlide {
+      0% { transform: translateX(-160px); }
+      100% { transform: translateX(780px); }
+    }
+
+    .ghibli-train-move {
+      animation: ghibliTrainGlide 24s linear infinite;
+    }
+
+    #view-11:not(.active) .ghibli-train-move {
+      animation-play-state: paused;
     }
 
     .ghibli-top-hud {
@@ -2109,6 +2163,73 @@
     .ff-snowflake-b { animation: ff-snow-fall 9s linear 3s infinite; }
     #ff-lightning-bolt, #ff-flash-rect { animation: ff-lightning-flash 6.5s ease-in-out infinite; }
     .ff-wind-streak { animation: ff-wind-sweep 2.8s linear infinite; }
+    /* Crystal Vista ambient life animations */
+    @keyframes ffBoatBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1.2deg); }
+    }
+    @keyframes ffFishLeap {
+      0% { transform: translate(0, 14px) rotate(-35deg); opacity: 0; }
+      18% { opacity: 1; }
+      50% { transform: translate(28px, -28px) rotate(10deg); opacity: 1; }
+      85% { transform: translate(56px, 12px) rotate(52deg); opacity: 0.9; }
+      100% { transform: translate(60px, 18px) rotate(60deg); opacity: 0; }
+    }
+    @keyframes ffSplashRing {
+      0%, 100% { transform: scale(0.4); opacity: 0; }
+      30% { transform: scale(0.8); opacity: 0.85; }
+      80% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes ffBirdsGlide {
+      0% { transform: translateX(-110px) translateY(0px); opacity: 0; }
+      10% { opacity: 0.85; }
+      50% { transform: translateX(360px) translateY(-16px); opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translateX(820px) translateY(-6px); opacity: 0; }
+    }
+    @keyframes ffSparkleTwinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.7); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    .ff-ambient-layer {
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .ff-ambient-layer.ff-amb-on {
+      opacity: 1;
+    }
+    #ff-amb-fisher.ff-amb-on .ff-fisher-bob {
+      animation: ffBoatBob 3.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #ff-amb-fish.ff-amb-on .ff-fish-arc {
+      animation: ffFishLeap 1.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #ff-amb-fish.ff-amb-on .ff-fish-splash {
+      animation: ffSplashRing 1.8s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #ff-amb-birds.ff-amb-on {
+      animation: ffBirdsGlide 14s linear forwards;
+    }
+    #ff-amb-sparkles.ff-amb-on circle {
+      animation: ffSparkleTwinkle 2.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #view-12:not(.active) .ff-fisher-bob,
+    #view-12:not(.active) .ff-fish-arc,
+    #view-12:not(.active) .ff-fish-splash,
+    #view-12:not(.active) #ff-amb-birds,
+    #view-12:not(.active) #ff-amb-sparkles circle {
+      animation-play-state: paused !important;
+    }
+
     .ff-ripple { transform-origin: center; transform-box: fill-box; animation: ff-ripple 4s ease-in-out infinite; }
     .ff-grass-tuft { transform-origin: bottom center; transform-box: fill-box; animation: ff-meadow-sway 3.6s ease-in-out infinite; }
 
@@ -2507,6 +2628,48 @@
     }
 
     #psx-clouds-layer { animation: psx-cloud-drift 28s ease-in-out infinite alternate; }
+    /* Animated ocean tides lapping around the cliff base */
+    @keyframes psxTideBack {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(6px, -3.5px); }
+    }
+    @keyframes psxTideMid {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-7px, -4.5px); }
+    }
+    @keyframes psxTideFore {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(5px, -5.5px); }
+    }
+    @keyframes psxFoamSurge {
+      0%, 100% { transform: translateX(0px) scaleX(0.88); opacity: 0.35; }
+      50% { transform: translateX(2px) scaleX(1.12); opacity: 0.9; }
+    }
+
+    #psx-tide-back {
+      animation: psxTideBack 6.5s ease-in-out infinite;
+    }
+    #psx-tide-mid {
+      animation: psxTideMid 5.4s ease-in-out infinite;
+    }
+    #psx-tide-fore {
+      animation: psxTideFore 4.6s ease-in-out infinite;
+    }
+    .psx-foam-ring {
+      animation: psxFoamSurge 4.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .psx-foam-ring-b {
+      animation-delay: -2.1s;
+    }
+    #view-13:not(.active) #psx-tide-back,
+    #view-13:not(.active) #psx-tide-mid,
+    #view-13:not(.active) #psx-tide-fore,
+    #view-13:not(.active) .psx-foam-ring {
+      animation-play-state: paused !important;
+    }
+
     #psx-fog-layer { animation: psx-fog-drift 12s ease-in-out infinite; }
     .p-flag {
       transform-box: fill-box;
@@ -2940,6 +3103,401 @@
       box-shadow: 0 0 0 3px rgba(134, 158, 128, 0.5);
     }
 
+
+    /* ========================================================= */
+    /* VIEW 11: GAME BOY TRAIL SIDE-SCROLLER (#view-15)          */
+    /* ========================================================= */
+    #view-15 {
+      background: #9bbc0f;
+      font-family: "VT323", "JetBrains Mono", ui-monospace, monospace;
+      color: #0f380f;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #view-15::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(15, 56, 15, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 56, 15, 0.09) 1px, transparent 1px);
+      background-size: 4px 4px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 44px rgba(15, 56, 15, 0.28);
+      z-index: 6;
+    }
+
+    #gb-canvas {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 720px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      z-index: 1;
+    }
+
+    .gb-hud-top {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .gb-eyebrow {
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: #0f380f;
+      color: #9bbc0f;
+      padding: 1px 12px;
+      line-height: 1.1;
+      border-radius: 2px;
+    }
+
+    .gb-clock {
+      font-size: 74px;
+      line-height: 0.88;
+      letter-spacing: 0.04em;
+      color: #0f380f;
+      margin-top: 2px;
+      text-shadow: 2px 2px 0 rgba(155, 188, 15, 0.65);
+    }
+
+    .gb-hud-bottom {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 452px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 56, 15, 0.92);
+      color: #9bbc0f;
+      border: 3px solid #306230;
+      padding: 6px 14px;
+      font-size: 28px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    #view-15.gb-night {
+      background: #0f380f;
+      color: #9bbc0f;
+    }
+
+    #view-15.gb-night .gb-eyebrow {
+      background: #8bac0f;
+      color: #0f380f;
+    }
+
+    #view-15.gb-night .gb-clock {
+      color: #9bbc0f;
+      text-shadow: 2px 2px 0 rgba(15, 56, 15, 0.85);
+    }
+
+    #view-15.gb-night .gb-hud-bottom {
+      background: rgba(15, 56, 15, 0.95);
+      border-color: #8bac0f;
+      color: #9bbc0f;
+    }
+
+    .gb-mode-tile {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #9bbc0f 0%, #8bac0f 100%);
+      border: 3px solid #0f380f;
+      box-shadow: 4px 4px 0 #0f380f;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .gb-mode-tile:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #0f380f;
+    }
+
+    .gb-mode-tile.active-mode {
+      border-color: #f8d820;
+      box-shadow: 0 0 16px rgba(248, 216, 32, 0.4), 4px 4px 0 #0f380f;
+    }
+
+    /* ========================================================= */
+    /* VIEW 12: 1960s B&W TV BROADCAST FORECAST (#view-16)       */
+    /* ========================================================= */
+    #view-16 {
+      background: radial-gradient(circle at 50% 42%, #3a3a37 0%, #232321 62%, #111110 100%);
+      font-family: "Oswald", "Impact", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      color: #f0eee6;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* Subtle CRT scanlines + film vignette + grain */
+    #view-16::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 1px,
+          rgba(0, 0, 0, 0.14) 2px,
+          rgba(0, 0, 0, 0.14) 3px
+        );
+      z-index: 6;
+    }
+
+    #view-16::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      box-shadow: inset 0 0 88px rgba(0, 0, 0, 0.78), inset 0 0 22px rgba(240, 238, 230, 0.08);
+      z-index: 7;
+    }
+
+    #tv60-map-bg {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 720px;
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tv60-shell {
+      position: relative;
+      z-index: 3;
+      width: 720px;
+      height: 720px;
+      padding: 66px 78px 88px 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tv60-header {
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 3px solid #e8e6dc;
+      border-bottom: 3px solid #e8e6dc;
+      padding: 6px 12px;
+      background: rgba(18, 18, 17, 0.72);
+    }
+
+    .tv60-bug {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tv60-ch {
+      background: #f0eee6;
+      color: #181817;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      line-height: 1.05;
+      border-radius: 2px;
+    }
+
+    .tv60-edition {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d8d5c9;
+    }
+
+    .tv60-time-box {
+      text-align: right;
+      line-height: 1.05;
+    }
+
+    .tv60-clock {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f4f2eb;
+    }
+
+    .tv60-date {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b9b6aa;
+    }
+
+    .tv60-main {
+      width: 100%;
+      max-width: 492px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 8px;
+    }
+
+    .tv60-icon-wrap {
+      width: 138px;
+      height: 138px;
+      border: 3px solid #e8e6dc;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 238, 230, 0.12) 0%, rgba(16, 16, 15, 0.65) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(240, 238, 230, 0.12);
+    }
+
+    .tv60-readout {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .tv60-temp-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 0.9;
+    }
+
+    .tv60-temp {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #f7f5ee;
+      text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .tv60-cond {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e4e1d6;
+      margin-top: 2px;
+    }
+
+    .tv60-stats-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cfccc0;
+    }
+
+    .tv60-outlook {
+      width: 100%;
+      max-width: 486px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #161615;
+      background: #e8e6dc;
+      padding: 6px 14px;
+      border: 2px solid #f7f5ee;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    .tv60-forecast-strip {
+      width: 100%;
+      max-width: 472px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tv60-fcard {
+      border: 2px solid #cfccc0;
+      background: rgba(18, 18, 17, 0.78);
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tv60-fcard-day {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e8e6dc;
+    }
+
+    .tv60-fcard-cond {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7b4a8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .tv60-fcard-temps {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f7f5ee;
+      line-height: 1.05;
+    }
+
+    .tv60-mode-tile {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #32322f 0%, #191918 100%);
+      border: 3px solid #e8e6dc;
+      box-shadow: 4px 4px 0 #090908;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .tv60-mode-tile:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #090908;
+    }
+
+    .tv60-mode-tile.active-mode {
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(240, 238, 230, 0.35), 4px 4px 0 #090908;
+    }
   </style>
 </head>
 <body class="theme-dark">
@@ -3094,82 +3652,17 @@
         </div>
       </section>
 
-<!-- ========================================================= -->
-      <!-- VIEW 5: AIR QUALITY & UV INDEX GAUGE                      -->
-      <!-- ========================================================= -->
-      <section id="view-4" class="view-panel" aria-label="Air Quality and UV Index">
-        <svg id="aq-bezel-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 720 720" aria-hidden="true">
-          <path id="aqi-arc-bg" d="" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="14" stroke-linecap="round" />
-          <path id="aqi-arc-fill" d="" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round" />
-
-          <path id="uv-arc-bg" d="" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="14" stroke-linecap="round" />
-          <path id="uv-arc-fill" d="" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" />
-
-          <text x="115" y="138" fill="var(--text-muted)" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">300</text>
-          <text x="585" y="138" fill="var(--text-muted)" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">11+</text>
-        </svg>
-
-        <div class="relative z-10 w-full h-full flex items-center justify-center">
-          <div class="absolute top-[52px] left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
-            <div class="font-mono-num text-base font-bold tracking-[0.18em] uppercase" style="color: var(--accent);">Air Quality &amp; UV</div>
-            <div class="text-sm text-slate-300 mt-0.5">Atmospheric &amp; Comfort Gauges</div>
-          </div>
-
-          <div class="grid grid-cols-2 grid-rows-2 gap-4 w-[420px] h-[406px] mt-2">
-            <div class="stat-card w-full h-full p-4 flex flex-col items-center justify-center text-center">
-              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300">US AQI</span>
-              <span id="aq-aqi-val" class="font-mono-num text-6xl font-bold text-emerald-400 my-1 leading-none">--</span>
-              <span id="aq-aqi-cat" class="font-mono-num text-sm font-bold tracking-wider uppercase text-emerald-300">GOOD</span>
-              <span id="aq-pm25" class="font-mono-num text-xs text-slate-300 mt-1.5">PM2.5 -- &mu;g/m&sup3;</span>
-            </div>
-
-            <div class="stat-card w-full h-full p-4 flex flex-col items-center justify-center text-center">
-              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300">UV Index</span>
-              <span id="aq-uv-val" class="font-mono-num text-6xl font-bold text-amber-400 my-1 leading-none">--</span>
-              <span id="aq-uv-cat" class="font-mono-num text-sm font-bold tracking-wider uppercase text-amber-300">LOW</span>
-              <span id="aq-uv-peak" class="font-mono-num text-xs text-slate-300 mt-1.5">Peak Today --</span>
-            </div>
-
-            <div class="stat-card w-full h-full p-3 flex flex-col items-center justify-center text-center">
-              <svg width="166" height="94" viewBox="0 0 160 88" class="overflow-visible">
-                <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="11" stroke-linecap="round" />
-                <path id="dew-mini-arc" d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
-                <text id="aq-dew-val" x="80" y="62" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800" font-family="JetBrains Mono, monospace">--&deg;</text>
-                <text id="aq-dew-cat" x="80" y="82" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">--</text>
-              </svg>
-              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300 mt-2">Dew Point</span>
-            </div>
-
-            <div class="stat-card w-full h-full p-3 flex flex-col items-center justify-center text-center">
-              <svg width="166" height="94" viewBox="0 0 160 88" class="overflow-visible">
-                <path d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="11" stroke-linecap="round" />
-                <path id="feels-mini-arc" d="M 18 76 A 62 62 0 0 1 142 76" fill="none" stroke="#60a5fa" stroke-width="11" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
-                <text id="aq-feels-val" x="80" y="62" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800" font-family="JetBrains Mono, monospace">--&deg;</text>
-                <text id="aq-feels-diff" x="80" y="82" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">--</text>
-              </svg>
-              <span class="font-mono-num text-sm font-bold tracking-widest uppercase text-slate-300 mt-2">Feels Like</span>
-            </div>
-          </div>
-
-          <div class="hud-pill absolute bottom-[92px] left-1/2 -translate-x-1/2 px-5 py-2 flex items-center gap-2.5 shadow-lg whitespace-nowrap">
-            <span id="pollen-dot" class="w-3 h-3 rounded-full bg-emerald-400"></span>
-            <span class="font-mono-num text-xs font-bold tracking-widest uppercase text-slate-300">GA POLLEN</span>
-            <span id="aq-pollen-level" class="font-mono-num text-sm font-bold text-emerald-300">LOW</span>
-            <div class="h-3.5 w-px bg-slate-700"></div>
-            <span id="aq-pollen-detail" class="font-mono-num text-xs font-semibold text-slate-200">Tree • Grass • Mold</span>
-          </div>
-        </div>
-      </section>
 
       <!-- ========================================================= -->
       <!-- FUN APP 1: LIVE RADAR FLIGHT TRACKER (ADS-B ATC SCOPE)    -->
       <!-- ========================================================= -->
       <section id="fun-0" class="view-panel" aria-label="Live Radar Flight Tracker">
-        <div id="atc-live-embed-wrap" class="z-10 bg-black">
+        <div id="atc-live-embed-wrap" class="z-10" style="background-color:#0b0f14;">
           <iframe
             id="atc-live-iframe"
             title="Live ADS-B Flight Radar"
             class="w-full h-full border-0"
+            style="background-color:#0b0f14; color-scheme:dark;"
             src="about:blank"
             allow="fullscreen"
             referrerpolicy="no-referrer"
@@ -3304,74 +3797,6 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- FUN APP 3: SPACE WEATHER & GLOBAL QUAKE MONITOR           -->
-      <!-- ========================================================= -->
-      <section id="fun-2" class="view-panel" aria-label="Space Weather and Global Quake Monitor">
-        <div id="space-aurora-glow" aria-hidden="true"></div>
-
-        <svg id="space-dial-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 720 720" aria-hidden="true">
-          <defs>
-            <radialGradient id="quakeBgGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#0a1626" />
-              <stop offset="72%" stop-color="#050b14" />
-              <stop offset="100%" stop-color="#02050a" />
-            </radialGradient>
-          </defs>
-          <circle cx="360" cy="360" r="360" fill="url(#quakeBgGrad)" />
-
-          <circle cx="360" cy="360" r="68" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1" stroke-dasharray="3 5" />
-          <circle cx="360" cy="360" r="136" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1" stroke-dasharray="4 6" />
-          <circle cx="360" cy="360" r="204" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1" stroke-dasharray="4 6" />
-          <circle cx="360" cy="360" r="272" fill="none" stroke="rgba(148,163,184,0.26)" stroke-width="1.4" />
-          <line x1="360" y1="88" x2="360" y2="632" stroke="rgba(148,163,184,0.1)" stroke-width="1" />
-          <line x1="88" y1="360" x2="632" y2="360" stroke="rgba(148,163,184,0.1)" stroke-width="1" />
-
-          <g id="quake-world-continents"></g>
-
-          <circle cx="360" cy="360" r="5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5" />
-          <text id="quake-home-lbl" x="360" y="376" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">AUBURN</text>
-
-          <path id="kp-arc-bg" d="" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="12" stroke-linecap="round" />
-          <path id="kp-arc-fill" d="" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round" />
-          <text x="58" y="352" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">KP</text>
-          <text id="kp-arc-val" x="58" y="368" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="800" font-family="JetBrains Mono, monospace">--</text>
-
-          <path id="sw-arc-bg" d="" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="12" stroke-linecap="round" />
-          <path id="sw-arc-fill" d="" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" />
-          <text x="662" y="352" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">WIND</text>
-          <text id="sw-arc-val" x="662" y="368" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">--</text>
-        </svg>
-
-        <div id="quake-pins-layer" class="absolute inset-0 z-20"></div>
-
-        <div class="hud-pill absolute top-[38px] left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 flex items-center gap-2.5 shadow-xl whitespace-nowrap">
-          <span id="aurora-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span id="space-aurora-label" class="font-mono-num text-[11px] font-bold tracking-widest uppercase text-emerald-300">AURORA: QUIET (KP --)</span>
-          <div class="h-3.5 w-px bg-slate-700"></div>
-          <span id="space-quake-count" class="font-mono-num text-[11px] font-bold text-white">-- QUAKES</span>
-        </div>
-
-        <div class="stat-card absolute bottom-[84px] left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 w-[410px] shadow-2xl flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span id="quake-sel-mag" class="font-mono-num text-sm font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300">M--</span>
-              <span id="quake-sel-time" class="font-mono-num text-[10px] text-slate-400">TAP ANY PIN</span>
-            </div>
-            <div id="quake-sel-place" class="text-xs font-semibold text-white mt-1 truncate">Loading USGS M4.0+ global quakes...</div>
-          </div>
-          <div class="flex items-center gap-3 shrink-0 text-right">
-            <div>
-              <div class="font-mono-num text-[9px] text-slate-400">DEPTH</div>
-              <div id="quake-sel-depth" class="font-mono-num text-xs font-bold text-cyan-300">-- km</div>
-            </div>
-            <div>
-              <div class="font-mono-num text-[9px] text-slate-400">DIST</div>
-              <div id="quake-sel-dist" class="font-mono-num text-xs font-bold text-slate-200">-- mi</div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- ========================================================= -->
       <!-- VIEW 9: 1980s WEATHERSTAR / TWC LOCAL RADAR               -->
@@ -3977,10 +4402,14 @@
               <rect x="56" y="82" width="40" height="2" fill="#e0f2fe" />
               <rect x="52" y="86" width="48" height="2" fill="#fcfcfc" />
             </g>
-            <!-- Wooden Door -->
-            <rect x="72" y="97" width="8" height="13" fill="#583010" />
-            <rect x="78" y="103" width="1" height="2" fill="#f8d820" />
-            <!-- Windows (Dark by Day / Glowing Yellow at Night, Rain, Storm) -->
+            <!-- Warm Interior Doorway (visible when door opens in bad weather) -->
+            <rect id="nes-door-interior" x="72" y="97" width="8" height="13" fill="#f8d820" style="display:none;" />
+            <!-- Wooden Door (swings open to let animals shelter inside) -->
+            <g id="nes-door-leaf">
+              <rect x="72" y="97" width="8" height="13" fill="#583010" />
+              <rect x="78" y="103" width="1" height="2" fill="#f8d820" />
+            </g>
+            <!-- Windows (Dark by Day / Glowing Yellow at Night, Rain, Storm, Snow) -->
             <g id="nes-cottage-windows">
               <rect x="61" y="94" width="7" height="7" fill="#1a2038" class="nes-win-pane" />
               <rect x="64" y="94" width="1" height="7" fill="#383848" />
@@ -3988,6 +4417,23 @@
               <rect x="84" y="94" width="7" height="7" fill="#1a2038" class="nes-win-pane" />
               <rect x="87" y="94" width="1" height="7" fill="#383848" />
               <rect x="84" y="97" width="7" height="1" fill="#383848" />
+            </g>
+            <!-- Cozy dark animal silhouettes sheltering indoors during bad weather -->
+            <g id="nes-indoor-animals" style="display:none;">
+              <!-- Sitting cat silhouette in left window -->
+              <rect x="62" y="97" width="1" height="1" fill="#1c1410" />
+              <rect x="65" y="97" width="1" height="1" fill="#1c1410" />
+              <rect x="62" y="98" width="4" height="3" fill="#1c1410" />
+              <rect x="66" y="99" width="1" height="2" fill="#1c1410" />
+              <!-- Bunny silhouette in right window -->
+              <rect x="86" y="95" width="1" height="2" fill="#1c1410" />
+              <rect x="88" y="95" width="1" height="2" fill="#1c1410" />
+              <rect x="85" y="97" width="5" height="4" fill="#1c1410" />
+              <!-- Fox silhouette peeking safely out the open warm doorway -->
+              <rect x="74" y="103" width="1" height="1" fill="#1c1410" />
+              <rect x="77" y="103" width="1" height="1" fill="#1c1410" />
+              <rect x="74" y="104" width="4" height="3" fill="#1c1410" />
+              <rect x="73" y="107" width="6" height="3" fill="#1c1410" />
             </g>
           </g>
 
@@ -4198,6 +4644,8 @@
           <!-- Mid Meadow Hill -->
           <path d="M 0 386 Q 190 338 390 380 Q 560 416 720 358 L 720 720 L 0 720 Z" fill="url(#ghibliHillMid)" />
 
+          <!-- SCENE 0: PASTORAL HILLS & WINDMILL -->
+          <g id="ghibli-scene-0" class="ghibli-scene-layer" style="opacity: 1;">
           <!-- Distant Wooden Windmill (Right Ridge) -->
           <g id="ghibli-windmill" transform="translate(0, -80)">
             <path d="M 475 452 L 481 392 L 491 392 L 497 452 Z" fill="#7c5c42" />
@@ -4234,6 +4682,165 @@
               <circle cx="292" cy="482" r="14" fill="#fde68a" opacity="0.32" />
               <circle cx="292" cy="482" r="3" fill="#fef08a" />
             </g>
+          </g>
+          </g>
+
+          <!-- SCENE 1: COASTAL TERRACOTTA TOWN & CLOCKTOWER -->
+          <g id="ghibli-scene-1" class="ghibli-scene-layer" style="opacity: 0; pointer-events: none;">
+            <!-- Shimmering Distant Harbor Bay -->
+            <path d="M 0 388 Q 210 374 420 392 Q 590 406 720 380 L 720 458 L 0 458 Z" fill="#4f9cc8" opacity="0.82" />
+            <ellipse cx="145" cy="408" rx="44" ry="4" fill="#e0f2fe" opacity="0.35" />
+            <ellipse cx="560" cy="414" rx="52" ry="4" fill="#e0f2fe" opacity="0.3" />
+            <!-- Tiny White Sailboat -->
+            <g transform="translate(520, 392)">
+              <polygon points="0,0 0,-18 14,-4" fill="#fffdf6" />
+              <path d="M -8 2 L 16 2 L 12 7 L -5 7 Z" fill="#6b442b" />
+            </g>
+            <!-- Terraced Hillside Houses (Left Cluster) -->
+            <rect x="132" y="348" width="54" height="58" fill="#f5e6cc" />
+            <polygon points="126,349 159,324 192,349" fill="#c95b43" />
+            <rect x="180" y="330" width="62" height="76" fill="#f2dfc4" />
+            <polygon points="174,332 211,304 248,332" fill="#b84a39" />
+            <rect x="236" y="352" width="56" height="58" fill="#ede0c8" />
+            <polygon points="230,354 264,330 298,354" fill="#d46b4e" />
+            <!-- Central Clocktower -->
+            <rect x="330" y="254" width="56" height="156" fill="#f6ead6" />
+            <rect x="330" y="254" width="14" height="156" fill="#dfd0b6" opacity="0.65" />
+            <polygon points="322,256 358,210 394,256" fill="#b34635" />
+            <circle cx="358" cy="286" r="14" fill="#fffdf6" stroke="#8a6c4e" stroke-width="2" />
+            <line x1="358" y1="286" x2="358" y2="276" stroke="#3b2f24" stroke-width="2" stroke-linecap="round" />
+            <line x1="358" y1="286" x2="365" y2="290" stroke="#3b2f24" stroke-width="2" stroke-linecap="round" />
+            <!-- Terraced Hillside Houses (Right Cluster) -->
+            <rect x="394" y="342" width="62" height="68" fill="#f4e4c8" />
+            <polygon points="388,344 425,318 462,344" fill="#c95b43" />
+            <rect x="450" y="360" width="56" height="52" fill="#e8d6b8" />
+            <polygon points="444,362 478,338 512,362" fill="#a84a3b" />
+            <!-- Warm Windows -->
+            <g class="ghibli-win">
+              <rect x="148" y="362" width="10" height="12" rx="1" fill="#fde68a" />
+              <rect x="166" y="362" width="10" height="12" rx="1" fill="#5d7288" />
+              <rect x="196" y="348" width="10" height="13" rx="1" fill="#fde68a" />
+              <rect x="218" y="348" width="10" height="13" rx="1" fill="#fde68a" />
+              <rect x="254" y="366" width="10" height="12" rx="1" fill="#5d7288" />
+              <rect x="352" y="324" width="12" height="18" rx="5" fill="#fde68a" />
+              <rect x="410" y="358" width="10" height="13" rx="1" fill="#fde68a" />
+              <rect x="432" y="358" width="10" height="13" rx="1" fill="#5d7288" />
+              <rect x="468" y="374" width="10" height="12" rx="1" fill="#fde68a" />
+            </g>
+            <!-- Cypress Trees -->
+            <ellipse cx="312" cy="378" rx="9" ry="28" fill="#2f5e42" />
+            <ellipse cx="520" cy="382" rx="8" ry="24" fill="#36694a" />
+          </g>
+
+          <!-- SCENE 2: LANTERN CANAL STREET -->
+          <g id="ghibli-scene-2" class="ghibli-scene-layer" style="opacity: 0; pointer-events: none;">
+            <!-- Timbered Townhouses Left -->
+            <rect x="92" y="294" width="110" height="150" fill="#e8d8be" />
+            <polygon points="84,296 147,258 210,296" fill="#5c4940" />
+            <rect x="182" y="316" width="84" height="128" fill="#dcc7aa" />
+            <polygon points="176,318 224,288 272,318" fill="#8f4a3c" />
+            <!-- Timbered Townhouses Right -->
+            <rect x="454" y="312" width="86" height="132" fill="#e6d3b6" />
+            <polygon points="448,314 497,282 546,314" fill="#8f4a3c" />
+            <rect x="524" y="286" width="112" height="158" fill="#d9c3a5" />
+            <polygon points="516,288 580,248 644,288" fill="#54423b" />
+            <!-- Timber Beams -->
+            <g stroke="#5c422c" stroke-width="3" opacity="0.65">
+              <line x1="92" y1="348" x2="202" y2="348" />
+              <line x1="182" y1="370" x2="266" y2="370" />
+              <line x1="454" y1="366" x2="540" y2="366" />
+              <line x1="524" y1="346" x2="636" y2="346" />
+            </g>
+            <!-- Quiet Reflective Canal -->
+            <path d="M 278 394 Q 360 388 442 394 L 496 472 L 224 472 Z" fill="#3a6b8a" opacity="0.88" />
+            <!-- Warm Lantern Reflections in Water -->
+            <ellipse cx="322" cy="430" rx="18" ry="5" fill="#fde68a" opacity="0.35" />
+            <ellipse cx="398" cy="436" rx="22" ry="5" fill="#fdba74" opacity="0.32" />
+            <!-- Arched Stone Footbridge -->
+            <path d="M 244 410 Q 360 356 476 410 L 476 426 Q 360 374 244 426 Z" fill="#cbbda6" stroke="#7d6e5a" stroke-width="2" />
+            <path d="M 250 400 Q 360 348 470 400" fill="none" stroke="#8a7a64" stroke-width="3" />
+            <!-- Glowing Warm Storefront Windows -->
+            <g class="ghibli-win">
+              <rect x="116" y="314" width="20" height="22" rx="2" fill="#fde68a" />
+              <rect x="156" y="314" width="20" height="22" rx="2" fill="#fde68a" />
+              <rect x="206" y="336" width="18" height="20" rx="2" fill="#fde68a" />
+              <rect x="478" y="332" width="18" height="20" rx="2" fill="#fde68a" />
+              <rect x="548" y="308" width="22" height="24" rx="2" fill="#fde68a" />
+              <rect x="588" y="308" width="22" height="24" rx="2" fill="#fde68a" />
+            </g>
+            <!-- String of Hanging Amber Paper Lanterns -->
+            <path d="M 200 326 Q 360 364 520 322" fill="none" stroke="#4a3728" stroke-width="1.5" />
+            <g>
+              <circle cx="242" cy="336" r="14" fill="#fde68a" opacity="0.25" />
+              <rect x="237" y="330" width="10" height="12" rx="4" fill="#fb923c" />
+              <circle cx="300" cy="347" r="14" fill="#fde68a" opacity="0.25" />
+              <rect x="295" y="341" width="10" height="12" rx="4" fill="#fbbf24" />
+              <circle cx="360" cy="352" r="15" fill="#fde68a" opacity="0.28" />
+              <rect x="355" y="346" width="10" height="12" rx="4" fill="#f97316" />
+              <circle cx="420" cy="346" r="14" fill="#fde68a" opacity="0.25" />
+              <rect x="415" y="340" width="10" height="12" rx="4" fill="#fbbf24" />
+              <circle cx="478" cy="333" r="14" fill="#fde68a" opacity="0.25" />
+              <rect x="473" y="327" width="10" height="12" rx="4" fill="#fb923c" />
+            </g>
+          </g>
+
+          <!-- SCENE 3: MEADOW TRAIN VIADUCT & GREENHOUSE COTTAGE -->
+          <g id="ghibli-scene-3" class="ghibli-scene-layer" style="opacity: 0; pointer-events: none;">
+            <!-- Stone Arched Viaduct Bridge -->
+            <rect x="0" y="324" width="720" height="16" fill="#d8cdb8" />
+            <path d="M 0 340 L 720 340 L 720 426 L 680 426 L 680 374 Q 635 344 590 374 L 590 426 L 550 426 L 550 374 Q 505 344 460 374 L 460 426 L 420 426 L 420 374 Q 375 344 330 374 L 330 426 L 290 426 L 290 374 Q 245 344 200 374 L 200 426 L 160 426 L 160 374 Q 115 344 70 374 L 70 426 L 0 426 Z" fill="#c7baa4" />
+            <!-- Gliding Vintage Cream & Sage Train -->
+            <g class="ghibli-train-move">
+              <rect x="0" y="302" width="46" height="22" rx="4" fill="#4f7c66" />
+              <rect x="4" y="306" width="12" height="8" rx="1" fill="#fef08a" />
+              <rect x="22" y="306" width="18" height="8" rx="1" fill="#fef08a" />
+              <rect x="52" y="302" width="46" height="22" rx="4" fill="#f3ead5" />
+              <rect x="58" y="306" width="12" height="8" rx="1" fill="#fef08a" />
+              <rect x="78" y="306" width="12" height="8" rx="1" fill="#fef08a" />
+              <rect x="104" y="302" width="46" height="22" rx="4" fill="#4f7c66" />
+              <rect x="110" y="306" width="12" height="8" rx="1" fill="#fef08a" />
+              <rect x="130" y="306" width="12" height="8" rx="1" fill="#fef08a" />
+              <circle cx="152" cy="296" r="5" fill="#fffdf6" opacity="0.7" />
+              <circle cx="136" cy="288" r="7" fill="#fffdf6" opacity="0.5" />
+            </g>
+            <!-- Cozy Glass Greenhouse Cottage (Right) -->
+            <g transform="translate(462, 368)">
+              <rect x="0" y="20" width="84" height="44" fill="#e0f2fe" opacity="0.72" stroke="#5b7a64" stroke-width="2" />
+              <polygon points="-6,22 42,-4 90,22" fill="#d8f0f8" opacity="0.78" stroke="#5b7a64" stroke-width="2" />
+              <line x1="28" y1="20" x2="28" y2="64" stroke="#5b7a64" stroke-width="1.5" />
+              <line x1="56" y1="20" x2="56" y2="64" stroke="#5b7a64" stroke-width="1.5" />
+              <circle cx="18" cy="48" r="10" fill="#4d8f58" opacity="0.85" />
+              <circle cx="44" cy="44" r="12" fill="#5da666" opacity="0.85" />
+              <circle cx="68" cy="50" r="9" fill="#3c7a49" opacity="0.85" />
+            </g>
+          </g>
+
+          <!-- SCENE 4: SEASIDE BAKERY OVERLOOK -->
+          <g id="ghibli-scene-4" class="ghibli-scene-layer" style="opacity: 0; pointer-events: none;">
+            <!-- Shimmering Turquoise Sea Horizon -->
+            <path d="M 0 364 Q 240 356 480 368 L 720 360 L 720 462 L 0 462 Z" fill="#2f8fb5" opacity="0.86" />
+            <ellipse cx="180" cy="388" rx="68" ry="4" fill="#bae6fd" opacity="0.38" />
+            <ellipse cx="520" cy="396" rx="54" ry="4" fill="#bae6fd" opacity="0.34" />
+            <ellipse cx="340" cy="410" rx="84" ry="4" fill="#e0f2fe" opacity="0.28" />
+            <!-- Cliffside Bakery Building -->
+            <rect x="242" y="314" width="128" height="106" fill="#f7eed8" />
+            <polygon points="228,316 306,272 384,316" fill="#c4563d" />
+            <rect x="336" y="274" width="18" height="32" fill="#d6c6ac" />
+            <!-- Striped Bakery Awning -->
+            <polygon points="252,366 360,366 368,382 244,382" fill="#b84a39" />
+            <polygon points="274,366 292,366 294,382 272,382" fill="#fffdf6" />
+            <polygon points="316,366 334,366 336,382 314,382" fill="#fffdf6" />
+            <!-- Warm Bakery Display Windows -->
+            <g class="ghibli-win">
+              <rect x="260" y="382" width="38" height="24" rx="2" fill="#fde68a" />
+              <rect x="316" y="382" width="32" height="24" rx="2" fill="#fde68a" />
+              <rect x="292" y="330" width="28" height="22" rx="10" fill="#fde68a" />
+            </g>
+            <!-- Low Stone Overlook Wall & Cypress Trees -->
+            <rect x="110" y="408" width="500" height="16" fill="#c7baa4" />
+            <ellipse cx="192" cy="378" rx="14" ry="42" fill="#2d5f43" />
+            <ellipse cx="218" cy="390" rx="10" ry="30" fill="#3a7553" />
+            <ellipse cx="426" cy="384" rx="12" ry="36" fill="#2d5f43" />
           </g>
 
           <!-- Foreground Meadow Hill -->
@@ -4303,7 +4910,7 @@
 
         <!-- Dreamy Top Title + Live Time + Current Temp/Condition -->
         <div class="ghibli-top-hud">
-          <div class="ghibli-eyebrow">3-Day Forecast</div>
+          <div class="ghibli-eyebrow">3-Day Forecast &bull; <span id="ghibli-scene-name">Pastoral Hills</span></div>
           <div id="ghibli-clock-label" class="ghibli-clock">--:-- --</div>
           <div class="ghibli-current-line">
             <span id="ghibli-temp-big" class="ghibli-temp-hero">--&deg;</span>
@@ -4444,6 +5051,51 @@
 
             <!-- Midground valley hill -->
             <path class="ff-ridge-bg" d="M 0 445 Q 190 385 365 445 T 720 432 L 720 465 L 0 465 Z"/>
+
+            <!-- Randomized ambient life layer -->
+            <!-- 1. Overhead gliding birds -->
+            <g id="ff-amb-birds" class="ff-ambient-layer" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M 0 185 Q 8 175 16 185 Q 24 175 32 185" />
+              <path d="M 38 168 Q 45 160 52 168 Q 59 160 66 168" />
+              <path d="M -24 202 Q -18 195 -12 202 Q -6 195 0 202" />
+            </g>
+
+            <!-- 2. Man in a small wooden boat fishing -->
+            <g id="ff-amb-fisher" class="ff-ambient-layer">
+              <g class="ff-fisher-bob" transform="translate(334, 512)">
+                <ellipse cx="14" cy="18" rx="34" ry="5" fill="#e0f2fe" opacity="0.28" />
+                <path d="M -18 8 L 46 8 L 36 20 L -8 20 Z" fill="#6b442b" stroke="#2d1a0d" stroke-width="1.2" />
+                <path d="M -16 8 L 44 8 L 40 12 L -12 12 Z" fill="#9c6644" />
+                <!-- Angler silhouette with straw hat -->
+                <rect x="6" y="-6" width="12" height="15" rx="3" fill="#2c3e50" />
+                <circle cx="12" cy="-12" r="5" fill="#f1d5b6" />
+                <ellipse cx="12" cy="-16" rx="10" ry="2.5" fill="#e9c46a" />
+                <path d="M 6 -16 Q 12 -24 18 -16 Z" fill="#e9c46a" />
+                <!-- Fishing rod and dipping line -->
+                <line x1="16" y1="0" x2="62" y2="-22" stroke="#5c3a21" stroke-width="2" stroke-linecap="round" />
+                <line x1="62" y1="-22" x2="68" y2="20" stroke="#e0f2fe" stroke-width="1" opacity="0.8" />
+                <ellipse cx="68" cy="20" rx="5" ry="1.8" fill="none" stroke="#e0f2fe" stroke-width="1.2" opacity="0.7" />
+              </g>
+            </g>
+
+            <!-- 3. Fish jumping out of the lake with splash -->
+            <g id="ff-amb-fish" class="ff-ambient-layer" transform="translate(275, 520)">
+              <ellipse class="ff-fish-splash" cx="56" cy="14" rx="14" ry="4" fill="none" stroke="#e0f2fe" stroke-width="2" />
+              <g class="ff-fish-arc">
+                <ellipse cx="0" cy="0" rx="10" ry="4.5" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="1" />
+                <polygon points="-9,0 -16,-5 -16,5" fill="#38bdf8" />
+                <circle cx="5" cy="-1" r="1.2" fill="#0f172a" />
+              </g>
+            </g>
+
+            <!-- 4. Gentle water sparkles -->
+            <g id="ff-amb-sparkles" class="ff-ambient-layer" fill="#fffdf6">
+              <circle cx="248" cy="492" r="2.8" />
+              <circle cx="312" cy="518" r="2.2" style="animation-delay:0.7s;" />
+              <circle cx="390" cy="486" r="2.6" style="animation-delay:1.2s;" />
+              <circle cx="438" cy="532" r="2.4" style="animation-delay:0.4s;" />
+              <circle cx="355" cy="548" r="3" style="animation-delay:1.6s;" />
+            </g>
 
 
             <!-- Foreground mossy meadow banks -->
@@ -4621,6 +5273,22 @@
               <polygon class="p-cliff-d" points="146,114 158,128 164,180 142,180 134,148"/>
             </g>
 
+            <!-- Animated low-poly ocean tides wrapping around the cliff base -->
+            <g id="psx-ocean-tides">
+              <polygon id="psx-tide-back" class="p-sea-2" opacity="0.72"
+                points="-10,152 22,146 52,150 86,144 118,151 150,145 190,152 190,188 -10,188" />
+              <polygon id="psx-tide-mid" class="p-sea-1" opacity="0.88"
+                points="-10,159 18,154 48,160 76,155 108,161 138,155 166,160 190,156 190,188 -10,188" />
+              <polygon id="psx-tide-fore" class="p-sea-2" opacity="0.92"
+                points="-10,167 24,162 56,168 92,163 126,169 160,163 190,168 190,190 -10,190" />
+              <!-- Receding shoreline foam rings hugging the cliff faces -->
+              <polygon class="psx-foam-ring" fill="#e0f2fe" points="28,156 46,153 56,157 38,160" />
+              <polygon class="psx-foam-ring psx-foam-ring-b" fill="#bae6fd" points="72,161 98,158 112,162 82,165" />
+              <polygon class="psx-foam-ring" fill="#e0f2fe" points="126,157 148,154 162,158 136,161" />
+              <polygon class="psx-foam-ring psx-foam-ring-b" fill="#f0f9ff" points="48,168 78,165 92,169 58,172" />
+              <polygon class="psx-foam-ring" fill="#f0f9ff" points="108,170 136,166 150,170 118,173" />
+            </g>
+
             <!-- Moody low-poly gothic stone castle perched atop the cliff -->
             <g id="psx-castle">
               <!-- Outer curtain wall & battlements -->
@@ -4776,273 +5444,6 @@
 
 
       <!-- ========================================================= -->
-      <!-- 14TH VIEW: ZOMBOID SAFEHOUSE (ISOMETRIC SURVIVAL DIORAMA) -->
-      <!-- ========================================================= -->
-      <section id="view-14" class="view-panel" aria-label="Zomboid Safehouse">
-        <div id="zomb-stage" class="zomb-day">
-          <svg id="zomb-svg" viewBox="0 0 360 360" width="720" height="720" aria-hidden="true">
-            <defs>
-              <radialGradient id="zomb-fire-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
-                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-
-            <!-- Sparse night stars -->
-            <g class="zm-night-only" fill="#cbd5e1" opacity="0.65">
-              <circle cx="72" cy="84" r="1.1"/>
-              <circle cx="118" cy="64" r="1.2"/>
-              <circle cx="256" cy="70" r="1.1"/>
-              <circle cx="294" cy="96" r="1.3"/>
-              <circle cx="58" cy="136" r="1"/>
-              <circle cx="308" cy="144" r="1.1"/>
-            </g>
-
-            <!-- Floating isometric neighborhood tile (earth cut edges) -->
-            <!-- Top diamond: N(180,108) E(316,176) S(180,244) W(44,176) -->
-            <polygon points="44,176 180,244 180,264 44,196" fill="#3a332a"/>
-            <polygon points="180,244 316,176 316,196 180,264" fill="#27221c"/>
-            <polygon points="44,196 180,264 180,276 44,208" fill="#25221f"/>
-            <polygon points="180,264 316,196 316,208 180,276" fill="#181614"/>
-
-            <!-- Base olive-green lawn -->
-            <polygon class="zm-lawn" points="180,108 316,176 180,244 44,176" fill="#516244"/>
-
-            <!-- Cracked weathered asphalt road along SE edge -->
-            <polygon class="zm-road" points="132,220 268,152 316,176 180,244" fill="#3b4042"/>
-            <!-- Faded yellow double center line -->
-            <line x1="158" y1="230" x2="290" y2="164" stroke="#b59d45" stroke-width="1.4" stroke-dasharray="10 7" opacity="0.72"/>
-            <line x1="160" y1="232" x2="292" y2="166" stroke="#b59d45" stroke-width="1" stroke-dasharray="10 7" opacity="0.55"/>
-            <!-- Asphalt cracks -->
-            <polyline points="200,192 206,196 202,202" fill="none" stroke="#1f2324" stroke-width="0.9"/>
-            <polyline points="246,174 252,172 256,178" fill="none" stroke="#1f2324" stroke-width="0.9"/>
-
-            <!-- Concrete driveway & walkway -->
-            <polygon points="184,162 232,186 204,200 156,176" fill="#7c807c"/>
-            <polygon points="154,180 174,190 144,205 124,195" fill="#737773"/>
-
-            <!-- Wet road puddle ripples (rain / storm) -->
-            <g class="zm-rain-only" fill="none" stroke="#93c5fd" stroke-width="1">
-              <ellipse cx="222" cy="198" rx="9" ry="4" fill="#1e293b" opacity="0.45" stroke="none"/>
-              <ellipse class="zm-ripple-1" cx="222" cy="198" rx="5" ry="2.2"/>
-              <ellipse cx="264" cy="176" rx="7" ry="3.2" fill="#1e293b" opacity="0.45" stroke="none"/>
-              <ellipse class="zm-ripple-2" cx="264" cy="176" rx="4" ry="1.8"/>
-            </g>
-
-            <!-- Backyard wooden privacy fence (weathered planks) -->
-            <g>
-              <polygon points="74,164 176,113 176,131 74,182" fill="#5e4b38"/>
-              <line x1="94" y1="154" x2="94" y2="172" stroke="#3f3124" stroke-width="1.4"/>
-              <line x1="114" y1="144" x2="114" y2="162" stroke="#3f3124" stroke-width="1.4"/>
-              <line x1="134" y1="134" x2="134" y2="152" stroke="#3f3124" stroke-width="1.4"/>
-              <line x1="154" y1="124" x2="154" y2="142" stroke="#3f3124" stroke-width="1.4"/>
-              <!-- Fence snow cap -->
-              <polygon class="zm-snow-only" points="74,163 176,112 176,116 74,167" fill="#e5edf0"/>
-            </g>
-
-            <!-- Small garden bed (left yard) -->
-            <g>
-              <polygon points="78,186 108,171 130,182 100,197" fill="#463729"/>
-              <polygon points="82,186 108,173 126,182 100,195" fill="#2f251b"/>
-              <circle cx="96" cy="184" r="2.2" fill="#4d6b3c"/>
-              <circle cx="106" cy="179" r="2.4" fill="#5a7d46"/>
-              <circle cx="108" cy="187" r="2" fill="#4d6b3c"/>
-              <circle cx="116" cy="183" r="2.2" fill="#5a7d46"/>
-              <polygon class="zm-snow-only" points="82,186 108,173 126,182 100,195" fill="#dde7eb" opacity="0.88"/>
-            </g>
-
-            <!-- Subtle distant silhouetted wanderer moving far down the road -->
-            <g id="zomb-wanderer" opacity="0.55">
-              <ellipse cx="182" cy="218" rx="3.2" ry="1.4" fill="#101313" opacity="0.6"/>
-              <rect x="180.5" y="211" width="3" height="6" fill="#1e2422"/>
-              <circle cx="182" cy="209.5" r="1.8" fill="#1e2422"/>
-            </g>
-
-            <!-- Back pine/oak trees -->
-            <g class="zm-tree" transform="translate(174,122)">
-              <rect x="-1.5" y="-4" width="3" height="12" fill="#423325"/>
-              <polygon points="0,-32 -12,-10 12,-10" fill="#2d4029"/>
-              <polygon points="0,-24 -10,-4 10,-4" fill="#3a5234"/>
-              <polygon class="zm-snow-only" points="0,-32 -8,-17 8,-17" fill="#e5edf0"/>
-            </g>
-            <g class="zm-tree" transform="translate(206,136)">
-              <rect x="-1.5" y="-4" width="3" height="12" fill="#423325"/>
-              <polygon points="0,-28 -11,-8 11,-8" fill="#33452d"/>
-              <polygon points="0,-20 -9,-2 9,-2" fill="#415938"/>
-              <polygon class="zm-snow-only" points="0,-28 -7,-15 7,-15" fill="#e5edf0"/>
-            </g>
-
-            <!-- Barricaded Safehouse Cabin / Ranch (Isometric 2:1) -->
-            <g id="zomb-house">
-              <!-- Cast shadow -->
-              <polygon points="104,174 178,137 204,150 130,187" fill="#182117" opacity="0.45"/>
-
-              <!-- Left wood-plank siding wall (facing SW) -->
-              <polygon points="116,170 166,195 166,162 116,137" fill="#6b5e4d"/>
-              <!-- Wood plank horizontal lines -->
-              <line x1="116" y1="145" x2="166" y2="170" stroke="#524739" stroke-width="0.9"/>
-              <line x1="116" y1="153" x2="166" y2="178" stroke="#524739" stroke-width="0.9"/>
-              <line x1="116" y1="161" x2="166" y2="186" stroke="#524739" stroke-width="0.9"/>
-
-              <!-- Right siding wall (facing SE, shadowed) -->
-              <polygon points="166,195 206,175 206,142 166,162" fill="#4a4136"/>
-
-              <!-- Shingled gable roof -->
-              <polygon points="110,136 160,111 190,126 166,162" fill="#463f3a"/>
-              <polygon points="166,162 190,126 212,140 166,164" fill="#312c29"/>
-              <polygon points="154,113 190,126 212,140 166,162 110,136" fill="none" stroke="#26211e" stroke-width="1"/>
-
-              <!-- Snow-covered roof -->
-              <polygon class="zm-snow-only" points="110,136 160,111 190,126 166,162" fill="#e5edf0"/>
-              <polygon class="zm-snow-only" points="166,162 190,126 212,140 166,164" fill="#cbd5d9"/>
-
-              <!-- Warm lantern glow halos (dusk/night/rain/storm) -->
-              <g class="zm-lamp-glow">
-                <circle cx="142" cy="171" r="14" fill="url(#zomb-fire-glow)"/>
-                <circle cx="184" cy="166" r="12" fill="url(#zomb-fire-glow)"/>
-              </g>
-
-              <!-- Boarded-up window on left wall (interior amber peeking between planks!) -->
-              <polygon points="128,156 142,163 142,174 128,167" fill="#d97706"/>
-              <polygon class="zm-lamp-glow" points="128,156 142,163 142,174 128,167" fill="#fbbf24" opacity="0.75"/>
-              <!-- Nailed wooden barricade planks -->
-              <line x1="126" y1="158" x2="144" y2="167" stroke="#5c422c" stroke-width="2.6"/>
-              <line x1="126" y1="165" x2="144" y2="171" stroke="#473322" stroke-width="2.4"/>
-
-              <!-- Front door + tiny porch lamp (right wall) -->
-              <polygon points="178,189 190,183 190,164 178,170" fill="#2e241b"/>
-              <rect x="193" y="164" width="2.4" height="3.2" fill="#fbbf24"/>
-
-              <!-- Rain barrel beside porch corner -->
-              <g transform="translate(168,196)">
-                <ellipse cx="0" cy="-2" rx="4" ry="2.2" fill="#334155"/>
-                <rect x="-4" y="-2" width="8" height="7" fill="#475569"/>
-                <ellipse cx="0" cy="5" rx="4" ry="2" fill="#334155"/>
-                <ellipse cx="0" cy="-2" rx="3" ry="1.5" fill="#1e3a5f"/>
-              </g>
-            </g>
-
-            <!-- Boxy 90s rust-red pickup truck in driveway -->
-            <g id="zomb-truck" transform="translate(198,174)">
-              <!-- Shadow -->
-              <polygon points="-2,8 22,-4 38,4 14,16" fill="#1a1c1c" opacity="0.5"/>
-              <!-- Flatbed & body -->
-              <polygon points="0,4 18,-5 34,3 16,12" fill="#7d3b32"/>
-              <polygon points="0,4 16,12 16,2 0,-6" fill="#5e2a23"/>
-              <polygon points="16,12 34,3 34,-7 16,2" fill="#47201b"/>
-              <!-- Cab -->
-              <polygon points="14,-2 24,-7 31,-3 21,2" fill="#8f453b"/>
-              <polygon points="14,-2 21,2 21,-5 14,-9" fill="#6b322a"/>
-              <polygon points="21,2 31,-3 31,-10 21,-5" fill="#94a3b8" opacity="0.72"/>
-              <!-- Wheels -->
-              <ellipse cx="8" cy="9" rx="3.2" ry="3.6" fill="#18191a"/>
-              <ellipse cx="26" cy="0" rx="3" ry="3.4" fill="#18191a"/>
-              <!-- Dim warm headlights at dusk/night -->
-              <g class="zm-lamp-glow">
-                <circle cx="33" cy="-2" r="2" fill="#fef08a"/>
-                <polygon points="34,-2 54,4 48,14 33,2" fill="#fde68a" opacity="0.16"/>
-              </g>
-              <!-- Snow on truck roof/hood -->
-              <polygon class="zm-snow-only" points="14,-9 24,-14 31,-10 21,-5" fill="#e5edf0"/>
-              <polygon class="zm-snow-only" points="0,-6 14,-13 21,-9 7,-2" fill="#dde7eb"/>
-            </g>
-
-            <!-- Flickering burn barrel / campfire on front-left lawn -->
-            <g transform="translate(116,204)">
-              <circle cx="0" cy="-2" r="24" fill="url(#zomb-fire-glow)"/>
-              <ellipse cx="0" cy="4" rx="5" ry="2.6" fill="#1e2422"/>
-              <rect x="-5" y="-5" width="10" height="9" fill="#374151"/>
-              <ellipse cx="0" cy="-5" rx="5" ry="2.4" fill="#1f2937"/>
-              <!-- Flickering flame -->
-              <g id="zomb-fire">
-                <polygon points="-3.5,-5 0,-13 3.5,-5" fill="#f97316"/>
-                <polygon points="-2,-5 0,-10 2,-5" fill="#fde047"/>
-              </g>
-              <!-- Gentle rising smoke wisps -->
-              <circle class="zm-smoke-1" cx="0" cy="-14" r="3.6" fill="#cbd5e1" opacity="0.5"/>
-              <circle class="zm-smoke-2" cx="-2" cy="-15" r="4.2" fill="#94a3b8" opacity="0.45"/>
-              <circle class="zm-smoke-3" cx="2" cy="-14" r="3.8" fill="#cbd5e1" opacity="0.45"/>
-            </g>
-
-            <!-- Front-left oak tree -->
-            <g class="zm-tree" transform="translate(76,178)">
-              <rect x="-1.5" y="-4" width="3" height="12" fill="#423325"/>
-              <polygon points="0,-26 -11,-8 11,-8" fill="#2f422b"/>
-              <polygon points="0,-18 -9,-2 9,-2" fill="#3c5436"/>
-              <polygon class="zm-snow-only" points="0,-26 -7,-14 7,-14" fill="#e5edf0"/>
-            </g>
-
-            <!-- Drifting ground fog ribbons -->
-            <g id="zomb-fog-layer">
-              <ellipse cx="148" cy="222" rx="54" ry="12" fill="#9fb3a8" opacity="0.22"/>
-              <ellipse class="zm-fog-thick" cx="222" cy="196" rx="66" ry="16" fill="#a8bab2" opacity="0.28"/>
-            </g>
-
-            <!-- Wind blowing leaves (wind >= 15 mph) -->
-            <g class="zm-wind-only" fill="#8f6b3a">
-              <rect class="zm-leaf-1" x="60" y="160" width="4" height="2" rx="1"/>
-              <rect class="zm-leaf-2" x="40" y="186" width="3.5" height="2" rx="1"/>
-            </g>
-
-            <!-- Crisp isometric rain streaks -->
-            <g class="zm-rain-only" id="zomb-rain-layer" stroke="#93c5fd" stroke-width="1" opacity="0.65">
-              <line x1="80" y1="60" x2="72" y2="82"/>
-              <line x1="130" y1="40" x2="122" y2="62"/>
-              <line x1="184" y1="54" x2="176" y2="76"/>
-              <line x1="238" y1="44" x2="230" y2="66"/>
-              <line x1="286" y1="74" x2="278" y2="96"/>
-              <line x1="108" y1="142" x2="100" y2="164"/>
-              <line x1="168" y1="158" x2="160" y2="180"/>
-              <line x1="226" y1="146" x2="218" y2="168"/>
-              <line x1="274" y1="168" x2="266" y2="190"/>
-              <line x1="144" y1="226" x2="136" y2="248"/>
-              <line x1="208" y1="214" x2="200" y2="236"/>
-            </g>
-
-            <!-- Drifting snow particles -->
-            <g class="zm-snow-only" id="zomb-snow-layer" fill="#f1f5f9">
-              <circle cx="84" cy="60" r="1.8"/>
-              <circle cx="142" cy="48" r="2.2"/>
-              <circle cx="204" cy="58" r="1.8"/>
-              <circle cx="262" cy="68" r="2.1"/>
-              <circle cx="116" cy="144" r="2"/>
-              <circle cx="182" cy="136" r="1.8"/>
-              <circle cx="242" cy="152" r="2.2"/>
-              <circle cx="154" cy="212" r="1.9"/>
-              <circle cx="222" cy="204" r="2.1"/>
-            </g>
-
-            <!-- Thunderstorm lightning flash -->
-            <rect class="zm-storm-only" id="zomb-flash-rect" x="0" y="0" width="360" height="360" fill="#e2e8f0" opacity="0"/>
-          </svg>
-
-          <!-- Atmospheric vignette & lantern tint -->
-          <div id="zomb-tint" aria-hidden="true"></div>
-
-          <!-- Top Survival Clock HUD -->
-          <div class="zomb-hud-top">
-            <div class="zomb-time-row">
-              <span id="zomb-time" class="zomb-time">12:00</span>
-              <span id="zomb-ampm" class="zomb-ampm">AM</span>
-            </div>
-          </div>
-
-          <!-- Bottom Survival Status Strip (no location clutter) -->
-          <div class="zomb-hud-bottom">
-            <div class="zomb-stat">
-              <span class="zomb-stat-label">TEMP</span>
-              <span id="zomb-temp" class="zomb-stat-val">--°F</span>
-            </div>
-            <div class="zomb-stat">
-              <span class="zomb-stat-label">COND</span>
-              <span id="zomb-cond" class="zomb-stat-val">CLEAR</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
       <!-- CURVED BOTTOM NAVIGATION BAR                              -->
       <!-- ========================================================= -->
       <nav id="curved-nav-shell" aria-label="Dashboard View Navigation">
@@ -5052,19 +5453,18 @@
         </button>
 
         <div id="weather-dots-group">
-          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 249px; top: 665px; transform: rotate(20.0deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 267px; top: 671px; transform: rotate(16.7deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 285px; top: 676px; transform: rotate(13.3deg);" aria-label="Air Quality and UV View"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 304px; top: 680px; transform: rotate(10.0deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 322px; top: 683px; transform: rotate(6.7deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 341px; top: 684px; transform: rotate(3.3deg);" aria-label="Space Weather and Quakes"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 360px; top: 685px; transform: rotate(0.0deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 379px; top: 684px; transform: rotate(-3.3deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 398px; top: 683px; transform: rotate(-6.7deg);" aria-label="8-Bit NES Weather"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 416px; top: 680px; transform: rotate(-10.0deg);" aria-label="Ghibli Forecast"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="10" style="left: 435px; top: 676px; transform: rotate(-13.3deg);" aria-label="Crystal Vista"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="11" style="left: 453px; top: 671px; transform: rotate(-16.7deg);" aria-label="PSX Cliff Castle"><span class="nav-dot-pill"></span></button>
-          <button type="button" class="curved-hit nav-dot-btn" data-view="12" style="left: 471px; top: 665px; transform: rotate(-20.0deg);" aria-label="Zomboid Safehouse"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn active" data-view="0" style="left: 252px; top: 666px; transform: rotate(19.8deg);" aria-label="Clock View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="1" style="left: 272px; top: 672px; transform: rotate(16.2deg);" aria-label="Radar View"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="2" style="left: 291px; top: 677px; transform: rotate(12.6deg);" aria-label="Flight Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="3" style="left: 311px; top: 681px; transform: rotate(9.0deg);" aria-label="ISS and Star Chart"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="4" style="left: 330px; top: 683px; transform: rotate(5.4deg);" aria-label="80s Local Radar"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="5" style="left: 350px; top: 685px; transform: rotate(1.8deg);" aria-label="Weather Pet"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="6" style="left: 370px; top: 685px; transform: rotate(-1.8deg);" aria-label="8-Bit NES Weather"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="7" style="left: 390px; top: 683px; transform: rotate(-5.4deg);" aria-label="Ghibli Forecast"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="8" style="left: 409px; top: 681px; transform: rotate(-9.0deg);" aria-label="Crystal Vista"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="9" style="left: 429px; top: 677px; transform: rotate(-12.6deg);" aria-label="PSX Cliff Castle"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="10" style="left: 448px; top: 672px; transform: rotate(-16.2deg);" aria-label="Game Boy Trail"><span class="nav-dot-pill"></span></button>
+          <button type="button" class="curved-hit nav-dot-btn" data-view="11" style="left: 468px; top: 666px; transform: rotate(-19.8deg);" aria-label="1960s Broadcast"><span class="nav-dot-pill"></span></button>
         </div>
 
         <button id="btn-display-settings" type="button" class="curved-hit curved-settings-btn" style="left: 505px; top: 651px; transform: rotate(-26deg);" aria-label="Display Settings">
@@ -5246,13 +5646,22 @@
             <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-slate-400 text-slate-200 bg-slate-900/90">PS1</span>
           </button>
 
-          <button id="btn-select-zomb" type="button" class="zomb-mode-tile w-full max-w-[440px] flex items-center justify-between">
-            <div>
-              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#a3b19b]">Isometric Survival</div>
-              <div class="text-lg font-bold text-[#f1f5f0] mt-0.5">Zomboid</div>
-              <div class="text-xs text-[#b5c2af] mt-0.5">Barricaded safehouse, burn barrel &amp; live weather</div>
+          <button id="btn-select-gb" type="button" class="gb-mode-tile w-full max-w-[440px] flex items-center justify-between">
+            <div class="text-left">
+              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#0f380f]">DMG 4-Shade LCD</div>
+              <div class="text-lg font-bold text-[#0f380f] mt-0.5">Game Boy Trail</div>
+              <div class="text-xs text-[#306230] mt-0.5">Parallax pixel walk, spinning windmills &amp; live gear</div>
             </div>
-            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full border border-[#6b7280] text-[#cbd5c1] bg-[#0f1311]/90">ISO</span>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 border-2 border-[#0f380f] text-[#9bbc0f] bg-[#0f380f]">DMG</span>
+          </button>
+
+          <button id="btn-select-tv60" type="button" class="tv60-mode-tile w-full max-w-[440px] flex items-center justify-between">
+            <div class="text-left">
+              <div class="font-mono-num text-xs font-bold tracking-[0.2em] uppercase text-[#d8d5c9]">Vintage B&amp;W Kinescope</div>
+              <div class="text-lg font-bold text-[#f7f5ee] mt-0.5">1960s Broadcast</div>
+              <div class="text-xs text-[#b7b4a8] mt-0.5">Chalk weather map, isobars &amp; studio bulletin</div>
+            </div>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 border-2 border-[#f0eee6] text-[#181817] bg-[#f0eee6]">60s</span>
           </button>
 
           <div class="w-full max-w-[440px]">
@@ -5274,15 +5683,6 @@
                 </div>
                 <div class="text-base font-bold text-white mt-1.5">ISS &amp; Stars</div>
                 <div class="text-xs text-slate-300">Live ISS + night sky</div>
-              </button>
-
-              <button type="button" class="mode-fun-tile col-span-2" data-fun-select="2">
-                <div class="flex items-center justify-between">
-                  <span class="text-3xl">&#127757;</span>
-                  <span class="font-mono-num text-xs text-slate-300">NOAA • USGS</span>
-                </div>
-                <div class="text-base font-bold text-white mt-1.5">Space Weather &amp; Quakes</div>
-                <div class="text-xs text-slate-300">Live aurora Kp gauge + M4.0+ global quake map</div>
               </button>
             </div>
           </div>
@@ -5312,6 +5712,95 @@
       <!-- Night Dimmer & NWS Bezel Alert Glow -->
       <div id="night-dimmer" aria-hidden="true"></div>
       <div id="nws-bezel-glow" aria-hidden="true"></div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 11: GAME BOY TRAIL SIDE-SCROLLER (#view-15)          -->
+      <!-- ========================================================= -->
+      <section id="view-15" class="view-panel" aria-label="Game Boy Trail">
+        <canvas id="gb-canvas" width="360" height="360"></canvas>
+        <div class="gb-hud-top">
+          <div class="gb-eyebrow">Game Boy Trail</div>
+          <div id="gb-clock-label" class="gb-clock">--:-- --</div>
+        </div>
+        <div class="gb-hud-bottom">
+          <span id="gb-temp-val">--&deg;F</span>
+          <span id="gb-cond-val">LOADING</span>
+          <span id="gb-wind-val">-- MPH</span>
+        </div>
+      </section>
+      <!-- ========================================================= -->
+      <!-- VIEW 12: 1960s B&W TV BROADCAST FORECAST (#view-16)       -->
+      <!-- ========================================================= -->
+      <section id="view-16" class="view-panel" aria-label="1960s Broadcast Forecast">
+        <!-- Grease-pencil / chalk magnetic weather map backdrop -->
+        <svg id="tv60-map-bg" viewBox="0 0 720 720" aria-hidden="true">
+          <!-- Sweeping dashed isobars -->
+          <g fill="none" stroke="#e8e6dc" stroke-width="2" stroke-dasharray="10 6" opacity="0.65">
+            <ellipse cx="215" cy="255" rx="115" ry="72" transform="rotate(-14 215 255)" />
+            <ellipse cx="215" cy="255" rx="185" ry="118" transform="rotate(-14 215 255)" />
+            <ellipse cx="520" cy="465" rx="108" ry="66" transform="rotate(12 520 465)" />
+            <ellipse cx="520" cy="465" rx="176" ry="112" transform="rotate(12 520 465)" />
+          </g>
+          <!-- Isobar labels -->
+          <g fill="#d8d5c9" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" opacity="0.72">
+            <text x="155" y="182">1024</text>
+            <text x="108" y="138">1020</text>
+            <text x="488" y="395">1008</text>
+            <text x="446" y="352">1012</text>
+          </g>
+          <!-- Bold chalk H / L pressure centers -->
+          <text x="195" y="274" fill="#f4f2eb" font-size="68" font-weight="900" text-anchor="middle" opacity="0.88">H</text>
+          <text x="518" y="486" fill="#f4f2eb" font-size="68" font-weight="900" text-anchor="middle" opacity="0.88">L</text>
+          <!-- Cold front line with triangles -->
+          <path d="M 60 440 Q 250 380 410 310" fill="none" stroke="#f0eee6" stroke-width="4" />
+          <g fill="#f0eee6">
+            <polygon points="150,411 168,406 164,424" />
+            <polygon points="240,382 258,376 254,394" />
+            <polygon points="330,346 348,339 345,357" />
+          </g>
+          <!-- Warm front line with semicircles -->
+          <path d="M 410 310 Q 525 275 660 295" fill="none" stroke="#d8d5c9" stroke-width="4" />
+          <g fill="#d8d5c9">
+            <path d="M 455 299 A 10 10 0 0 1 475 296 Z" />
+            <path d="M 525 289 A 10 10 0 0 1 545 289 Z" />
+            <path d="M 595 290 A 10 10 0 0 1 615 292 Z" />
+          </g>
+        </svg>
+
+        <div class="tv60-shell">
+          <div class="tv60-header">
+            <div class="tv60-bug">
+              <span class="tv60-ch">CH 4 • WX</span>
+              <span id="tv60-edition" class="tv60-edition">EVENING EDITION</span>
+            </div>
+            <div class="tv60-time-box">
+              <div id="tv60-clock" class="tv60-clock">--:-- --</div>
+              <div id="tv60-date" class="tv60-date">--- --</div>
+            </div>
+          </div>
+
+          <div class="tv60-main">
+            <div id="tv60-icon-wrap" class="tv60-icon-wrap"></div>
+            <div class="tv60-readout">
+              <div class="tv60-temp-row">
+                <span id="tv60-temp" class="tv60-temp">--&deg;</span>
+              </div>
+              <div id="tv60-cond" class="tv60-cond">LOADING</div>
+              <div class="tv60-stats-line">
+                <span id="tv60-wind">WIND --</span>
+                <span id="tv60-hum">HUM --%</span>
+                <span id="tv60-hilo">HI/LO --/--</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tv60-outlook" class="tv60-outlook">STANDING BY FOR LOCAL WEATHER BULLETIN</div>
+
+          <div id="tv60-forecast-strip" class="tv60-forecast-strip"></div>
+        </div>
+      </section>
+
+
     </main>
   </div>
 
@@ -5373,7 +5862,7 @@
       { label: "FOGGY MORNING 48°", phase: "dawn", temp: 48, code: 45 }
     ];
 
-    const TOTAL_VIEWS = 13;
+    const TOTAL_VIEWS = 12;
     const TOTAL_FUN_APPS = 3;
 
     // =========================================================================
@@ -5434,6 +5923,17 @@
       flightDataSource: "LOADING",
       flightViewMode: "adsb_fi",
       flightTimer: null,
+      flightIframeUrl: "",
+      flightLoadTimer: null,
+      flightNightMode: null,
+      ghibliSceneIdx: 0,
+      ghibliSceneTimer: null,
+      crystalAmbTimer: null,
+      gbRafId: null,
+      gbLastTs: 0,
+      gbScrollX: 0,
+      gbWindAngle: 0,
+      gbWalkPhase: 0,
       skySubMode: "iss",
       issPos: null,
       issTrail: [],
@@ -5549,18 +6049,21 @@
     // =========================================================================
     // VIEW SWITCHING & AUTO-CYCLE (UNIFIED 9-APP ROTATION + CLOCK INTERLUDE)
     // =========================================================================
-    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "view-4", "fun-0", "fun-1", "fun-2", "view-8", "view-9", "view-10", "view-11", "view-12", "view-13", "view-14"];
+    const UNIFIED_PANEL_IDS = ["view-0", "view-1", "fun-0", "fun-1", "view-8", "view-9", "view-10", "view-11", "view-12", "view-13", "view-15", "view-16"];
 
     function switchView(idx, userTriggered = false) {
       const target = ((idx % TOTAL_VIEWS) + TOTAL_VIEWS) % TOTAL_VIEWS;
-      const isFun = target >= 3 && target <= 5;
+      const isFun = target >= 2 && target <= 3;
       state.currentView = target;
       state.appMode = isFun ? "fun" : "weather";
-      if (isFun) state.currentFunApp = target - 3;
+      if (isFun) state.currentFunApp = target - 2;
 
       stopAllFunApps();
       stopWeekCycle();
       stopNesLife();
+      if (typeof stopGhibliSceneCycle === "function") stopGhibliSceneCycle();
+      if (typeof stopCrystalAmbient === "function") stopCrystalAmbient();
+      if (typeof stopGameBoyTrail === "function") stopGameBoyTrail();
 
       UNIFIED_PANEL_IDS.forEach((panelId, i) => {
         document.getElementById(panelId)?.classList.toggle("active", i === target);
@@ -5568,46 +6071,50 @@
       document.querySelectorAll("#weather-dots-group .nav-dot-btn").forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.view) === target);
       });
-      document.getElementById("btn-select-weather-mode")?.classList.toggle("active-mode", target < 3);
-      document.getElementById("btn-select-crt-radar")?.classList.toggle("active-mode", target === 6);
-      document.getElementById("btn-select-pet")?.classList.toggle("active-mode", target === 7);
-      document.getElementById("btn-select-nes")?.classList.toggle("active-mode", target === 8);
-      document.getElementById("btn-select-ghibli")?.classList.toggle("active-mode", target === 9);
-      document.getElementById("btn-select-ff")?.classList.toggle("active-mode", target === 10);
-      document.getElementById("btn-select-psx")?.classList.toggle("active-mode", target === 11);
-      document.getElementById("btn-select-zomb")?.classList.toggle("active-mode", target === 12);
+      document.getElementById("btn-select-weather-mode")?.classList.toggle("active-mode", target < 2);
+      document.getElementById("btn-select-crt-radar")?.classList.toggle("active-mode", target === 4);
+      document.getElementById("btn-select-pet")?.classList.toggle("active-mode", target === 5);
+      document.getElementById("btn-select-nes")?.classList.toggle("active-mode", target === 6);
+      document.getElementById("btn-select-ghibli")?.classList.toggle("active-mode", target === 7);
+      document.getElementById("btn-select-ff")?.classList.toggle("active-mode", target === 8);
+      document.getElementById("btn-select-psx")?.classList.toggle("active-mode", target === 9);
+      document.getElementById("btn-select-gb")?.classList.toggle("active-mode", target === 10);
+      document.getElementById("btn-select-tv60")?.classList.toggle("active-mode", target === 11);
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
-        tile.classList.toggle("active-mode", isFun && Number(tile.dataset.funSelect) === target - 3);
+        tile.classList.toggle("active-mode", isFun && Number(tile.dataset.funSelect) === target - 2);
       });
 
       try {
         if (target === 1 && state.map) {
           setTimeout(() => state.map.invalidateSize(), 60);
-        } else if (target === 3) {
+        } else if (target === 2) {
           startFlightTracker();
-        } else if (target === 4) {
+        } else if (target === 3) {
           startIssSkyApp();
-        } else if (target === 5) {
-          startSpaceQuakeApp();
-        } else if (target === 6) {
+        } else if (target === 4) {
           initCrtRadarMap();
           setTimeout(() => {
             state.crtMap?.invalidateSize();
             updateCrtRangeLabels();
           }, 80);
-        } else if (target === 7) {
+        } else if (target === 5) {
           renderWeatherPet();
-        } else if (target === 8) {
+        } else if (target === 6) {
           renderNesWeather();
           startNesLife();
-        } else if (target === 9) {
+        } else if (target === 7) {
           renderGhibliForecast();
-        } else if (target === 10) {
+          startGhibliSceneCycle();
+        } else if (target === 8) {
           renderCrystalVista();
-        } else if (target === 11) {
+          startCrystalAmbient();
+        } else if (target === 9) {
           renderPsxCastle();
-        } else if (target === 12) {
-          renderZomboidView();
+        } else if (target === 10) {
+          renderGameBoyTrailHUD();
+          startGameBoyTrail();
+        } else if (target === 11) {
+          renderTv60Broadcast();
         }
       } catch (err) {
         console.warn("View init error:", err);
@@ -5669,17 +6176,16 @@
     const VIEW_DWELL_SEC = {
       0: CONFIG.autoCycleSec, // Clock standalone (interlude uses CONFIG.clockInterludeSec = 5)
       1: 105, // Live Weather Radar
-      2: 75,  // Air Quality & UV
-      3: 105, // Live Flight Radar
-      4: 105, // ISS & Star Chart
-      5: 105, // Space Weather & Quakes
-      6: 105, // 80s Local Radar
-      7: 50,  // Weather Pet Cat
-      8: 50,  // 8-Bit NES Weather
-      9: 75,  // 3-Day Studio Ghibli Forecast
-      10: 50, // Crystal Vista (Final Fantasy)
-      11: 50, // PSX Cliff Castle
-      12: 50, // Zomboid Safehouse
+      2: 105, // Live Flight Radar
+      3: 105, // ISS & Star Chart
+      4: 105, // 80s Local Radar
+      5: 50,  // Weather Pet Cat
+      6: 50,  // 8-Bit NES Weather
+      7: 75,  // 3-Day Studio Ghibli Forecast
+      8: 50,  // Crystal Vista (Final Fantasy)
+      9: 50,  // PSX Cliff Castle
+      10: 60, // Game Boy Trail
+      11: 65, // 1960s Broadcast
     };
 
     function getViewDwellSec(idx) {
@@ -5711,7 +6217,7 @@
         state.lastWeatherSuccessAt = Number(cached.savedAt) || 0;
         try { renderWeatherViews(); } catch (err) { console.error("Cached weather render error:", err); }
         if (state.airQuality) {
-          try { renderAirQualityView(); } catch (err) { console.error("Cached AQ render error:", err); }
+          // Air Quality view removed
         }
         updateStaleBadge();
         return true;
@@ -5974,6 +6480,9 @@
       try { updateNightstandOverlay(); } catch (err) { console.error("Nightstand error:", err); }
       try { updateEveningWarmDim(now); } catch (err) { console.error("EveningWarmDim error:", err); }
       try { updateTamagotchiNightMode(now); } catch (err) { console.error("TamagotchiNightMode error:", err); }
+      try { updateFlightRadarNightMode(now); } catch (err) { console.error("FlightRadarNightMode error:", err); }
+      setText("gb-clock-label", formatShortTime(now));
+      updateTv60Clock(now);
       if (now.getSeconds() === 0) { try { updateStaleBadge(); } catch (err) {} }
     }
 
@@ -6276,16 +6785,8 @@
         `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max` +
         `&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto`;
 
-      const aqUrl =
-        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}` +
-        `&current=us_aqi,pm2_5,uv_index,alder_pollen,birch_pollen,grass_pollen,ragweed_pollen&timezone=auto`;
-
       try {
-        const [wxRes, aqRes] = await Promise.all([fetch(wxUrl), fetch(aqUrl)]);
-        if (aqRes.ok) {
-          state.airQuality = await aqRes.json();
-          renderAirQualityView();
-        }
+        const wxRes = await fetch(wxUrl);
         if (wxRes.ok) {
           state.weather = await wxRes.json();
           state.lastWeatherSuccessAt = Date.now();
@@ -6353,12 +6854,14 @@
       try { renderNesWeather(); } catch (err) { console.error("NesWeather render error:", err); }
       try { renderGhibliForecast(); } catch (err) { console.error("Ghibli render error:", err); }
       try { renderCrystalVista(); } catch (err) { console.error("CrystalVista render error:", err); }
+      try { renderGameBoyTrailHUD(); } catch (err) { console.error("GameBoyTrail render error:", err); }
+      try { renderTv60Broadcast(); } catch (err) { console.error("Tv60Broadcast render error:", err); }
       try { renderPsxCastle(); } catch (err) { console.error("PsxCastle render error:", err); }
-      try { renderZomboidView(); } catch (err) { console.error("Zomboid render error:", err); }
+      // Zomboid view removed
 
       // 10-Hour Forecast & Astronomy view (#view-2) removed
 
-      renderAirQualityView();
+      // Air Quality view removed
       renderClockBackdrop(false);
 
       const isStorming = (cur.precipitation || 0) > 0.25 || [63, 65, 81, 82, 95, 96, 99].includes(cur.weather_code);
@@ -7140,9 +7643,18 @@
       document.querySelectorAll("#view-10 .nes-cloud-fill").forEach((el) => el.setAttribute("fill", cloudFill));
       document.querySelectorAll("#view-10 .nes-cloud-shade").forEach((el) => el.setAttribute("fill", cloudShade));
 
-      // Cottage windows glow warm yellow at night, rain, or thunderstorms
-      const winColor = (!isDay || isRain || isStorm) ? "#f8d820" : "#1a2038";
+      const isBadWeather = isRain || isStorm || isSnow;
+      // Cottage windows glow warm yellow at night, rain, thunderstorms, or snow
+      const winColor = (!isDay || isBadWeather) ? "#f8d820" : "#1a2038";
       document.querySelectorAll("#view-10 .nes-win-pane").forEach((el) => el.setAttribute("fill", winColor));
+
+      // Open door & shelter all outdoor animals indoors during bad weather
+      document.getElementById("nes-door-leaf")?.classList.toggle("door-open", isBadWeather);
+      setVis("nes-door-interior", isBadWeather);
+      setVis("nes-indoor-animals", isBadWeather);
+      if (isBadWeather) {
+        clearNesLayerClasses(NES_GROUND_IDS);
+      }
 
       // Toggle weather FX layers
       setVis("nes-sky-sun", isClear && isDay);
@@ -7198,14 +7710,17 @@
     }
 
     function runNesGroundEvent() {
-      if (state.currentView !== 8) return;
+      if (state.currentView !== 6) return;
       clearNesLayerClasses(NES_GROUND_IDS);
       const f = getNesWeatherFlags();
+      // Keep animals sheltered safely inside during rain, storm, or snow
+      if (f.isRain || f.isStorm || f.isSnow) {
+        state.nesGroundTimer = setTimeout(runNesGroundEvent, 10000);
+        return;
+      }
       const lr = Math.random() < 0.5;
 
       const pool = ["nes-ev-bunny", "nes-ev-cat", "nes-ev-fox"];
-      if (f.isRain || f.isStorm) pool.push("nes-ev-frog", "nes-ev-frog");
-
       const pick = pool[Math.floor(Math.random() * pool.length)];
       if (pick === "nes-ev-bunny") {
         triggerNesAnim(pick, lr ? "active-hop-lr" : "active-hop-rl", "7.5s");
@@ -7221,7 +7736,7 @@
     }
 
     function runNesSkyEvent() {
-      if (state.currentView !== 8) return;
+      if (state.currentView !== 6) return;
       clearNesLayerClasses(NES_SKY_IDS);
       const f = getNesWeatherFlags();
       const lr = Math.random() < 0.5;
@@ -7350,6 +7865,431 @@
       if (wind >= 15) stage.classList.add("zomb-windy");
     }
 
+
+    // =========================================================================
+    // VIEW 11: GAME BOY TRAIL (DMG 4-SHADE PARALLAX SIDE-SCROLLER)
+    // =========================================================================
+    function renderGameBoyTrailHUD() {
+      const cur = state.weather?.current;
+      const isNight = isTamagotchiNight();
+      const view = document.getElementById("view-15");
+      if (view) view.classList.toggle("gb-night", isNight);
+
+      if (!cur) return;
+      const temp = Math.round(cur.temperature_2m);
+      const wind = Math.round(cur.wind_speed_10m ?? 0);
+      const info = wmoInfo(Number(cur.weather_code ?? 0), !isNight);
+      let label = info.label.toUpperCase();
+      if (label.length > 13) label = label.replace("THUNDERSTORM", "T-STORM").replace("PARTLY CLOUDY", "PT CLOUDY").replace("MOSTLY CLEAR", "M. CLEAR");
+      setText("gb-temp-val", `${temp}°F`);
+      setText("gb-cond-val", label);
+      setText("gb-wind-val", `${wind} MPH`);
+    }
+
+    function drawGameBoyFrame(ts) {
+      if (state.currentView !== 10) {
+        state.gbRafId = null;
+        return;
+      }
+      const canvas = document.getElementById("gb-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      if (!state.gbLastTs) state.gbLastTs = ts;
+      const dt = Math.min((ts - state.gbLastTs) / 1000, 0.08);
+      state.gbLastTs = ts;
+
+      const cur = state.weather?.current;
+      const code = Number(cur?.weather_code ?? 0);
+      const temp = cur ? Math.round(cur.temperature_2m) : 68;
+      const wind = cur ? Math.max(0, Number(cur.wind_speed_10m ?? 5)) : 6;
+      const isNight = isTamagotchiNight();
+
+      const isStorm = [95, 96, 99].includes(code);
+      const isSnow = [71, 73, 75, 77, 85, 86].includes(code);
+      const isRain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code);
+      const isFog = [45, 48].includes(code);
+      const isCloudy = [2, 3, 45, 48].includes(code);
+      const isCold = temp <= 50 || isSnow;
+      const isWarmClear = !isRain && !isStorm && !isSnow && !isCold && (code === 0 || code === 1);
+
+      // Authentic DMG 4-shade olive palette (flipped moodily at night)
+      const C0 = isNight ? "#0f380f" : "#9bbc0f"; // sky / lightest
+      const C1 = isNight ? "#306230" : "#8bac0f"; // far layer
+      const C2 = isNight ? "#8bac0f" : "#306230"; // mid layer
+      const C3 = isNight ? "#9bbc0f" : "#0f380f"; // dark ink / foreground
+
+      const walkSpeed = isStorm ? 46 : isRain ? 38 : 30;
+      state.gbScrollX += dt * walkSpeed;
+      state.gbWalkPhase += dt * (walkSpeed * 0.28);
+      state.gbWindAngle += dt * (0.9 + wind * 0.26);
+
+      const W = 360, H = 360;
+      ctx.fillStyle = C0;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle lightning flash during thunderstorms
+      if (isStorm && Math.sin(ts * 0.004) > 0.96) {
+        ctx.fillStyle = isNight ? "#9bbc0f" : "#d8ee7a";
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Sky celestial body (sun or crescent moon + stars)
+      if (!isNight) {
+        if (!isStorm && !isRain) {
+          ctx.fillStyle = C1;
+          ctx.fillRect(256, 86, 26, 26);
+          ctx.fillStyle = C0;
+          ctx.fillRect(256, 86, 4, 4); ctx.fillRect(278, 86, 4, 4);
+          ctx.fillRect(256, 108, 4, 4); ctx.fillRect(278, 108, 4, 4);
+        }
+      } else {
+        // Twinkling pixel stars
+        ctx.fillStyle = C2;
+        const stars = [[62,92],[118,80],[194,104],[248,88],[300,116],[88,132],[216,138],[146,118]];
+        stars.forEach(([sx, sy], i) => {
+          if (((Math.floor(ts / 600) + i) % 3) !== 0) ctx.fillRect(sx, sy, 3, 3);
+        });
+        // Crescent moon
+        ctx.fillStyle = C3;
+        ctx.fillRect(262, 88, 20, 20);
+        ctx.fillStyle = C0;
+        ctx.fillRect(256, 84, 16, 16);
+      }
+
+      // Slow drifting pixel clouds
+      const cloudDrift = state.gbScrollX * (0.18 + wind * 0.015);
+      ctx.fillStyle = isStorm || isRain ? C2 : C1;
+      for (let i = 0; i < 4; i++) {
+        const cx = ((i * 118 - cloudDrift) % 472 + 472) % 472 - 56;
+        const cy = 96 + (i % 2) * 28;
+        ctx.fillRect(Math.floor(cx), cy, 46, 10);
+        ctx.fillRect(Math.floor(cx) + 8, cy - 8, 28, 8);
+        if (isCloudy || isRain || isStorm) {
+          ctx.fillRect(Math.floor(cx) + 4, cy + 8, 38, 6);
+        }
+      }
+
+      // Far rolling mountain silhouettes (slow parallax)
+      const mtnOff = state.gbScrollX * 0.25;
+      ctx.fillStyle = C1;
+      for (let x = 0; x < W; x += 6) {
+        const h = 44 + Math.round(Math.sin((x + mtnOff) * 0.022) * 20 + Math.cos((x + mtnOff) * 0.05) * 10);
+        ctx.fillRect(x, 212 - h, 6, h + 40);
+      }
+
+      // Midground rolling hills
+      const hillOff = state.gbScrollX * 0.52;
+      ctx.fillStyle = C2;
+      for (let x = 0; x < W; x += 4) {
+        const h = 24 + Math.round(Math.sin((x + hillOff) * 0.031) * 12);
+        ctx.fillRect(x, 232 - h, 4, h + 30);
+      }
+
+      // Midground props: cottages, trees, and wind-reactive windmills
+      const propSpan = 480;
+      const propOff = state.gbScrollX * 0.65;
+      for (let i = 0; i < 3; i++) {
+        const base = ((i * 160 - propOff) % propSpan + propSpan) % propSpan - 60;
+        const bx = Math.floor(base);
+        // Pixel pine tree
+        ctx.fillStyle = C3;
+        ctx.fillRect(bx + 18, 214, 6, 18);
+        ctx.fillStyle = C2;
+        ctx.fillRect(bx + 6, 198, 30, 16);
+        ctx.fillRect(bx + 11, 184, 20, 14);
+        ctx.fillRect(bx + 16, 174, 10, 10);
+
+        if (i === 0 || i === 2) {
+          // Cozy pixel cottage
+          ctx.fillStyle = C0;
+          ctx.fillRect(bx + 62, 202, 34, 26);
+          ctx.fillStyle = C3;
+          ctx.fillRect(bx + 58, 196, 42, 8);
+          ctx.fillRect(bx + 64, 190, 30, 6);
+          ctx.fillRect(bx + 70, 186, 18, 4);
+          // Door
+          ctx.fillRect(bx + 76, 214, 8, 14);
+          // Window (lit at night or bad weather)
+          ctx.fillStyle = (isNight || isRain || isStorm || isSnow) ? C3 : C2;
+          ctx.fillRect(bx + 66, 208, 7, 7);
+          ctx.fillRect(bx + 86, 208, 7, 7);
+        } else {
+          // Wind-reactive spinning windmill
+          const wx = bx + 78, wy = 192;
+          ctx.fillStyle = C3;
+          ctx.fillRect(wx - 8, wy, 16, 36);
+          ctx.fillRect(wx - 11, wy + 28, 22, 8);
+          for (let b = 0; b < 4; b++) {
+            const ang = state.gbWindAngle + b * (Math.PI / 2);
+            const ex = wx + Math.cos(ang) * 24;
+            const ey = wy + 6 + Math.sin(ang) * 24;
+            ctx.strokeStyle = C0;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(wx, wy + 6);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+            ctx.strokeStyle = C3;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(wx, wy + 6);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+          }
+          ctx.fillStyle = C0;
+          ctx.fillRect(wx - 3, wy + 3, 6, 6);
+        }
+      }
+
+      // Soft fog haze bands
+      if (isFog) {
+        ctx.fillStyle = isNight ? "rgba(139, 172, 15, 0.25)" : "rgba(155, 188, 15, 0.45)";
+        ctx.fillRect(0, 170, W, 14);
+        ctx.fillRect(0, 206, W, 18);
+      }
+
+      // Foreground scrolling stone/grass path
+      const fgOff = state.gbScrollX * 1.4;
+      ctx.fillStyle = C3;
+      ctx.fillRect(0, 232, W, 4);
+      ctx.fillStyle = C2;
+      ctx.fillRect(0, 236, W, 124);
+      // Grass blades & path stones
+      ctx.fillStyle = C1;
+      for (let i = 0; i < 16; i++) {
+        const sx = ((i * 28 - fgOff) % 448 + 448) % 448 - 28;
+        ctx.fillRect(Math.floor(sx), 240, 14, 5);
+        ctx.fillRect(Math.floor(sx) + 12, 248, 8, 4);
+      }
+      ctx.fillStyle = C3;
+      for (let i = 0; i < 12; i++) {
+        const px = ((i * 36 - fgOff) % 432 + 432) % 432 - 36;
+        ctx.fillRect(Math.floor(px), 230, 3, 4);
+      }
+
+      // Charming animated walking pixel traveler (centered-left)
+      const tx = 148;
+      const bob = Math.abs(Math.sin(state.gbWalkPhase)) > 0.5 ? -2 : 0;
+      const stride = Math.round(Math.sin(state.gbWalkPhase) * 5);
+      const ty = 204 + bob;
+
+      // Shadow
+      ctx.fillStyle = C3;
+      ctx.fillRect(tx - 2, 231, 18, 3);
+      // Legs
+      ctx.fillStyle = C3;
+      ctx.fillRect(tx + 2 + stride, ty + 20, 4, 8);
+      ctx.fillRect(tx + 8 - stride, ty + 20, 4, 8);
+      // Torso / Coat
+      ctx.fillStyle = isCold ? C3 : C2;
+      ctx.fillRect(tx + 1, ty + 8, 12, 13);
+      ctx.fillStyle = C0;
+      ctx.fillRect(tx + 3, ty + 11, 8, 6);
+      // Head
+      ctx.fillStyle = C0;
+      ctx.fillRect(tx + 2, ty - 2, 10, 10);
+      ctx.fillStyle = C3;
+      ctx.fillRect(tx + 9, ty + 1, 2, 2); // eye
+      // Scarf fluttering in cold/snow
+      if (isCold) {
+        const flap = Math.round(Math.sin(state.gbWalkPhase * 1.4) * 2);
+        ctx.fillStyle = C3;
+        ctx.fillRect(tx - 8, ty + 8 + flap, 10, 3);
+        ctx.fillRect(tx - 12, ty + 10 - flap, 5, 3);
+        // Knit beanie
+        ctx.fillRect(tx + 1, ty - 6, 12, 5);
+        ctx.fillRect(tx + 5, ty - 9, 4, 3);
+      } else if (isWarmClear) {
+        // Sun cap with visor
+        ctx.fillStyle = C3;
+        ctx.fillRect(tx + 1, ty - 5, 12, 4);
+        ctx.fillRect(tx + 10, ty - 2, 7, 2);
+      }
+      // Umbrella in rain / drizzle / showers / storm
+      if (isRain || isStorm) {
+        ctx.fillStyle = C3;
+        ctx.fillRect(tx + 13, ty - 14, 2, 26); // shaft
+        ctx.fillRect(tx - 2, ty - 20, 30, 6);  // canopy
+        ctx.fillRect(tx + 4, ty - 24, 18, 4);
+        ctx.fillStyle = C1;
+        ctx.fillRect(tx + 2, ty - 18, 22, 3);
+      }
+
+      // Live rain streaks
+      if (isRain || isStorm) {
+        ctx.fillStyle = C3;
+        const rOff = ts * 0.25;
+        for (let i = 0; i < 24; i++) {
+          const rx = ((i * 37 - rOff * 0.4) % W + W) % W;
+          const ry = ((i * 53 + rOff) % 240);
+          ctx.fillRect(Math.floor(rx), Math.floor(ry), 2, 10);
+        }
+      }
+
+      // Live drifting snowflakes
+      if (isSnow) {
+        ctx.fillStyle = C0;
+        for (let i = 0; i < 22; i++) {
+          const sx = ((i * 41 - ts * 0.02 + Math.sin(ts * 0.002 + i) * 8) % W + W) % W;
+          const sy = ((i * 29 + ts * 0.04) % 236);
+          ctx.fillRect(Math.floor(sx), Math.floor(sy), 3, 3);
+        }
+      }
+
+      state.gbRafId = requestAnimationFrame(drawGameBoyFrame);
+    }
+
+    function startGameBoyTrail() {
+      stopGameBoyTrail();
+      state.gbLastTs = 0;
+      state.gbRafId = requestAnimationFrame(drawGameBoyFrame);
+    }
+
+    function stopGameBoyTrail() {
+      if (state.gbRafId) {
+        cancelAnimationFrame(state.gbRafId);
+        state.gbRafId = null;
+      }
+    }
+
+
+    // =========================================================================
+    // VIEW 12: 1960s B&W TV BROADCAST FORECAST
+    // =========================================================================
+    function updateTv60Clock(nowDate) {
+      const now = nowDate || new Date();
+      setText("tv60-clock", formatShortTime(now));
+      const dateStr = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).toUpperCase();
+      setText("tv60-date", dateStr);
+      const hr = now.getHours();
+      const ed = hr < 12 ? "MORNING EDITION" : hr < 17 ? "AFTERNOON EDITION" : "EVENING EDITION";
+      setText("tv60-edition", ed);
+    }
+
+    function tv60IconSvg(code, isDay) {
+      const stroke = "#f4f2eb";
+      const fill = "#e8e6dc";
+      const isStorm = [95, 96, 99].includes(code);
+      const isSnow = [71, 73, 75, 77, 85, 86].includes(code);
+      const isRain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code);
+      const isFog = [45, 48].includes(code);
+      const isCloudy = [2, 3].includes(code);
+
+      if (isStorm) {
+        return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M 24 54 Q 18 36 36 34 Q 44 18 64 26 Q 82 26 80 44 Q 90 52 78 60 L 26 60 Z" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
+          <polygon points="52,58 40,78 52,78 46,96 66,72 54,72" fill="#f7f5ee"/>
+        </svg>`;
+      }
+      if (isSnow) {
+        return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M 24 54 Q 18 36 36 34 Q 44 18 64 26 Q 82 26 80 44 Q 90 52 78 60 L 26 60 Z" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
+          <g fill="${stroke}">
+            <circle cx="34" cy="74" r="4"/><circle cx="52" cy="82" r="4"/><circle cx="70" cy="74" r="4"/>
+          </g>
+        </svg>`;
+      }
+      if (isRain) {
+        return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M 24 54 Q 18 36 36 34 Q 44 18 64 26 Q 82 26 80 44 Q 90 52 78 60 L 26 60 Z" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
+          <g stroke="${stroke}" stroke-width="4" stroke-linecap="round">
+            <line x1="34" y1="68" x2="28" y2="82"/><line x1="52" y1="68" x2="46" y2="82"/><line x1="70" y1="68" x2="64" y2="82"/>
+          </g>
+        </svg>`;
+      }
+      if (isFog) {
+        return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="${stroke}" stroke-width="5" stroke-linecap="round">
+            <line x1="20" y1="36" x2="80" y2="36"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="24" y1="64" x2="76" y2="64"/>
+          </g>
+        </svg>`;
+      }
+      if (isCloudy) {
+        return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M 22 60 Q 16 42 36 40 Q 44 24 64 32 Q 82 32 80 50 Q 90 58 78 66 L 24 66 Z" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
+        </svg>`;
+      }
+      if (!isDay) {
+        return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M 58 20 A 30 30 0 1 0 80 66 A 22 22 0 1 1 58 20 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="72" cy="30" r="3" fill="${stroke}"/><circle cx="80" cy="42" r="2" fill="${stroke}"/>
+        </svg>`;
+      }
+      // Mid-century pointed-ray sun
+      return `<svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="19" fill="${fill}"/>
+        <g stroke="${stroke}" stroke-width="4" stroke-linecap="round">
+          <line x1="50" y1="12" x2="50" y2="23"/><line x1="50" y1="77" x2="50" y2="88"/>
+          <line x1="12" y1="50" x2="23" y2="50"/><line x1="77" y1="50" x2="88" y2="50"/>
+          <line x1="23" y1="23" x2="31" y2="31"/><line x1="69" y1="69" x2="77" y2="77"/>
+          <line x1="77" y1="23" x2="69" y2="31"/><line x1="31" y1="69" x2="23" y2="77"/>
+        </g>
+      </svg>`;
+    }
+
+    function renderTv60Broadcast() {
+      const w = state.weather;
+      const cur = w?.current;
+      const daily = w?.daily || {};
+      updateTv60Clock();
+      if (!cur) return;
+
+      const code = Number(cur.weather_code ?? 0);
+      const isDay = cur.is_day !== 0;
+      const temp = Math.round(cur.temperature_2m);
+      const wind = Math.round(cur.wind_speed_10m ?? 0);
+      const dir = degToCompass(cur.wind_direction_10m ?? 0);
+      const hum = Math.round(cur.relative_humidity_2m ?? 0);
+      const hi = daily.temperature_2m_max?.[0] != null ? Math.round(daily.temperature_2m_max[0]) : "--";
+      const lo = daily.temperature_2m_min?.[0] != null ? Math.round(daily.temperature_2m_min[0]) : "--";
+      const info = wmoInfo(code, isDay);
+
+      setText("tv60-temp", `${temp}°`);
+      setText("tv60-cond", info.label.toUpperCase());
+      setText("tv60-wind", `WIND ${dir} ${wind}`);
+      setText("tv60-hum", `HUM ${hum}%`);
+      setText("tv60-hilo", `HI/LO ${hi}/${lo}`);
+
+      const iconWrap = document.getElementById("tv60-icon-wrap");
+      if (iconWrap) iconWrap.innerHTML = tv60IconSvg(code, isDay);
+
+      // 1960s broadcaster outlook line
+      const period = isDay ? "TODAY" : "TONIGHT";
+      const windDesc = wind >= 18 ? "BRISK WINDS" : wind >= 10 ? "MODERATE BREEZE" : "LIGHT WINDS";
+      let outlook = `FAIR AND MILD ${period} — ${windDesc}`;
+      if ([95, 96, 99].includes(code)) outlook = `THUNDERSTORMS ${period} — STAY INDOORS`;
+      else if ([71, 73, 75, 77, 85, 86].includes(code)) outlook = `SNOWFALL EXPECTED ${period} — BUNDLE UP`;
+      else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) outlook = `SHOWERS LIKELY ${period} — CARRY AN UMBRELLA`;
+      else if ([45, 48].includes(code)) outlook = `PATCHY FOG ${period} — DRIVE WITH CARE`;
+      else if (temp >= 85) outlook = `WARM AND HUMID ${period} — ${windDesc}`;
+      else if (temp <= 42) outlook = `CRISP AND COLD ${period} — ${windDesc}`;
+      else if ([2, 3].includes(code)) outlook = `VARIABLE CLOUDS ${period} — ${windDesc}`;
+      setText("tv60-outlook", outlook);
+
+      // 3-day compact broadcast strip
+      const strip = document.getElementById("tv60-forecast-strip");
+      if (strip && Array.isArray(daily.time)) {
+        const cards = [];
+        for (let i = 0; i < Math.min(3, daily.time.length); i++) {
+          const d = new Date(daily.time[i] + "T12:00:00");
+          const dayName = i === 0 ? "TODAY" : i === 1 ? "TOMORROW" : d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+          const dInfo = wmoInfo(Number(daily.weather_code?.[i] ?? 0), true);
+          const dHi = daily.temperature_2m_max?.[i] != null ? Math.round(daily.temperature_2m_max[i]) : "--";
+          const dLo = daily.temperature_2m_min?.[i] != null ? Math.round(daily.temperature_2m_min[i]) : "--";
+          cards.push(`
+            <div class="tv60-fcard">
+              <div class="tv60-fcard-day">${dayName}</div>
+              <div class="tv60-fcard-cond">${dInfo.label}</div>
+              <div class="tv60-fcard-temps">${dHi}° / ${dLo}°</div>
+            </div>
+          `);
+        }
+        strip.innerHTML = cards.join("");
+      }
+    }
+
     function renderPsxCastle() {
       const stage = document.getElementById("psx-stage");
       if (!stage) return;
@@ -7392,6 +8332,43 @@
       stage.classList.remove("psx-day", "psx-dusk", "psx-night", "psx-cloudy", "psx-rain", "psx-storm", "psx-snow", "psx-windy");
       stage.classList.add(theme);
       if (wind >= 15) stage.classList.add("psx-windy");
+    }
+
+    const FF_AMBIENT_IDS = ["ff-amb-fisher", "ff-amb-fish", "ff-amb-birds", "ff-amb-sparkles"];
+
+    function clearCrystalAmbient() {
+      FF_AMBIENT_IDS.forEach((id) => {
+        document.getElementById(id)?.classList.remove("ff-amb-on");
+      });
+    }
+
+    function triggerCrystalAmbientEvent() {
+      if (state.currentView !== 8) return;
+      clearCrystalAmbient();
+      const pick = FF_AMBIENT_IDS[Math.floor(Math.random() * FF_AMBIENT_IDS.length)];
+      const el = document.getElementById(pick);
+      if (el) {
+        if (pick === "ff-amb-birds") {
+          el.classList.remove("ff-amb-on");
+          void el.getBoundingClientRect();
+        }
+        el.classList.add("ff-amb-on");
+      }
+      const nextMs = 12000 + Math.random() * 10000;
+      state.crystalAmbTimer = setTimeout(triggerCrystalAmbientEvent, nextMs);
+    }
+
+    function startCrystalAmbient() {
+      stopCrystalAmbient();
+      state.crystalAmbTimer = setTimeout(triggerCrystalAmbientEvent, 1400);
+    }
+
+    function stopCrystalAmbient() {
+      if (state.crystalAmbTimer) {
+        clearTimeout(state.crystalAmbTimer);
+        state.crystalAmbTimer = null;
+      }
+      clearCrystalAmbient();
     }
 
     function renderCrystalVista() {
@@ -7459,6 +8436,41 @@
       stage.classList.remove("ff-day", "ff-sunset", "ff-night", "ff-cloudy", "ff-rain", "ff-storm", "ff-snow", "ff-windy");
       stage.classList.add(theme);
       if (wind >= 15) stage.classList.add("ff-windy");
+    }
+
+    const GHIBLI_SCENES = [
+      { id: "ghibli-scene-0", name: "Pastoral Hills" },
+      { id: "ghibli-scene-1", name: "Coastal Town" },
+      { id: "ghibli-scene-2", name: "Lantern Canal" },
+      { id: "ghibli-scene-3", name: "Train Viaduct" },
+      { id: "ghibli-scene-4", name: "Seaside Bakery" }
+    ];
+
+    function setGhibliScene(idx) {
+      const target = ((idx % GHIBLI_SCENES.length) + GHIBLI_SCENES.length) % GHIBLI_SCENES.length;
+      state.ghibliSceneIdx = target;
+      GHIBLI_SCENES.forEach((sc, i) => {
+        const el = document.getElementById(sc.id);
+        if (el) el.style.opacity = i === target ? "1" : "0";
+      });
+      setText("ghibli-scene-name", GHIBLI_SCENES[target].name);
+    }
+
+    function startGhibliSceneCycle() {
+      stopGhibliSceneCycle();
+      setGhibliScene(state.ghibliSceneIdx || 0);
+      state.ghibliSceneTimer = setInterval(() => {
+        if (state.currentView === 7) {
+          setGhibliScene((state.ghibliSceneIdx || 0) + 1);
+        }
+      }, 45000);
+    }
+
+    function stopGhibliSceneCycle() {
+      if (state.ghibliSceneTimer) {
+        clearInterval(state.ghibliSceneTimer);
+        state.ghibliSceneTimer = null;
+      }
     }
 
     function renderGhibliForecast() {
@@ -7725,14 +8737,14 @@
     function stopAllFunApps() {
       stopFlightTracker();
       stopIssSkyApp();
-      stopSpaceQuakeApp();
+      if (typeof stopSpaceQuakeApp === "function") stopSpaceQuakeApp();
     }
 
     function setAppMode(mode, funIdx = null) {
       closeModeDrawer();
       if (mode === "fun") {
         const targetFun = funIdx !== null ? ((funIdx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS : 0;
-        switchView(3 + targetFun, true);
+        switchView(2 + targetFun, true);
       } else {
         switchView(0, true);
       }
@@ -7740,7 +8752,7 @@
 
     function switchFunApp(idx) {
       const targetFun = ((idx % TOTAL_FUN_APPS) + TOTAL_FUN_APPS) % TOTAL_FUN_APPS;
-      switchView(3 + targetFun, true);
+      switchView(2 + targetFun, true);
     }
 
     // =========================================================================
@@ -7763,12 +8775,44 @@
       fetchNwsAlerts();
       if (state.appMode === "fun" && state.currentFunApp === 0) updateFlightEmbed();
       if (state.appMode === "fun" && state.currentFunApp === 1) drawSkyCanvas();
-      if (state.appMode === "fun" && state.currentFunApp === 2) renderQuakeWorldAndPins();
+      // Space Weather & Quakes app removed
     }
 
     // =========================================================================
     // FUN APP 1: LIVE FLIGHT RADAR (ADS-B.FI / ADS-B.LOL / CUSTOM SCOPE)
     // =========================================================================
+    function isFlightRadarNight(nowDate) {
+      const now = nowDate || new Date();
+      const hr = now.getHours();
+      return hr >= 18 || hr < 6;
+    }
+
+    function bindFlightIframeFade(iframe) {
+      if (!iframe || iframe.dataset.fadeBound === "1") return;
+      iframe.dataset.fadeBound = "1";
+      iframe.addEventListener("load", () => {
+        if (state.flightLoadTimer) {
+          clearTimeout(state.flightLoadTimer);
+          state.flightLoadTimer = null;
+        }
+        if (iframe.src && iframe.src !== "about:blank") {
+          requestAnimationFrame(() => iframe.classList.add("atc-loaded"));
+        }
+      });
+    }
+
+    function updateFlightRadarNightMode(nowDate) {
+      const embedWrap = document.getElementById("atc-live-embed-wrap");
+      const isNight = isFlightRadarNight(nowDate);
+      if (embedWrap) embedWrap.classList.toggle("atc-night-mode", isNight);
+
+      const changed = state.flightNightMode !== null && state.flightNightMode !== isNight;
+      state.flightNightMode = isNight;
+      if (changed && state.appMode === "fun" && state.currentFunApp === 0 && state.flightViewMode !== "scope") {
+        updateFlightEmbed();
+      }
+    }
+
     function updateFlightEmbed() {
       const iframe = document.getElementById("atc-live-iframe");
       const embedWrap = document.getElementById("atc-live-embed-wrap");
@@ -7776,6 +8820,10 @@
       const city = CONFIG.locationName.split(",")[0];
       setText("atc-range-val", state.flightRangeNm);
       setText("atc-home-label", city);
+
+      const isNight = isFlightRadarNight();
+      state.flightNightMode = isNight;
+      if (embedWrap) embedWrap.classList.toggle("atc-night-mode", isNight);
 
       const zoomByRange = { 30: 10, 60: 9, 100: 8 };
       const z = zoomByRange[state.flightRangeNm] || 9;
@@ -7798,11 +8846,28 @@
       setText("atc-header-loc", `LIVE ADSB.${tag} • ${city}`);
       setText("atc-count-label", `${state.flightRangeNm} NM`);
 
-      const params =
+      const dimParam = isNight ? "mapDim=0.72&mapContrast=0.2" : "mapDim=0.35";
+      const targetUrl =
+        host +
         `?lat=${CONFIG.lat.toFixed(4)}&lon=${CONFIG.lon.toFixed(4)}` +
         `&SiteLat=${CONFIG.lat.toFixed(4)}&SiteLon=${CONFIG.lon.toFixed(4)}` +
-        `&zoom=${z}&kiosk&hideSideBar&hideButtons&extendedLabels=2&mapDim=0.35`;
-      if (iframe) iframe.src = host + params;
+        `&zoom=${z}&kiosk&hideSideBar&hideButtons&extendedLabels=2&${dimParam}`;
+
+      if (iframe) {
+        bindFlightIframeFade(iframe);
+        if (state.flightIframeUrl !== targetUrl) {
+          if (state.flightLoadTimer) clearTimeout(state.flightLoadTimer);
+          iframe.classList.remove("atc-loaded");
+          state.flightIframeUrl = targetUrl;
+          iframe.src = targetUrl;
+          // Fallback so the map can never stay hidden if a cross-origin load event stalls
+          state.flightLoadTimer = setTimeout(() => {
+            if (state.flightIframeUrl === targetUrl) {
+              iframe.classList.add("atc-loaded");
+            }
+          }, 3500);
+        }
+      }
     }
 
     function renderAtcAirports() {
@@ -7913,8 +8978,16 @@
         clearInterval(state.flightTimer);
         state.flightTimer = null;
       }
+      if (state.flightLoadTimer) {
+        clearTimeout(state.flightLoadTimer);
+        state.flightLoadTimer = null;
+      }
+      state.flightIframeUrl = "";
       const iframe = document.getElementById("atc-live-iframe");
-      if (iframe && iframe.src !== "about:blank") iframe.src = "about:blank";
+      if (iframe) {
+        iframe.classList.remove("atc-loaded");
+        if (iframe.src !== "about:blank") iframe.src = "about:blank";
+      }
     }
 
     // =========================================================================
@@ -8693,14 +9766,16 @@
       document.getElementById("mode-grab-bar")?.addEventListener("click", openModeDrawer);
       document.getElementById("btn-close-mode-drawer")?.addEventListener("click", closeModeDrawer);
       document.getElementById("btn-select-weather-mode")?.addEventListener("click", () => setAppMode("weather"));
-      document.getElementById("btn-select-crt-radar")?.addEventListener("click", () => { closeModeDrawer(); switchView(6, true); });
-      document.getElementById("btn-select-pet")?.addEventListener("click", () => { closeModeDrawer(); switchView(7, true); });
-      document.getElementById("btn-select-nes")?.addEventListener("click", () => { closeModeDrawer(); switchView(8, true); });
-      document.getElementById("btn-select-ghibli")?.addEventListener("click", () => { closeModeDrawer(); switchView(9, true); });
-      document.getElementById("btn-select-ff")?.addEventListener("click", () => { closeModeDrawer(); switchView(10, true); });
-      document.getElementById("btn-select-psx")?.addEventListener("click", () => { closeModeDrawer(); switchView(11, true); });
-      document.getElementById("btn-select-zomb")?.addEventListener("click", () => { closeModeDrawer(); switchView(12, true); });
+      document.getElementById("btn-select-crt-radar")?.addEventListener("click", () => { closeModeDrawer(); switchView(4, true); });
+      document.getElementById("btn-select-pet")?.addEventListener("click", () => { closeModeDrawer(); switchView(5, true); });
+      document.getElementById("btn-select-nes")?.addEventListener("click", () => { closeModeDrawer(); switchView(6, true); });
+      document.getElementById("btn-select-ghibli")?.addEventListener("click", () => { closeModeDrawer(); switchView(7, true); });
+      document.getElementById("btn-select-ff")?.addEventListener("click", () => { closeModeDrawer(); switchView(8, true); });
+      document.getElementById("btn-select-psx")?.addEventListener("click", () => { closeModeDrawer(); switchView(9, true); });
+      document.getElementById("btn-select-gb")?.addEventListener("click", () => { closeModeDrawer(); switchView(10, true); });
+      document.getElementById("btn-select-tv60")?.addEventListener("click", () => { closeModeDrawer(); switchView(11, true); });
       document.getElementById("pet-lcd-stage")?.addEventListener("click", boopWeatherPet);
+      document.getElementById("ghibli-scene-svg")?.addEventListener("click", () => setGhibliScene((state.ghibliSceneIdx || 0) + 1));
       document.querySelectorAll(".mode-fun-tile").forEach((tile) => {
         tile.addEventListener("click", () => setAppMode("fun", Number(tile.dataset.funSelect)));
       });
