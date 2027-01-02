@@ -3498,6 +3498,64 @@
       border-color: #ffffff;
       box-shadow: 0 0 16px rgba(240, 238, 230, 0.35), 4px 4px 0 #090908;
     }
+
+    /* 1960s TV static snow, rolling hum-bar, and bad-connection glitch */
+    #tv60-static-canvas {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 720px;
+      opacity: 0.14;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      image-rendering: pixelated;
+      z-index: 5;
+      transition: opacity 0.18s ease;
+    }
+
+    #view-16.tv60-glitch-on #tv60-static-canvas {
+      opacity: 0.34;
+    }
+
+    @keyframes tv60HumRoll {
+      0% { transform: translateY(-160px); }
+      100% { transform: translateY(840px); }
+    }
+
+    .tv60-hum-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 92px;
+      top: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(240, 238, 230, 0) 0%,
+        rgba(240, 238, 230, 0.08) 38%,
+        rgba(0, 0, 0, 0.22) 55%,
+        rgba(240, 238, 230, 0.05) 78%,
+        rgba(240, 238, 230, 0) 100%
+      );
+      animation: tv60HumRoll 7.5s linear infinite;
+      z-index: 5;
+    }
+
+    #view-16:not(.active) .tv60-hum-bar {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes tv60Jitter {
+      0% { transform: translate(0px, 0px) skewX(0deg); filter: brightness(1); }
+      20% { transform: translate(-5px, 1px) skewX(-2deg); filter: brightness(1.16) contrast(1.15); }
+      42% { transform: translate(6px, -1px) skewX(1.5deg); filter: brightness(0.92); }
+      65% { transform: translate(-3px, 1px) skewX(-1deg); filter: brightness(1.12); }
+      100% { transform: translate(0px, 0px) skewX(0deg); filter: brightness(1); }
+    }
+
+    #view-16.tv60-glitch-on .tv60-shell {
+      animation: tv60Jitter 0.24s steps(4, end) 1;
+    }
   </style>
 </head>
 <body class="theme-dark">
@@ -5767,6 +5825,8 @@
           </g>
         </svg>
 
+        <canvas id="tv60-static-canvas" width="180" height="180" aria-hidden="true"></canvas>
+        <div class="tv60-hum-bar" aria-hidden="true"></div>
         <div class="tv60-shell">
           <div class="tv60-header">
             <div class="tv60-bug">
@@ -5934,6 +5994,8 @@
       gbScrollX: 0,
       gbWindAngle: 0,
       gbWalkPhase: 0,
+      tv60StaticTimer: null,
+      tv60GlitchTimer: null,
       skySubMode: "iss",
       issPos: null,
       issTrail: [],
@@ -6064,6 +6126,7 @@
       if (typeof stopGhibliSceneCycle === "function") stopGhibliSceneCycle();
       if (typeof stopCrystalAmbient === "function") stopCrystalAmbient();
       if (typeof stopGameBoyTrail === "function") stopGameBoyTrail();
+      if (typeof stopTv60Static === "function") stopTv60Static();
 
       UNIFIED_PANEL_IDS.forEach((panelId, i) => {
         document.getElementById(panelId)?.classList.toggle("active", i === target);
@@ -6115,6 +6178,7 @@
           startGameBoyTrail();
         } else if (target === 11) {
           renderTv60Broadcast();
+          startTv60Static();
         }
       } catch (err) {
         console.warn("View init error:", err);
@@ -8288,6 +8352,87 @@
         }
         strip.innerHTML = cards.join("");
       }
+    }
+
+
+    function drawTv60StaticTick() {
+      if (state.currentView !== 11) return;
+      const canvas = document.getElementById("tv60-static-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cur = state.weather?.current;
+      const code = Number(cur?.weather_code ?? 0);
+      const wind = Number(cur?.wind_speed_10m ?? 0);
+      const rough = [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(code) || wind >= 15;
+      const view = document.getElementById("view-16");
+      const glitching = view?.classList.contains("tv60-glitch-on");
+
+      // Sparse lightweight grayscale snow grain
+      const specks = glitching ? 260 : rough ? 160 : 105;
+      for (let i = 0; i < specks; i++) {
+        const v = Math.floor(150 + Math.random() * 105);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(Math.random() * W, Math.random() * H, 2, 1);
+      }
+
+      // Occasional thin white horizontal static tear line
+      if (glitching || Math.random() < (rough ? 0.16 : 0.06)) {
+        const ly = Math.floor(Math.random() * H);
+        ctx.fillStyle = glitching ? "rgba(255,255,255,0.72)" : "rgba(240,238,230,0.42)";
+        ctx.fillRect(0, ly, W, glitching ? 2 : 1);
+      }
+    }
+
+    function scheduleTv60Glitch() {
+      if (state.currentView !== 11) return;
+      const cur = state.weather?.current;
+      const code = Number(cur?.weather_code ?? 0);
+      const wind = Number(cur?.wind_speed_10m ?? 0);
+      const isStorm = [95, 96, 99].includes(code);
+      const isRain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code);
+      const rough = isStorm || isRain || wind >= 15;
+
+      const waitMs = isStorm
+        ? 2800 + Math.random() * 3500
+        : rough
+          ? 4200 + Math.random() * 4800
+          : 7500 + Math.random() * 7000;
+
+      state.tv60GlitchTimer = setTimeout(() => {
+        if (state.currentView !== 11) return;
+        const view = document.getElementById("view-16");
+        if (view) {
+          view.classList.remove("tv60-glitch-on");
+          void view.getBoundingClientRect();
+          view.classList.add("tv60-glitch-on");
+          setTimeout(() => view.classList.remove("tv60-glitch-on"), 260);
+        }
+        scheduleTv60Glitch();
+      }, waitMs);
+    }
+
+    function startTv60Static() {
+      stopTv60Static();
+      drawTv60StaticTick();
+      state.tv60StaticTimer = setInterval(drawTv60StaticTick, 85); // ~12 fps (Pi-friendly)
+      scheduleTv60Glitch();
+    }
+
+    function stopTv60Static() {
+      if (state.tv60StaticTimer) {
+        clearInterval(state.tv60StaticTimer);
+        state.tv60StaticTimer = null;
+      }
+      if (state.tv60GlitchTimer) {
+        clearTimeout(state.tv60GlitchTimer);
+        state.tv60GlitchTimer = null;
+      }
+      document.getElementById("view-16")?.classList.remove("tv60-glitch-on");
     }
 
     function renderPsxCastle() {
